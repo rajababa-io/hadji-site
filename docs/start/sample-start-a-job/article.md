@@ -6,7 +6,6 @@
 
 Choose a project in the left list. Each one is an app or site Hadji works on.
 
-![The Hadji console with projects on the left](https://hadji.ai/docs/media/sample-app.png)
 
 ## 2. Describe the job
 

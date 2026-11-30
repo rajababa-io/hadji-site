@@ -1,9 +1,8 @@
 #!/usr/bin/env node
 // Builds the docs section: docs-src/<area>/<slug>.md  ->  docs/
-//   docs/index.html, docs/videos/index.html, docs/manifest.json,
+//   docs/index.html, docs/manifest.json,
 //   docs/<area>/<slug>/index.html + article.md, docs/assets/docs.{css,js}
 // Zero dependencies. Run: node scripts/build-docs.mjs
-// docs/media/ is NOT touched (recordings and explainers land there).
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
@@ -122,18 +121,6 @@ function markdown(src) {
 }
 
 // ---------- helpers ----------
-function mp4Seconds(file) { // read the mvhd box; no ffprobe needed
-  try {
-    const b = fs.readFileSync(file);
-    const at = b.indexOf('mvhd');
-    if (at < 0) return null;
-    const v = b[at + 4];
-    const ts = b.readUInt32BE(at + (v === 1 ? 24 : 16));
-    const dur = v === 1 ? Number(b.readBigUInt64BE(at + 28)) : b.readUInt32BE(at + 20);
-    return ts ? Math.round(dur / ts) : null;
-  } catch { return null; }
-}
-const clock = s => (s == null ? '' : `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`);
 function lastUpdated(file) {
   try {
     const d = execSync(`git log -1 --format=%cs -- "${file}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
@@ -156,14 +143,8 @@ for (const file of walk(SRC).sort()) {
   const { data, body } = parseFront(fs.readFileSync(file, 'utf8'));
   if (!data.title) { console.warn(`skip ${rel.join('/')}: no title`); continue; }
   const md = markdown(body);
-  const video = data.video && data.video.id ? data.video : null;
-  let vOut = null;
-  if (video) {
-    const secs = mp4Seconds(path.join(OUT, 'media', video.id + '.mp4')) ?? (typeof video.duration === 'number' ? video.duration : null);
-    vOut = { kind: video.kind || 'recording', src: `${SITE}/docs/media/${video.id}.mp4`, poster: `${SITE}/docs/media/${video.id}.jpg`, duration: secs };
-  }
   articles.push({
-    area, slug, data, body, md, video: vOut,
+    area, slug, data, body, md,
     id: data.id || `${area}/${slug}`,
     url: `${SITE}/docs/${area}/${slug}/`,
     order: typeof data.order === 'number' ? data.order : 999,
@@ -197,22 +178,20 @@ const topbar = active => `<header><div class="bar">
   <a class="brand" href="/" aria-label="Hadji home"><img src="/assets/wordmark.svg" alt="Hadji"></a>
   <a class="docs-tag" href="/docs/">Docs</a>
   <form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs"><div id="results" class="results" hidden></div></form>
-  <nav><a href="/docs/"${active === 'guides' ? ' class="on"' : ''}>Guides</a><a href="/docs/videos/"${active === 'videos' ? ' class="on"' : ''}>Videos</a><a href="/">Product</a><a class="pill" href="${APP}">Open Hadji</a></nav>
+  <nav><a href="/docs/"${active === 'guides' ? ' class="on"' : ''}>Guides</a><a href="/">Product</a><a class="pill" href="${APP}">Open Hadji</a></nav>
 </div></header>`;
 const footer = `<footer><div class="wrap"><span class="brand"><img src="/assets/wordmark.svg" alt="Hadji" style="height:20px"></span><span class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>© 2026 Hadji</span></div></footer>
 <script src="/docs/assets/docs.js"></script>
 </body></html>`;
 const sidenav = cur => `<nav class="side" aria-label="Guides">${areas.map(a => `<h6>${esc(a.title)}</h6>${a.items.map(x => `<a href="/docs/${x.area}/${x.slug}/"${x === cur ? ' class="open" aria-current="page"' : ''}>${esc(x.data.title)}</a>`).join('')}`).join('')}</nav>`;
-const card = x => `<a class="card" href="/docs/${x.area}/${x.slug}/"><b>${esc(x.data.title)}</b><span>${esc(x.data.summary || '')}</span>${x.video ? `<i class="vtag">▶ ${x.video.duration ? clock(x.video.duration) : 'Video'}</i>` : ''}</a>`;
+const card = x => `<a class="card" href="/docs/${x.area}/${x.slug}/"><b>${esc(x.data.title)}</b><span>${esc(x.data.summary || '')}</span></a>`;
 
 function articlePage(a) {
   const d = a.data;
-  const meta = [d.version || d.recorded ? `${a.video ? 'Recorded' : 'Written'} from Hadji ${d.version ? 'v' + String(d.version).replace(/^v/, '') : ''}${d.recorded ? ' on ' + niceDate(String(d.recorded)) : ''}`.replace(/\s+/g, ' ').trim() : `Updated ${niceDate(a.updated)}`,
+  const meta = [d.version || d.recorded ? `Written from Hadji ${d.version ? 'v' + String(d.version).replace(/^v/, '') : ''}${d.recorded ? ' on ' + niceDate(String(d.recorded)) : ''}`.replace(/\s+/g, ' ').trim() : `Updated ${niceDate(a.updated)}`,
     a.md.steps ? `${a.md.steps} step${a.md.steps === 1 ? '' : 's'}` : null,
     `about ${d.minutes || Math.max(1, Math.round(a.body.split(/\s+/).length / 180))} minute${(d.minutes || 0) === 1 ? '' : 's'}`].filter(Boolean).join(' · ');
   const area = areas.find(x => x.key === a.area);
-  const v = a.video;
-  const explainer = articles.find(x => x !== a && x.video && x.video.kind === 'explainer' && (x.data.screens || []).some(s => (d.screens || []).includes(s)));
   const toc = a.md.headings.map(h => `<a href="#${h.id}">${esc(h.text)}</a>`).join('');
   return `${head(`${d.title} — Hadji Docs`, d.summary || '', `/docs/${a.area}/${a.slug}/`)}
 <body>
@@ -224,11 +203,6 @@ ${topbar('guides')}
     <h1>${esc(d.title)}</h1>
     <p class="lead">${esc(d.summary || '')}</p>
     <p class="meta">${esc(meta)}</p>
-    ${v ? `<div class="video" data-src="${v.src}">
-      <video preload="metadata" playsinline poster="/docs/media/${esc(d.video.id)}.jpg"><source src="/docs/media/${esc(d.video.id)}.mp4" type="video/mp4"></video>
-      <button class="play" aria-label="Play video"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
-      <div class="vbar"><span class="chip">${v.kind === 'explainer' ? 'Explainer' : 'Screen recording'}</span><b>${esc(d.title)}</b><span class="time"><span class="cur">0:00</span> / <span class="dur">${v.duration ? clock(v.duration) : '--:--'}</span></span></div>
-    </div>` : ''}
     <div class="prose">
 ${a.md.html}
     </div>
@@ -236,31 +210,18 @@ ${a.md.html}
   </article>
   <aside class="rail">
     <div class="toc"><h6>On this page</h6>${toc || '<span class="dim">Short guide</span>'}</div>
-    ${explainer ? `<a class="watch" href="/docs/${explainer.area}/${explainer.slug}/"><i>▶</i><b>Watch how it works</b><span>${esc(explainer.data.title)}</span></a>` : v ? `<a class="watch" href="#top" onclick="document.querySelector('.video .play').click();return false"><i>▶</i><b>Watch how it works</b><span>${clock(v.duration) || 'Short video'} · ${esc(d.title)}</span></a>` : ''}
   </aside>
 </div>
 ${footer}`;
 }
 function homePage() {
-  return `${head('Docs — Hadji', 'Guides and videos for Hadji, the AI software factory.', '/docs/')}
+  return `${head('Docs — Hadji', 'Guides for Hadji, the AI software factory.', '/docs/')}
 <body>
 ${topbar('guides')}
 <main class="wrap home">
   <h1>Hadji Docs</h1>
-  <p class="lead">Short guides, each with a screen recording. Find what you need, or search above.</p>
+  <p class="lead">Short guides. Find what you need, or search above.</p>
   ${areas.length ? areas.map(a => `<section><h2>${esc(a.title)}</h2><div class="cards">${a.items.map(card).join('')}</div></section>`).join('\n') : '<p class="dim">No guides yet.</p>'}
-</main>
-${footer}`;
-}
-function videosPage() {
-  const vids = articles.filter(a => a.video).sort((a, b) => a.area.localeCompare(b.area) || byOrder(a, b));
-  return `${head('Videos — Hadji Docs', 'Screen recordings and explainers for Hadji.', '/docs/videos/')}
-<body>
-${topbar('videos')}
-<main class="wrap home">
-  <h1>Videos</h1>
-  <p class="lead">Every guide has a recording. Watch it, or open the guide for the steps.</p>
-  <div class="cards vids">${vids.map(a => `<a class="card vid" href="/docs/${a.area}/${a.slug}/"><span class="thumb" style="background-image:url(/docs/media/${esc(a.data.video.id)}.jpg)"><i>▶</i><em>${a.video.duration ? clock(a.video.duration) : ''}</em></span><b>${esc(a.data.title)}</b><span>${esc(a.data.summary || '')}</span></a>`).join('') || '<p class="dim">No videos yet.</p>'}</div>
 </main>
 ${footer}`;
 }
@@ -277,10 +238,9 @@ for (const a of articles) {
   write(path.join(dir, 'article.md'), `# ${a.data.title}\n\n${a.data.summary ? `> ${a.data.summary}\n\n` : ''}${md}\n`);
 }
 write(path.join(OUT, 'index.html'), homePage());
-write(path.join(OUT, 'videos', 'index.html'), videosPage());
 const manifest = articles.sort((a, b) => a.area.localeCompare(b.area) || byOrder(a, b)).map(a => ({
   id: a.id, title: a.data.title, summary: a.data.summary || '', url: a.url,
-  screens: a.data.screens || [], kind: a.data.kind || 'guide', video: a.video, updated: a.updated,
+  screens: a.data.screens || [], kind: a.data.kind || 'guide', updated: a.updated,
 }));
 write(path.join(OUT, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });

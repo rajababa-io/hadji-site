@@ -14,7 +14,6 @@ Open the **Deploy** tab. With no environments yet, it asks **How does this app s
 2. The picture shows the plan: your preview branch (often `dev`), then Preview, then your main branch, then Production.
 3. Click **Continue**. Hadji creates both environments.
 
-![Deploy tab, How does this app ship](https://hadji.ai/docs/media/shots/deploy-preview-1.png)
 
 The other choices are **Just production** (one live site) and **Something else** (start blank and add each environment yourself).
 
@@ -35,7 +34,6 @@ If GitHub already knows your deployment environments, the tab first shows **Foun
 
 A live preview of the chain at the top of the panel shows where it will sit.
 
-![Add environment panel](https://hadji.ai/docs/media/shots/deploy-preview-2.png)
 
 ## Using a GitHub Action
 
@@ -45,7 +43,6 @@ Pick the Action that does the deploy. Hadji starts it on the branch, and its run
 
 The new environment shows as a card. If it has an Action, it has a **Deploy now** button. If Hadji can track it, it says **Live** once the deploy is done.
 
-![Preview environment showing Live](https://hadji.ai/docs/media/shots/deploy-preview-3.png)
 
 ## Next
 

@@ -9,12 +9,6 @@
       "job"
     ],
     "kind": "guide",
-    "video": {
-      "kind": "recording",
-      "src": "https://hadji.ai/docs/media/sample-approve-a-change.mp4",
-      "poster": "https://hadji.ai/docs/media/sample-approve-a-change.jpg",
-      "duration": 15
-    },
     "updated": "2026-11-02"
   },
   {
@@ -26,7 +20,6 @@
       "/o/*/p/*/deploys"
     ],
     "kind": "concept",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -36,12 +29,6 @@
     "url": "https://hadji.ai/docs/deploy/preview/",
     "screens": [],
     "kind": "how-to",
-    "video": {
-      "kind": "recording",
-      "src": "https://hadji.ai/docs/media/deploy-preview.mp4",
-      "poster": "https://hadji.ai/docs/media/deploy-preview.jpg",
-      "duration": 36
-    },
     "updated": "2026-11-02"
   },
   {
@@ -51,7 +38,6 @@
     "url": "https://hadji.ai/docs/deploy/release/",
     "screens": [],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -63,7 +49,6 @@
       "/o/*/p/*/files"
     ],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -73,12 +58,6 @@
     "url": "https://hadji.ai/docs/how-it-works/how-a-session-works/",
     "screens": [],
     "kind": "explainer",
-    "video": {
-      "kind": "explainer",
-      "src": "https://hadji.ai/docs/media/how-a-session-works.mp4",
-      "poster": "https://hadji.ai/docs/media/how-a-session-works.jpg",
-      "duration": 72
-    },
     "updated": "2026-11-02"
   },
   {
@@ -88,12 +67,6 @@
     "url": "https://hadji.ai/docs/how-it-works/change-to-production/",
     "screens": [],
     "kind": "explainer",
-    "video": {
-      "kind": "explainer",
-      "src": "https://hadji.ai/docs/media/change-to-production.mp4",
-      "poster": "https://hadji.ai/docs/media/change-to-production.jpg",
-      "duration": 75
-    },
     "updated": "2026-11-02"
   },
   {
@@ -106,7 +79,6 @@
       "/o/*/p/*/issues"
     ],
     "kind": "concept",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -116,7 +88,6 @@
     "url": "https://hadji.ai/docs/issues/start-from-issue/",
     "screens": [],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -130,7 +101,6 @@
       "/o/*/p/*/code-map"
     ],
     "kind": "concept",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -142,7 +112,6 @@
       "/o/*/p/*/overview/pictures"
     ],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -154,7 +123,6 @@
       "/o/*?settings=phone"
     ],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -175,7 +143,6 @@
       "/m/*/p/*/new"
     ],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -187,7 +154,6 @@
       "/o/*"
     ],
     "kind": "concept",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -197,7 +163,6 @@
     "url": "https://hadji.ai/docs/projects/add-project/",
     "screens": [],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -210,7 +175,6 @@
       "/o/*/sessions"
     ],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -220,7 +184,6 @@
     "url": "https://hadji.ai/docs/sessions/status-colours/",
     "screens": [],
     "kind": "concept",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -230,7 +193,6 @@
     "url": "https://hadji.ai/docs/sessions/questions-and-approvals/",
     "screens": [],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -240,7 +202,6 @@
     "url": "https://hadji.ai/docs/sessions/side-chat/",
     "screens": [],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -250,7 +211,6 @@
     "url": "https://hadji.ai/docs/sessions/cost-and-context/",
     "screens": [],
     "kind": "concept",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -263,7 +223,6 @@
       "/o/*?settings=preferences"
     ],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -275,7 +234,6 @@
       "/o/*?settings=profile"
     ],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -287,7 +245,6 @@
       "/o/*?settings=notifications"
     ],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -300,7 +257,6 @@
       "/o/*?settings=accounts"
     ],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -312,7 +268,6 @@
       "/o/*?settings=ai"
     ],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -324,7 +279,6 @@
       "/o/*?settings=models"
     ],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -337,7 +291,6 @@
       "/o/*?settings=my-instructions"
     ],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -350,7 +303,6 @@
       "/o/*?settings=my-chat-image"
     ],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -362,7 +314,6 @@
       "/o/*?settings=chats"
     ],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -374,7 +325,6 @@
       "/o/*?settings=network"
     ],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -386,7 +336,6 @@
       "/o/*?settings=organization"
     ],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -399,7 +348,6 @@
       "/o/*?settings=projects/*/people"
     ],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -412,7 +360,6 @@
       "/o/*?settings=projects/*/secrets"
     ],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -424,7 +371,6 @@
       "/o/*?settings=github"
     ],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -436,7 +382,6 @@
       "/o/*?settings=audit"
     ],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -448,7 +393,6 @@
       "/o/*?settings=projects/*"
     ],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -458,7 +402,6 @@
     "url": "https://hadji.ai/docs/settings/video-skill/",
     "screens": [],
     "kind": "explainer",
-    "video": null,
     "updated": "2026-11-07"
   },
   {
@@ -470,12 +413,6 @@
       "inbox"
     ],
     "kind": "guide",
-    "video": {
-      "kind": "recording",
-      "src": "https://hadji.ai/docs/media/sample-start-a-job.mp4",
-      "poster": "https://hadji.ai/docs/media/sample-start-a-job.jpg",
-      "duration": 15
-    },
     "updated": "2026-11-02"
   },
   {
@@ -487,7 +424,6 @@
       "job"
     ],
     "kind": "guide",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -497,7 +433,6 @@
     "url": "https://hadji.ai/docs/start/what-hadji-is/",
     "screens": [],
     "kind": "concept",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -507,7 +442,6 @@
     "url": "https://hadji.ai/docs/start/first-session/",
     "screens": [],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -519,7 +453,6 @@
       "/new"
     ],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   },
   {
@@ -532,7 +465,6 @@
       "/invite/*/*"
     ],
     "kind": "how-to",
-    "video": null,
     "updated": "2026-11-02"
   }
 ]
