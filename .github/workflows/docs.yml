@@ -1,6 +1,6 @@
 name: Build docs
 # docs-src/**/*.md -> docs/ (pages, manifest.json, article.md). The result is committed
-# to main, and GitHub Pages serves main. docs/media/ is never touched by the build.
+# to main, and GitHub Pages serves main.
 on:
   push:
     branches: [main]

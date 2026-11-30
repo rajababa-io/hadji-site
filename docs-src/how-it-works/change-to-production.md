@@ -4,7 +4,6 @@ title: How a change reaches production
 summary: The path a change takes from a session to the live site, and who clicks what.
 screens: []
 kind: explainer
-video: { kind: explainer, id: change-to-production }
 order: 20
 ---
 

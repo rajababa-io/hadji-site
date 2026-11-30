@@ -6,7 +6,6 @@
 
 Jobs waiting for your OK show in **Needs you** on the left. Open one to see what Hadji did, check by check.
 
-![The job page with its checklist and the changed code](https://hadji.ai/docs/media/sample-run.png)
 
 ## 2. Read what changed
 
@@ -16,6 +15,5 @@ The right side shows the exact lines changed. Green was added, red was removed. 
 
 Tap **Approve** to ship. Tap **Later** to leave it waiting. Nothing ships until you choose. This works the same from your phone.
 
-![The approval card on the phone](https://hadji.ai/docs/media/sample-approve.png)
 
 > **Rather not click through it?** Ask Hadji: "ship the checkout fix". It shows you the same card and waits for your OK.

@@ -3,7 +3,7 @@
 // No dependencies: node docs-src/check.mjs
 //
 // Front matter is a small YAML subset: one `key: value` per line, values being a
-// plain string, a JSON-style list (`screens`), or a flow map (`video`).
+// plain string, a JSON-style list (`screens`).
 
 import { readdirSync, readFileSync, statSync } from "node:fs"
 import { dirname, join, relative, sep } from "node:path"
@@ -73,13 +73,6 @@ const REQUIRED_SCREENS = [
  */
 
 const KINDS = ["how-to", "explainer", "concept"]
-const VIDEO_KINDS = ["recording", "explainer"]
-/** Videos the brief names: id -> the guide that carries it. */
-const REQUIRED_VIDEOS = {
-  "change-to-production": "how-it-works/change-to-production",
-  "how-a-session-works": "how-it-works/how-a-session-works",
-  "deploy-preview": "deploy/preview",
-}
 
 const errors = []
 const fail = (file, msg) => errors.push(`${file}: ${msg}`)
@@ -143,7 +136,7 @@ for (const path of walk(root)) {
     continue
   }
   const { data, body } = parsed
-  const known = ["id", "title", "summary", "screens", "kind", "video", "order"]
+  const known = ["id", "title", "summary", "screens", "kind", "order"]
   for (const k of Object.keys(data)) if (!known.includes(k)) fail(file, `unknown field "${k}"`)
 
   const expectedId = file.replace(/\.md$/, "")
@@ -158,12 +151,6 @@ for (const path of walk(root)) {
     fail(file, 'screens must be a list of route patterns starting with "/" ([] if none)')
   }
   if (!KINDS.includes(data.kind)) fail(file, `kind must be one of ${KINDS.join(" | ")}`)
-  if (data.video !== undefined) {
-    const v = data.video
-    if (!VIDEO_KINDS.includes(v?.kind)) fail(file, `video.kind must be one of ${VIDEO_KINDS.join(" | ")}`)
-    if (!/^[a-z0-9-]+$/.test(v?.id ?? "")) fail(file, "video.id must be lower-case-with-dashes")
-    if (Object.keys(v ?? {}).some((k) => k !== "kind" && k !== "id")) fail(file, "video takes only kind and id")
-  }
   if (!/^\d+$/.test(String(data.order))) fail(file, "order must be a whole number")
   if (!/^# \S/m.test(body)) fail(file, "body needs a # heading")
   guides.push({ file, ...data, body })
@@ -195,17 +182,6 @@ for (const s of owner.keys()) {
   if (!REQUIRED_SCREENS.includes(s)) fail(owner.get(s), `screen "${s}" is not in REQUIRED_SCREENS in check.mjs; add it there if it is real`)
 }
 
-// Videos: unique ids, and the ones the brief names sit on their guides.
-const videos = new Map()
-for (const g of guides) {
-  if (!g.video) continue
-  if (videos.has(g.video.id)) fail(g.file, `video id "${g.video.id}" is also used by ${videos.get(g.video.id)}`)
-  videos.set(g.video.id, g.id)
-}
-for (const [vid, guide] of Object.entries(REQUIRED_VIDEOS)) {
-  if (videos.get(vid) !== guide) fail("(videos)", `video "${vid}" must be on guide ${guide}`)
-}
-
 // Links to other guides must land on a guide.
 for (const g of guides) {
   for (const m of g.body.matchAll(/\]\(\/docs\/([a-z0-9-]+\/[a-z0-9-]+)\/\)/g)) {
@@ -221,4 +197,4 @@ if (errors.length > 0) {
   console.error(`\n${errors.length} problem(s) in ${guides.length} guide(s).`)
   process.exit(1)
 }
-console.log(`✓ ${guides.length} guides, ${owner.size} screen patterns, ${videos.size} videos. All good.`)
+console.log(`✓ ${guides.length} guides, ${owner.size} screen patterns. All good.`)

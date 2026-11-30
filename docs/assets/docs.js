@@ -1,4 +1,4 @@
-// Client-side search over /docs/manifest.json, plus the video play button.
+// Client-side search over /docs/manifest.json.
 (function () {
   var q = document.getElementById('q'), box = document.getElementById('results'), items = null, sel = -1;
   function load() {
@@ -46,14 +46,4 @@
     document.addEventListener('keydown', function (e) { if (e.key === '/' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); q.focus(); } });
   }
 
-  var frame = document.querySelector('.video');
-  if (frame) {
-    var v = frame.querySelector('video'), cur = frame.querySelector('.cur'), dur = frame.querySelector('.dur');
-    var clock = function (s) { return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); };
-    v.addEventListener('loadedmetadata', function () { if (isFinite(v.duration)) dur.textContent = clock(v.duration); });
-    v.addEventListener('timeupdate', function () { cur.textContent = clock(v.currentTime); });
-    v.addEventListener('play', function () { frame.classList.add('playing'); v.controls = true; });
-    v.addEventListener('ended', function () { frame.classList.remove('playing'); v.controls = false; });
-    frame.addEventListener('click', function (e) { if (e.target === v && v.controls) return; if (v.paused) v.play(); else if (!v.controls) v.pause(); });
-  }
 })();

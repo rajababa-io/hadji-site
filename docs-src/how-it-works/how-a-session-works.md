@@ -4,7 +4,6 @@ title: How a session works
 summary: What happens from your first message until the work is merged.
 screens: []
 kind: explainer
-video: { kind: explainer, id: how-a-session-works }
 order: 10
 ---
 
