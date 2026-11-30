@@ -9,7 +9,7 @@
       "job"
     ],
     "kind": "guide",
-    "updated": "2026-11-02"
+    "updated": "2026-11-30"
   },
   {
     "id": "deploy/environments",
@@ -29,7 +29,7 @@
     "url": "https://hadji.ai/docs/deploy/preview/",
     "screens": [],
     "kind": "how-to",
-    "updated": "2026-11-02"
+    "updated": "2026-11-30"
   },
   {
     "id": "deploy/release",
@@ -58,7 +58,7 @@
     "url": "https://hadji.ai/docs/how-it-works/how-a-session-works/",
     "screens": [],
     "kind": "explainer",
-    "updated": "2026-11-02"
+    "updated": "2026-11-30"
   },
   {
     "id": "how-it-works/change-to-production",
@@ -67,7 +67,7 @@
     "url": "https://hadji.ai/docs/how-it-works/change-to-production/",
     "screens": [],
     "kind": "explainer",
-    "updated": "2026-11-02"
+    "updated": "2026-11-30"
   },
   {
     "id": "issues/board",
@@ -413,7 +413,7 @@
       "inbox"
     ],
     "kind": "guide",
-    "updated": "2026-11-02"
+    "updated": "2026-11-30"
   },
   {
     "id": "sample-what-is-a-check",
