@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hadji: hundreds of sessions, nothing slips</title>
+<meta name="description" content="Hadji runs many AI coding sessions at once and shows every one by state, on your desk and your phone. Requests reach the right person.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="#top" aria-label="Hadji home"><img src="assets/wordmark.svg" alt="Hadji" width="55" height="22"></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#routing">Who does what</a>
+      <a href="#security">Security</a>
+      <a href="#github">GitHub</a>
+      <a href="#team">Team</a>
+    </nav>
+    <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeXhepqTlClRulPfzfcVWBVjMBx3YRTRbz-kNk48ORORa-Zxw/viewform" target="_blank" rel="noopener">Get early access</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="hero-top">
+      <h1>Hundreds of sessions. Nothing slips.</h1>
+      <div>
+        <p class="lead">Your team’s sessions, grouped by what they need, on desk and phone.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeXhepqTlClRulPfzfcVWBVjMBx3YRTRbz-kNk48ORORa-Zxw/viewform" target="_blank" rel="noopener">Get early access</a>
+          <a class="btn" href="#routing">See who does what</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="deck">
+      <div>
+        <div class="wall" aria-label="Example workspace: sessions grouped by state">
+          <div class="wall-bar"><strong>Northwind</strong> all projects, by state <span class="measure" id="clock">14:02 UTC</span></div>
+          <div class="wall-cols">
+            <div class="col col-turn"><div class="col-head st-turn"><span class="ring"></span><span class="lbl">Your turn</span> <span class="n" data-n="turn">3</span></div><ul class="rows" data-col="turn"></ul></div>
+            <div class="col"><div class="col-head st-work"><span class="ring"></span><span class="lbl">Working</span> <span class="n" data-n="work">128</span></div><ul class="rows" data-col="work"></ul><div class="more" data-more="work"></div></div>
+            <div class="col"><div class="col-head st-ci"><span class="ring"></span><span class="lbl">Waiting on CI</span> <span class="n" data-n="ci">41</span></div><ul class="rows" data-col="ci"></ul><div class="more" data-more="ci"></div></div>
+            <div class="col"><div class="col-head st-ready"><span class="ring"></span><span class="lbl">Ready to archive</span> <span class="n" data-n="ready">63</span></div><ul class="rows" data-col="ready"></ul><div class="more" data-more="ready"></div></div>
+          </div>
+        </div>
+        <p class="wall-cap">Example workspace, built in the console’s own colours. Sessions move on their own; only the pink ones wait for you.</p>
+      </div>
+      <div class="phone-col">
+        <div class="phone" aria-label="The same workspace on a phone">
+          <div class="phone-screen">
+            <div class="push" id="push"><b>Question for you</b><span id="push-t">#431 Refund emails in Spanish</span></div>
+            <div class="ph-top"><img src="assets/icon.svg" alt="" width="18" height="18">Hadji <span class="badge" data-n="turn">3</span></div>
+            <div class="ph-group st-turn"><span class="ring"></span><span class="lbl">Your turn</span> <span class="n" data-n="turn">3</span></div>
+            <ul class="ph-rows rows" data-col="turn-ph"></ul>
+            <div class="ph-group st-work"><span class="ring"></span>Working <span class="n" data-n="work">128</span></div>
+            <ul class="ph-rows rows" data-col="work-ph"></ul>
+            <div class="ph-group st-ci"><span class="ring"></span>Waiting on CI <span class="n" data-n="ci">41</span></div>
+            <div class="ph-group st-ready"><span class="ring"></span>Ready to archive <span class="n" data-n="ready">63</span></div>
+          </div>
+        </div>
+        <p class="sync">Same count, same moment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band" id="how">
+  <div class="container band-grid">
+    <div>
+      <h2>An idea goes in. Software comes out.</h2>
+      <p>Each job is a GitHub issue. A session builds it, tests run, a second agent reviews, and it stops for your OK before it ships.</p>
+    </div>
+    <div class="fig-wrap">
+      <div id="fig" role="img" aria-label="Jobs ride a conveyor through a checker arch to a gate, where each waits for an OK before it ships"></div>
+      <span class="fig-label" data-a="in">Idea in<span class="measure">an issue</span></span>
+      <span class="fig-label top" data-a="check">Checks<span class="measure">tests and a second review</span></span>
+      <span class="fig-label top" data-a="ok">Your OK<span class="measure">nothing ships without it</span></span>
+      <span class="fig-label" data-a="out">Shipped<span class="measure">merged and live</span></span>
+      <span class="fig-read measure muted" id="fig-read" aria-live="off"></span>
+    </div>
+  </div>
+</div>
+
+<section id="routing">
+  <div class="container">
+    <div class="sec-head">
+      <h2>Every request finds the right person</h2>
+      <p>A session never waits on whoever happens to be online. It asks by role, and the ask lands in that person’s tray and on their phone.</p>
+    </div>
+
+    <div class="route" id="route" aria-label="A key request, step by step">
+      <div class="route-track"><div class="route-fill" id="route-fill"></div></div>
+      <div class="step" data-s="0"><h3>A session needs a key</h3><p>To finish the shop’s staging work it needs database access.</p><span class="tag">online-shop</span></div>
+      <div class="step" data-s="1"><h3>It asks for a small key</h3><p>Made from your Supabase master key, scoped to one project.</p><span class="tag">supabase</span></div>
+      <div class="step" data-s="2"><h3>It lands with your approvers</h3><p>In their For you tray and as a phone push. Your infra lead is one.</p><span class="tag">up to 3 approvers</span></div>
+      <div class="step" data-s="3"><h3>Approve and make key</h3><p>One tap, on the desk or the phone. The master key never enters a sandbox.</p><span class="tag">30 days</span></div>
+      <div class="step" data-s="4"><h3>Into the project’s secrets</h3><p>The session carries on. Every step is in the audit log.</p><span class="tag">audit log</span></div>
+    </div>
+
+    <div class="route-shots">
+      <div>
+        <div class="shot shot-wide shot-foryou"><img src="assets/shots/for-you-desktop.png" alt="A For you step in the Hadji console: numbered instructions with Reply and Mark done" loading="lazy" width="2880" height="1800"></div>
+        <p class="cap">A For you step: numbered instructions, then Reply or Mark done.</p>
+      </div>
+      <div>
+        <div class="phone"><div class="phone-screen"><img src="assets/shots/for-you-phone.png" alt="The same For you step on a phone" loading="lazy" width="780" height="1688"></div></div>
+      </div>
+    </div>
+
+    <div class="also">
+      <h3>The same routing for everything else</h3>
+      <ul class="ruled">
+        <li><b>A website the sandbox cannot reach</b><span>The session asks for the host. Your admins allow or refuse it.</span></li>
+        <li><b>A new connector</b><span>Any session can propose an MCP server. It waits in your admins’ trays.</span></li>
+        <li><b>Session image steps</b><span>Proposed by a session, tried in a fresh sandbox, approved by an admin.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="security">
+  <div class="container">
+    <div class="sec-head">
+      <h2>Keys stay where you put them</h2>
+      <p>Your big keys never leave the vault. Sessions get small ones, for one project, and you see who got what.</p>
+    </div>
+    <div class="sec-grid">
+      <div>
+        <div class="keys">
+          <div class="master"><b>Master key</b><span class="measure muted">Supabase, org owners only</span></div>
+          <div class="small-keys">
+            <div class="sk">online-shop<span class="measure">30 days</span></div>
+            <div class="sk">gym-door-app<span class="measure">90 days</span></div>
+            <div class="sk">website<span class="measure">7 days</span></div>
+          </div>
+          <p class="note">Each small key reaches one project. Renew it from your phone when it runs out.</p>
+        </div>
+        <ul class="ruled">
+          <li><b>Org, Project, Personal</b><span>Three layers of secrets. The nearest wins, and the org can lock one.</span></li>
+          <li><b>The agent never sees values</b><span>People paste them into a secure form. Stored with AES-256-GCM.</span></li>
+          <li><b>Closed network by default</b><span>A sandbox reaches only the hosts an admin allowed.</span></li>
+          <li><b>One sandbox per session</b><span>Organisations are kept apart in the database itself.</span></li>
+          <li><b>Audit log</b><span>Every key made, every value revealed, every approval.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="shot shot-secrets"><img src="assets/shots/settings-secrets-desktop.png" alt="Settings, Secrets: records grouped as Org and Project, one locked, values hidden" loading="lazy" width="2880" height="1800"></div>
+        <p class="cap">Settings, Secrets. Values are never listed; revealing one is written to the audit log.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="github">
+  <div class="container">
+    <div class="sec-head">
+      <h2>Your GitHub board, kept honest</h2>
+      <p>Issues move through the columns you already use. Each card shows what its session is doing right now.</p>
+    </div>
+    <div class="board" aria-label="Example issue board with session states">
+      <div class="bcol"><div class="bhead">Todo <span class="n">2</span></div>
+        <div class="card"><span class="id">#436</span> Gift cards at checkout<span class="chip muted">no session yet</span></div>
+        <div class="card"><span class="id">#438</span> Low stock alert email<span class="chip st-turn"><span class="ring"></span>Waiting for your Go</span></div>
+      </div>
+      <div class="bcol"><div class="bhead">Blocked <span class="n">1</span></div>
+        <div class="card"><span class="id">#421</span> Discount codes at checkout<span class="chip st-turn"><span class="ring"></span>To do for you</span><span class="sub">needs staging webhooks</span></div>
+      </div>
+      <div class="bcol"><div class="bhead">In Progress <span class="n">2</span></div>
+        <div class="card"><span class="id">#413</span> Apple Pay button on the cart<span class="chip st-work"><span class="ring"></span>Working</span><span class="sub">sub-issue of #412</span></div>
+        <div class="card"><span class="id">#418</span> Stripe webhook retries twice<span class="chip st-turn"><span class="ring"></span>Question for you</span></div>
+      </div>
+      <div class="bcol"><div class="bhead">In Review <span class="n">2</span></div>
+        <div class="card"><span class="id">#412</span> Checkout: pay with Apple Pay<span class="chip st-work"><span class="ring"></span>Working</span><span class="sub">1 of 3 sub-issues done</span></div>
+        <div class="card"><span class="id">#415</span> Receipts show the card brand<span class="chip st-ci"><span class="ring"></span>Waiting on CI</span></div>
+      </div>
+      <div class="bcol"><div class="bhead">Done <span class="n">1</span></div>
+        <div class="card"><span class="id">#414</span> Domain file for Apple Pay<span class="chip st-ready"><span class="ring"></span>Ready to archive</span><span class="sub">PR #430 merged</span></div>
+      </div>
+    </div>
+    <div class="gh-notes">
+      <div><h3>Sub-issues</h3><p>A session can start up to five child sessions. Each child’s issue becomes a sub-issue of yours.</p></div>
+      <div><h3>Safe merging</h3><p>A merge queue batches changes, so ten green pull requests stay green together.</p></div>
+      <div><h3>Bot pull requests</h3><p>Dependabot opens one; a session reviews it and asks whether to merge.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="place">
+  <div class="container">
+    <div class="sec-head">
+      <h2>Never lose your place</h2>
+      <p>Long jobs outlast any one conversation. Hadji keeps the thread, so you and the agent can pick it up cold.</p>
+    </div>
+    <div class="place-grid">
+      <div>
+        <div class="shot shot-details"><img src="assets/shots/details-desktop.png" alt="Session details: owner, branch, pull request, checks, context and cost, with three nested sessions" loading="lazy" width="2880" height="1800"></div>
+        <p class="cap">Session details: owner, branch, pull request, checks, context and cost.</p>
+      </div>
+      <div>
+        <div class="handoff">
+          <h3>Handoff</h3>
+          <p>When a conversation gets long, the session writes this note and carries on fresh, in the same session.</p>
+          <dl>
+            <dt>Done</dt><dd>What landed, and where</dd>
+            <dt>Left</dt><dd>What is still open</dd>
+            <dt>Traps</dt><dd>What not to try again</dd>
+          </dl>
+        </div>
+        <ul class="ruled">
+          <li><b>Nested sessions</b><span>Five children at once, three levels deep. The parent wakes when a child opens a pull request, merges or stalls.</span></li>
+          <li><b>Side chat</b><span>Ask about a session without interrupting it.</span></li>
+          <li><b>Session details</b><span>Owner, branch, pull request, checks, context and cost, always one click away.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="container">
+    <div class="sec-head">
+      <h2>Run it as a team</h2>
+      <p>Roles decide who approves what. Admins keep the list of skills and connectors short and checked.</p>
+    </div>
+    <div class="team-grid">
+      <div>
+        <div class="shot"><img src="assets/shots/settings-members-desktop.png" alt="Settings, Members: people with Owner, Admin and Member roles" loading="lazy" width="2880" height="1800"></div>
+        <h3>Members and roles</h3>
+        <p>Owner, Admin, Member, and Viewer per project. Invite by email or by company domain.</p>
+      </div>
+      <div>
+        <div class="shot"><img src="assets/shots/settings-skills-desktop.png" alt="Settings, Skills: skills with You, Project and Workspace switches" loading="lazy" width="2880" height="1800"></div>
+        <h3>Skills</h3>
+        <p>Add one from a zip, a folder, GitHub or a session’s draft. Its scripts and websites are shown before it goes on.</p>
+      </div>
+      <div>
+        <div class="shot"><img src="assets/shots/settings-connectors-desktop.png" alt="Settings, Connectors: MCP servers added by admins" loading="lazy" width="2880" height="1800"></div>
+        <h3>Connectors</h3>
+        <p>Admins add MCP servers. A session can propose one; the approval waits in the admins’ trays.</p>
+      </div>
+    </div>
+    <ul class="ruled team-rows">
+      <li><b>Hand over ownership</b><span>Move a session or a project to someone else, with its history.</span></li>
+      <li><b>Slack</b><span>Name @Hadji in a channel to start a session as you. It posts only after you confirm.</span></li>
+      <li><b>Share a session</b><span>Send a teammate the link; they see what you see.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="container">
+    <div class="sec-head">
+      <h2>Hadji builds Hadji</h2>
+      <p>Counted on Hadji’s own GitHub, in one week: October 18 to 24, 2026.</p>
+    </div>
+    <div class="figures">
+      <div class="figure-cell"><div class="big">392</div><p>changes merged</p></div>
+      <div class="figure-cell"><div class="big">46</div><p>releases</p></div>
+    </div>
+    <div class="stories">
+      <div>
+        <div class="shot"><img src="assets/gym-dashboard.webp" alt="The gym's dashboard: members, today's activity and 30 days of purchases" loading="lazy"></div>
+        <h3>Door codes for OMNI Tahoe</h3>
+        <p>Buy a membership online, get a door code by email. It runs the front door every day.</p>
+      </div>
+      <div>
+        <div class="shot"><img src="assets/van.webp" alt="A camper van's control screen and the phone app that mirrors it" loading="lazy"></div>
+        <h3>A control screen for a camper van</h3>
+        <p>Heat, power, water and lights, on the van and on a phone. Sketch to prototype in days.</p>
+      </div>
+    </div>
+    <div class="close">
+      <h2>Put your backlog on the wall</h2>
+      <div>
+        <p>Early access is open to small teams now.</p>
+        <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeXhepqTlClRulPfzfcVWBVjMBx3YRTRbz-kNk48ORORa-Zxw/viewform" target="_blank" rel="noopener">Get early access</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div><img src="assets/wordmark.svg" alt="Hadji" width="50" height="20"></div>
+      <div><h3>Product</h3><ul><li><a href="#routing">Who does what</a></li><li><a href="#security">Security</a></li><li><a href="#github">GitHub</a></li></ul></div>
+      <div><h3>Team</h3><ul><li><a href="#team">Roles and Slack</a></li><li><a href="#place">Handoff</a></li><li><a href="#proof">Proof</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/docs">Docs</a></li></ul></div>
+    </div>
+    <p class="foot-note">Conveyor drawing: Hairline (MIT), by Lucas Markes.</p>
+  </div>
+</footer>
+
+<script>document.documentElement.classList.replace("no-js", "js");</script>
+<script src="assets/wall.js"></script>
+<script src="assets/hairline/kernel.js"></script>
+<script>
+window.hairline = (figure) => {
+  HL.inject(document);
+  const stage = document.getElementById("fig"), out = document.getElementById("fig-read");
+  stage.setAttribute("data-hairline", figure.name);
+  stage.setAttribute("data-hairline-theme", "dark");
+  const wrap = stage.parentElement;
+  stage.addEventListener("hl-anchors", (e) => {
+    const place = () => {
+      const r = stage.getBoundingClientRect(), w = wrap.getBoundingClientRect();
+      for (const [k, p] of Object.entries(e.detail)) {
+        const el = wrap.querySelector(`[data-a="${k}"]`);
+        const x = r.left - w.left + p[0] / 400 * r.width, y = r.top - w.top + p[1] / 320 * r.height;
+        el.style.left = x + "px";
+        el.style.top = (el.classList.contains("top") ? y - 8 : y + (k === "out" ? 16 : 30)) + "px";
+      }
+    };
+    place();
+    addEventListener("resize", place);
+  });
+  const svg = HL.mk("svg", { viewBox: "0 0 400 320", "aria-hidden": "true" }, stage);
+  figure.mount({ stage, svg, read: { set textContent(v) { out.textContent = v; } } }, figure.range[1]);
+};
+</script>
+<script src="assets/hairline/gate.js"></script>
+</body>
+</html>

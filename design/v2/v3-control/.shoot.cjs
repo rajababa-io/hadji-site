@@ -1,0 +1,30 @@
+const { chromium } = require('/home/user/.cache/hairline-look/node_modules/playwright-core');
+(async () => {
+  const b = await chromium.launch({ executablePath: '/usr/bin/chromium' });
+  const out = '/tmp/v2/v3-control/shots/';
+  const p = await b.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 });
+  const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type()==='error' && errs.push(m.text()));
+  await p.goto('http://localhost:8783/', { waitUntil: 'networkidle' });
+  await p.evaluate(() => document.fonts.ready);
+  await p.evaluate(() => window.__seek(4.2, 0)); await p.screenshot({ path: out + '01-hero.png' });
+  await p.evaluate(() => window.__seek(5.6, 0)); await p.screenshot({ path: out + '01-hero-b-yourturn.png' });
+  await p.evaluate(() => window.__seek(11, 0)); await p.screenshot({ path: out + '01-hero-c.png' });
+  await p.evaluate(() => document.body.classList.add('shooting'));
+  const sec = async (sel, name) => { const el = await p.$(sel); await el.scrollIntoViewIfNeeded(); await p.waitForTimeout(400); await el.screenshot({ path: out + name }); };
+  await sec('#how', '02-how.png');
+  await p.waitForTimeout(1500); await sec('#how', '02-how-b.png');
+  for (const [r, n] of [[0, 'a'], [4.5, 'b'], [9, 'c']]) { await p.evaluate(r => window.__seek(4.2, r), r); await sec('#routing', `03-routing-${n}.png`); }
+  await sec('#security', '04-security.png');
+  await sec('#github', '05-github.png');
+  await sec('#place', '06-place.png');
+  await sec('#team', '07-team.png');
+  await sec('#proof', '08-proof-cta.png');
+  await sec('footer', '09-footer.png');
+  const m = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  await m.goto('http://localhost:8783/', { waitUntil: 'networkidle' });
+  await m.evaluate(() => window.__seek(5.6, 0));
+  await m.screenshot({ path: out + 'phone-hero.png' });
+  await m.screenshot({ path: out + 'phone-full.png', fullPage: true });
+  console.log('errors:', errs);
+  await b.close();
+})();

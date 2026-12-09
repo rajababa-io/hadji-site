@@ -1,0 +1,34 @@
+[
+ {
+  "shape": "Stat-Led (swapped to brief sections)",
+  "theme": "rim",
+  "axes": "dark/grotesk-sans/warm",
+  "hero": "Settled",
+  "nav": "banner",
+  "footer": "index columns",
+  "imagery": "product",
+  "photos": [],
+  "entry": "index.html",
+  "fingerprint": "v3-control",
+  "sections": [
+   "hero wall+phone",
+   "how it works gate",
+   "routing",
+   "security",
+   "github",
+   "place",
+   "team",
+   "proof+close",
+   "footer"
+  ],
+  "signature": "session wall synced with phone",
+  "waived": [
+   "58",
+   "rim-round",
+   "rim-type"
+  ],
+  "prompt": "Hadji v3 control room",
+  "date": "2026-12-09",
+  "mode": "build"
+ }
+]

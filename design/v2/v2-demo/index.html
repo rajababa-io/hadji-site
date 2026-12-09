@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hadji: your software team, on every screen</title>
+<meta name="description" content="Hadji runs AI sessions that build, check and ship software, and stop for your OK. The same session on your laptop and your phone.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bodoni-moda-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<header class="mast">
+  <div class="container">
+    <nav class="start" aria-label="Sections">
+      <a href="#line">How it works</a>
+      <a href="#tour">Tour</a>
+      <a href="#proof">Proof</a>
+    </nav>
+    <a class="brand" href="#top" aria-label="Hadji home"><img src="assets/wordmark.svg" alt="Hadji" width="64" height="26"></a>
+    <div class="end"><a class="btn btn--primary btn--sm" href="https://docs.google.com/forms/d/e/1FAIpQLSeXhepqTlClRulPfzfcVWBVjMBx3YRTRbz-kNk48ORORa-Zxw/viewform" target="_blank" rel="noopener">Get early access</a></div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <div>
+        <h1 id="hero-title">Your software team, on every screen</h1>
+        <p class="lead">Start a job on your laptop. Answer it from your phone.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeXhepqTlClRulPfzfcVWBVjMBx3YRTRbz-kNk48ORORa-Zxw/viewform" target="_blank" rel="noopener">Get early access</a>
+          <a class="btn btn--ghost" href="#line">How it works</a>
+        </div>
+      </div>
+
+      <div class="demo state-0" id="demo" aria-label="The same Hadji session on a laptop and a phone">
+        <div class="devices">
+          <div class="laptop">
+            <div class="lid"><div class="screen" id="desk">
+              <div class="pan">
+                <img class="on" src="assets/shots/main-desktop.webp" alt="Hadji on a laptop: the session list beside a working session, #412 Checkout: pay with Apple Pay" data-s="0">
+                <img src="assets/shots/menu-desktop.webp" alt="The project menu open on the laptop: Online shop, Gym door app, Website, Ops" data-s="1" loading="lazy">
+                <img src="assets/shots/ask-desktop.webp" alt="A question card on the laptop: How should the shop skip a webhook it already handled?" data-s="2" loading="lazy">
+                <img src="assets/shots/for-you-desktop.webp" alt="A For you step on the laptop: add stripe.com webhooks for the staging shop, with Reply and Mark done" data-s="3 4" loading="lazy">
+                <span class="tap" style="--x:67.4%;--y:56.6%;--w:50px;--h:24px" aria-hidden="true"></span>
+              </div>
+            </div></div>
+            <div class="base" aria-hidden="true"></div>
+          </div>
+          <div class="phone">
+            <div class="screen" id="pocket">
+              <img class="on" src="assets/shots/main-phone.webp" alt="The same session on a phone" data-s="0">
+              <img src="assets/shots/menu-phone.webp" alt="The menu open on the phone: Your turn, Working, Waiting on CI, Ready to archive" data-s="1" loading="lazy">
+              <img src="assets/shots/ask-phone.webp" alt="The same question card on the phone" data-s="2" loading="lazy">
+              <img src="assets/shots/for-you-phone.webp" alt="The same For you step on the phone" data-s="3 4" loading="lazy">
+              <span class="tap" style="--x:84.4%;--y:50.4%;--w:44px;--h:22px" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+        <div class="steps" role="group" aria-label="Demo steps">
+          <button class="play" type="button" id="play" aria-label="Pause the demo" aria-pressed="false">
+            <svg viewBox="0 0 14 14" aria-hidden="true" class="i-pause"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg>
+            <svg viewBox="0 0 14 14" aria-hidden="true" class="i-play" hidden><path d="M3 1.5v11l9.5-5.5z"/></svg>
+          </button>
+          <button type="button" data-step="0" aria-current="step">Sessions</button>
+          <button type="button" data-step="1">Menu</button>
+          <button type="button" data-step="2">A question</button>
+          <button type="button" data-step="3">For you</button>
+          <button type="button" data-step="4">Done</button>
+        </div>
+        <p class="caption" id="caption" aria-live="polite">A session is working. Laptop and phone show the same list.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="line" aria-labelledby="line-title">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="line-title">Ideas go in. Working software comes out.</h2>
+        <p>Each crate is one job. None ships without its checks and your OK.</p>
+      </div>
+      <div class="line-fig">
+        <svg class="leads" id="leads" aria-hidden="true"></svg>
+        <div id="fig" role="img" aria-label="A conveyor carries job crates under a checker arch to a gate, where each crate waits for an OK before it moves on and ships"></div>
+        <ol class="parts" id="parts">
+          <li data-part="in"><span class="what">The crates</span><h3>Your idea</h3><p>Plain words become a GitHub issue.</p></li>
+          <li data-part="moving"><span class="what">The belt</span><h3>A session builds it</h3><p>In its own sandbox.</p></li>
+          <li data-part="checking"><span class="what">The arch</span><h3>Checks and a review</h3><p>Tests, then a second agent reviews.</p></li>
+          <li data-part="waiting"><span class="what">The gate</span><h3>Your OK</h3><p>It stops and asks.</p></li>
+          <li data-part="approved"><span class="what">The far end</span><h3>Shipped</h3><p>Merged, released, issue closed.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="tour" aria-labelledby="tour-title">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="tour-title">What is inside, from the real console</h2>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Features">
+        <button role="tab" type="button" id="t-gh" aria-controls="p-gh" aria-selected="true">GitHub</button>
+        <button role="tab" type="button" id="t-sec" aria-controls="p-sec" aria-selected="false" tabindex="-1">Security</button>
+        <button role="tab" type="button" id="t-ses" aria-controls="p-ses" aria-selected="false" tabindex="-1">Sessions</button>
+        <button role="tab" type="button" id="t-sk" aria-controls="p-sk" aria-selected="false" tabindex="-1">Skills and connectors</button>
+        <button role="tab" type="button" id="t-team" aria-controls="p-team" aria-selected="false" tabindex="-1">Team and Slack</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-gh" aria-labelledby="t-gh" tabindex="0">
+        <div class="frame"><img src="assets/shots/issue.webp" alt="GitHub issue #412 in Hadji: status In Review, its session Working, pull request #429, checks running, three sub-issues" loading="lazy" width="1500" height="1125"></div>
+        <div class="copy">
+          <h3>Work lives in GitHub issues</h3>
+          <p>Every job is an issue on your board: Todo, Blocked, In Progress, In Review, Done.</p>
+          <p>Each issue shows its session, pull request and checks.</p>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-sec" aria-labelledby="t-sec" tabindex="0">
+        <div class="frame"><img src="assets/shots/settings-secrets.webp" alt="Secrets settings: records in Org, Project and Personal layers, values hidden" loading="lazy" width="1500" height="1075"></div>
+        <div class="copy">
+          <h3>Keys stay with the people who own them</h3>
+          <p>Secrets are encrypted, filled through a secure form, and the agent never sees a value.</p>
+          <ol class="keyflow" aria-label="How a session gets a key">
+            <li><b>Master key</b><span>Supabase or Vercel, held by org owners, never in a sandbox</span></li>
+            <li><b>Small key for one project</b><span>a session asks for only what its job needs</span></li>
+            <li class="ok"><b>Key approvers say yes</b><span>Approve and make key, from their tray or phone</span></li>
+            <li><b>Audit log</b><span>every step written down</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-ses" aria-labelledby="t-ses" tabindex="0">
+        <div class="frame"><img src="assets/shots/details-desktop.webp" alt="Session details beside a session: branch, pull request #433, five checks, context used and cost" loading="lazy" width="1600" height="1000"></div>
+        <div class="copy">
+          <h3>Many sessions, and you never lose your place</h3>
+          <p>A session can start up to five child sessions at once, each in its own sandbox with its own sub-issue.</p>
+          <p>When a session fills up, it writes a handoff note and carries on fresh, in the same session.</p>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-sk" aria-labelledby="t-sk" tabindex="0">
+        <div class="frame-pair">
+          <div class="frame"><img src="assets/shots/settings-skills.webp" alt="Skills settings: Pictures, 1Password, Stripe and Sentry skills with their switches" loading="lazy" width="1500" height="1075"></div>
+          <div class="frame"><img src="assets/shots/settings-connectors.webp" alt="Connectors settings: Linear, Notion and Shopify docs MCP servers" loading="lazy" width="1500" height="1075"></div>
+        </div>
+        <div class="copy">
+          <h3>Teach it your tools</h3>
+          <p>Add a skill from a zip, a folder, GitHub, or a draft a session wrote. You review its scripts and keys first.</p>
+          <p>Connectors bring in MCP servers. Any session can propose one; the request lands with your admins.</p>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-team" aria-labelledby="t-team" tabindex="0">
+        <div class="frame"><img src="assets/shots/settings-members.webp" alt="Members settings: owner, admin and members, plus an agent member" loading="lazy" width="1500" height="1075"></div>
+        <div class="copy">
+          <h3>Your team, and Slack</h3>
+          <p>Invite people by email or company domain as Owner, Admin or Member. Hand over ownership when someone moves on.</p>
+          <p>Name @Hadji in a Slack channel to start a session as you. It posts only after you confirm.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="proof" aria-labelledby="proof-title">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="proof-title">Hadji builds Hadji</h2>
+        <p>Counted on Hadji’s own GitHub, the week of October 18 to 24, 2026.</p>
+      </div>
+      <div class="figures">
+        <div><div class="figure">392</div><p>changes merged into Hadji in one week.</p></div>
+        <div><div class="figure">46</div><p>releases to production that same week.</p></div>
+      </div>
+      <div class="stories">
+        <article class="story">
+          <img src="assets/gym-dashboard.webp" alt="The gym's dashboard: members, what happened today, and 30 days of purchases" loading="lazy" width="1600" height="1000">
+          <h3>Door codes for <a href="https://omnitahoe.com" target="_blank" rel="noopener">OMNI Tahoe</a></h3>
+          <p>Buy a membership online, get a door code by email. It runs the front door every day.</p>
+        </article>
+        <article class="story">
+          <img src="assets/van.webp" alt="A camper van's control screen and the phone app that mirrors it" loading="lazy" width="1600" height="752">
+          <h3>A control screen for a camper van</h3>
+          <p>Heat, power, water and lights on the van’s screen and a phone app, working in days.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-title">
+    <div class="container">
+      <div>
+        <h2 id="close-title">Hand it the backlog</h2>
+        <p>Opening to a few teams first.</p>
+      </div>
+      <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeXhepqTlClRulPfzfcVWBVjMBx3YRTRbz-kNk48ORORa-Zxw/viewform" target="_blank" rel="noopener">Get early access</a>
+    </div>
+  </section>
+</main>
+
+<footer class="colophon">
+  <div class="container">
+    <img src="assets/wordmark.svg" alt="Hadji" width="54" height="22">
+    <p>The conveyor drawing uses <a href="https://github.com/lucasmarkes/hairline">Hairline</a> (MIT). Screens are from the real Hadji console with sample data. <a href="#">Privacy</a>, <a href="#">Terms</a>. Copyright 2026 Hadji.</p>
+  </div>
+</footer>
+
+<script>
+/* one timeline drives both devices */
+(() => {
+  const demo = document.getElementById("demo");
+  const caption = document.getElementById("caption");
+  const play = document.getElementById("play");
+  const stepBtns = [...demo.querySelectorAll("[data-step]")];
+  const imgs = [...demo.querySelectorAll("img[data-s]")];
+  const pan = demo.querySelector("#desk .pan");
+  const STEP = 3.6, N = 5, TOTAL = STEP * N;
+  const words = [
+    "A session is working. Laptop and phone show the same list.",
+    "Open the menu on either one. Same projects, same waiting count.",
+    "A question comes in. It waits on both screens until you answer.",
+    "A step only you can take lands in For you, with numbered instructions.",
+    "Mark it done on your phone. The laptop shows it at the same moment.",
+  ];
+  const zoom = [
+    { s: 1, x: "50%", y: "50%" },
+    { s: 1.18, x: "0%", y: "20%" },
+    { s: 1.22, x: "40%", y: "70%" },
+    { s: 1.22, x: "50%", y: "80%" },
+    { s: 1.4, x: "66%", y: "60%" },
+  ];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  let t = 0, last = 0, paused = false, visible = true, raf = 0, shown = -1;
+
+  function show(i) {
+    if (i === shown) return;
+    shown = i;
+    demo.className = "demo state-" + i + (demo.classList.contains("noanim") ? " noanim" : "");
+    imgs.forEach((im) => im.classList.toggle("on", im.dataset.s.split(" ").includes(String(i))));
+    stepBtns.forEach((b, k) => (k === i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")));
+    caption.textContent = words[i];
+    const z = reduce.matches ? zoom[0] : zoom[i];
+    pan.style.setProperty("--ox", z.x); pan.style.setProperty("--oy", z.y);
+    pan.style.transform = "scale(" + z.s + ")";
+  }
+  function frame(now) {
+    raf = 0;
+    if (paused || !visible || reduce.matches) return;
+    t = (t + Math.max(0, Math.min(0.1, (now - last) / 1000))) % TOTAL;
+    last = now;
+    show(Math.floor(t / STEP));
+    raf = requestAnimationFrame(frame);
+  }
+  function run() { if (!raf && !paused && visible && !reduce.matches) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function setPaused(p) {
+    paused = p;
+    play.setAttribute("aria-pressed", String(p));
+    play.setAttribute("aria-label", p ? "Play the demo" : "Pause the demo");
+    play.querySelector(".i-pause").toggleAttribute("hidden", p);
+    play.querySelector(".i-play").toggleAttribute("hidden", !p);
+    if (!p) run();
+  }
+  play.addEventListener("click", () => setPaused(!paused));
+  stepBtns.forEach((b, k) => b.addEventListener("click", () => { t = k * STEP; show(k); setPaused(true); }));
+  new IntersectionObserver((es) => { visible = es[0].isIntersecting; run(); }).observe(demo);
+  function applyMotion() {
+    if (reduce.matches) { setPaused(true); show(2); } else run();
+  }
+  reduce.addEventListener("change", applyMotion);
+  applyMotion();
+  show(reduce.matches ? 2 : 0);
+  run();
+  /* for screenshots: pause the timeline at t seconds, with no crossfade */
+  window.__seek = (sec) => {
+    demo.classList.add("noanim");
+    setPaused(true);
+    t = sec % TOTAL; shown = -1;
+    show(Math.floor(t / STEP));
+  };
+})();
+
+/* the tour tabs */
+(() => {
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const select = (tab, focus) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tab.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => select(t));
+    t.addEventListener("keydown", (e) => {
+      const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (k) { e.preventDefault(); select(tabs[(i + k + tabs.length) % tabs.length], true); }
+      if (e.key === "Home") { e.preventDefault(); select(tabs[0], true); }
+      if (e.key === "End") { e.preventDefault(); select(tabs[tabs.length - 1], true); }
+    });
+  });
+  select(tabs[0]);
+  window.__tab = (id) => select(document.getElementById(id));
+})();
+</script>
+
+<script src="assets/hairline/kernel.js"></script>
+<script>
+window.hairline = (figure) => {
+  HL.inject(document);
+  const stage = document.getElementById("fig");
+  const parts = [...document.querySelectorAll("#parts [data-part]")];
+  stage.setAttribute("data-hairline", figure.name);
+  stage.setAttribute("data-hairline-theme", "dark");
+  const svg = HL.mk("svg", { viewBox: "0 0 400 320", "aria-hidden": "true" }, stage);
+  const leads = document.getElementById("leads"), wrap = stage.parentElement;
+  let anchors = null, paths = {};
+  function drawLeads() {
+    if (!anchors) return;
+    const W = wrap.getBoundingClientRect(), F = svg.getBoundingClientRect();
+    leads.setAttribute("viewBox", `0 0 ${W.width} ${W.height}`);
+    leads.replaceChildren();
+    const k = F.width / 400;
+    parts.forEach((li) => {
+      const a = anchors[li.dataset.part], L = li.getBoundingClientRect();
+      const ax = F.left - W.left + a[0] * k, ay = F.top - W.top + a[1] * k + 6;
+      const lx = L.left - W.left + 0.5, ly = L.top - W.top - 6, mid = ly - 22 - 14 * Math.abs(parts.indexOf(li) - 2);
+      const d = `M${ax.toFixed(1)} ${ay.toFixed(1)} V${mid.toFixed(1)} H${lx.toFixed(1)} V${ly.toFixed(1)}`;
+      const p = HL.mk("path", { d, class: "lead" }, leads);
+      HL.mk("circle", { cx: ax.toFixed(1), cy: (ay - 3).toFixed(1), r: 2.5, class: "lead-dot" }, leads);
+      paths[li.dataset.part] = p;
+    });
+  }
+  new ResizeObserver(drawLeads).observe(wrap);
+  const read = {
+    anchors(a) { anchors = a; requestAnimationFrame(drawLeads); },
+    set textContent(v) {
+      parts.forEach((p) => p.classList.toggle("live", p.dataset.part === v));
+      Object.entries(paths).forEach(([k, p]) => p.classList.toggle("on", k === v));
+    },
+  };
+  figure.mount({ stage, svg, read }, figure.range[1]);
+};
+</script>
+<script src="assets/hairline/gate-motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+[
+ {
+  "shape": "Feature Stack (tabs)",
+  "theme": "kiln",
+  "axes": "dark/high-contrast-serif/warm",
+  "hero": "Counter",
+  "nav": "masthead",
+  "footer": "colophon block",
+  "imagery": "product",
+  "photos": [],
+  "entry": "hadji v2 demo-first",
+  "fingerprint": "devices-sync+hairline-line+tabs+figures",
+  "sections": [
+   "hero",
+   "line",
+   "tour",
+   "proof",
+   "close",
+   "footer"
+  ],
+  "signature": "one session on laptop and phone in sync",
+  "waived": [
+   "80",
+   "77"
+  ],
+  "prompt": "Hadji marketing site v2, same session every screen",
+  "date": "2026-12-09",
+  "mode": "build"
+ }
+]
