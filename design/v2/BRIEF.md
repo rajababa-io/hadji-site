@@ -1,0 +1,35 @@
+# Hadji marketing site v2 — shared brief for mockup builders
+
+Mockups only. Never edit /home/user/workspace/rajababa-io/hadji-site (the live repo) or the app repos. Work in your own folder under /tmp/v2/.
+
+## Current site
+/home/user/workspace/rajababa-io/hadji-site/index.html — dark (#08090A), Outfit font (Google Fonts may be blocked in the sandbox: vendor fonts from npm `@fontsource/outfit` if needed), orange accent #FF6B2C used sparingly, wordmark at assets/wordmark.svg, icon assets/icon.svg. Hero today = Hairline "Gate" figure (assets/hairline/kernel.js + gate.js, MIT, @lucasmarkes/hairline): job crates on a conveyor pass a checker arch to a gate where one waits for your OK.
+
+## Owner's asks (all versions should answer them)
+1. Motion on the illustration (Hairline rule 07 allows AMBIENT motion inside `register(stage, tick)`: crates can ride the belt continuously, the checker scans, the gate waits; must sleep offscreen and respect reduced motion). Hairline skill: /home/user/.hadji/skills/hairline-create/SKILL.md, rules.md, kernel.js index. Never edit kernel.js.
+2. Explain the illustration: how your ideas come out the other end as real, high-quality software (idea → issue → session builds → checks + second-agent review → stops for your OK → shipped).
+3. REAL app mockups, desktop AND phone. Real screenshots rendered from the real console code are in /tmp/screens/out/ (2x, dark Hadji theme): main, menu, ask, for-you, details, issue, settings-skills, settings-connectors, settings-members, settings-secrets (each -desktop.png 2880x1800 and -phone.png 780x1688), plus settings-menu-phone.png. Use these, not hand-drawn fake UI. Device frames: build simple CSS frames (laptop/browser bezel and phone) — never a hand-drawn OS window with fake traffic lights cluttering it; a quiet bezel is fine.
+4. Animations showing e.g. the full menu opening, and web + phone kept IN SYNC (same session, same state, same moment: "what you see on the web is what you see on your phone"). Do it with one timeline driving both device frames through the screenshot states (main → menu → ask card → for-you step), crossfades/pans; reduced-motion = static.
+5. Issues are GitHub issues with statuses — do NOT show "Needs you" as a board column. Real board columns: Todo, Blocked, In Progress, In Review, Done. "Your turn / Question for you / To do for you / Working / Waiting on CI / Ready to archive" are session states shown on an issue.
+6. Features to demonstrate or list: GitHub integration, security model (master keys → small keys), skills & connectors, hundreds of sessions in parallel and never losing your place (handoff), collaboration, Slack, changing ownership, routing a key request to the right person.
+
+## Facts (real product names — use them; invent nothing else)
+- Sessions: "New session"; a session can start up to 5 child sessions at once, three levels deep; each runs in its own sandbox; each child's issue becomes a GitHub sub-issue. Parent is woken when a child opens a PR, merges, is ready or stalls. States: Your turn (Question for you / To do for you / New reply), Working, Waiting on CI, Merging, Ready to archive, Archived. "Handoff": the session writes a note (done, left, traps) and continues fresh in the same session — this is the "never lose your place" story. "Side chat" asks about a session without interrupting it. "Session details": owner, branch, PR, checks, context, cost. Ask-first mode: "Waiting for your Go".
+- GitHub: issues board columns Todo, Blocked, In Progress, In Review, Done; label `status: in progress` while a session works; PR closes issue; CI watch; "Safe merging" (merge queue + batching); bot PRs (Dependabot) get a session that reviews and asks whether to merge.
+- Security: "Master keys" (Supabase or Vercel; only org owners manage them; value never enters a sandbox). A session asks with a key request for a SMALL key scoped to ONE project made from a master key; up to 3 "Key approvers" get "Approve and make key" in their For you tray and a phone push; key lands in the project's secrets; renew on phone; every step audited. Secrets: Org / Project / Personal layers, nearest wins, org can lock; AES-256-GCM; secure form, the agent never sees values. Sandbox network default-deny; a session asks for a host, an admin allows or refuses. One sandbox per session; orgs separated by row-level security. Audit log.
+- Routing to the right person: key requests go to Key approvers; host requests, connector proposals and Session image proposals go to admins' trays; "For you" steps carry numbered instructions + Done/Reply. (Tagging a NAMED person is NOT a feature yet — routing is by role. If you show the "tag the infrastructure person" idea, show it as role routing: "goes to your key approvers", e.g. the infra lead is a key approver.)
+- Skills: add from zip, folder, GitHub, or a draft a session wrote; person reviews scripts/websites/keys before adding; per You / Project / Workspace switches. Connectors (MCP servers): admins add; any session can propose one, approval lands in admins' trays.
+- Collaboration: roles Owner / Admin / Member (+ Viewer per project); invite by email or company domain; agents as members; "Hand over ownership"; project owner (Project settings → Owner); Share a session.
+- Slack: name @Hadji in a channel to start a session as you; reads threads from a link; posts only after you confirm; answer and continue from Slack buttons; your DM with Hadji is your "needs you" board. Gmail read-only threads.
+- Models: Claude, Codex (OpenAI), plus OpenCode, Pi, Copilot; Small/Medium/Large with backup model; bring your own subscriptions.
+- Phone: installable web app (iPhone, Add to Home Screen), push notifications + badge; same live data as desktop (realtime), same project tabs, same waiting count everywhere.
+- Real numbers already on the site (OK to reuse): 392 changes merged into Hadji in one week (Oct 18–24, 2026); 46 releases that week. Real stories: Door codes for OMNI Tahoe; camper van control screen. No other metrics, logos or testimonials.
+
+## Writing
+Plain words for owners/product people, not engineers. Short headlines, no hype words, no exclamation marks, no tracked uppercase eyebrows. CTA: "Get early access" (Google Form link in current index.html).
+
+## Deliverable (each builder)
+- /tmp/v2/<version>/index.html (self-contained; assets copied in), served via `python3 -m http.server <port>`.
+- Screenshots with playwright-core (require from /home/user/.cache/hairline-look/node_modules/playwright-core, executablePath /usr/bin/chromium), deviceScaleFactor 2: hero at 1280x800 → shots/01-hero.png, then one shot per major section at 1280 wide (shots/02-..png etc., clip to the section), plus phone 390x844 hero → shots/phone-hero.png. For animated sections capture 2–3 frames of the animation (e.g. shots/04-sync-a.png, -b, -c) by pausing the timeline at set points (expose window.__seek(t) or similar).
+- Look at every shot; fix broken ones (max 3 rounds).
+- Report: list of shot paths, one line each; the page's section list; which skills you used and how; anything faked or left out.
