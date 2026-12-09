@@ -17,7 +17,7 @@
 <link rel="canonical" href="https://hadji.ai/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #08090A; --panel: #0F1011; --panel2: #141516; --line: #1E1F22; --line2: #2A2B2F;
@@ -36,71 +36,74 @@
   header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 20px; letter-spacing: -.01em; }
   .brand img { height: 28px; width: auto; display: block; }
-  nav { display: flex; align-items: center; gap: 28px; font-size: 14px; color: var(--mute); }
+  nav { display: flex; align-items: center; gap: 24px; font-size: 14px; color: var(--mute); }
   nav a:hover { color: var(--fg); }
-  .pill { background: var(--fg); color: var(--bg); padding: 7px 14px; border-radius: 999px; font-weight: 600; font-size: 14px; white-space: nowrap; }
+  nav a.cta { color: var(--fg); font-weight: 500; }
+  .pill { display: inline-flex; align-items: center; height: 36px; background: var(--fg); color: var(--bg); padding: 0 16px; border-radius: 10px; font-weight: 500; font-size: 14px; white-space: nowrap; box-shadow: inset 0 1px 0 rgba(255,255,255,.12); transition: background-color .15s ease; }
   .pill:hover { background: #fff; }
 
   /* hero: short headline, then the app fills the first screen */
-  .hero { padding: 44px 0 30px; display: flex; justify-content: space-between; align-items: end; gap: 40px; }
-  h1 { font-size: clamp(36px, 3.8vw, 52px); line-height: 1.02; letter-spacing: -.04em; font-weight: 600; margin: 0; }
-  .hero .eyebrow { display: block; margin-bottom: 14px; color: var(--tan); font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .hero { padding: 48px 0 32px; display: flex; justify-content: space-between; align-items: end; gap: 40px; }
+  h1 { font-size: clamp(36px, 3.8vw, 52px); line-height: 1.02; letter-spacing: -.035em; font-weight: 500; margin: 0; }
+  .hero .eyebrow { display: block; margin-bottom: 12px; color: var(--mute); font-size: 15px; font-weight: 400; }
   .hero-sub { margin-top: 12px; color: var(--mute); font-size: 18px; max-width: 62ch; }
   .hero-sub b { color: var(--fg); font-weight: 500; }
-  .hero-cta { display: flex; flex-direction: column; align-items: end; gap: 12px; font-size: 15px; color: var(--mute); flex: none; }
-  .hero-cta .pill { padding: 11px 20px; font-size: 15px; }
+  .hero-cta { display: flex; flex-direction: column; align-items: end; gap: 16px; font-size: 15px; color: var(--mute); flex: none; }
+  .hero-cta .pill { height: 44px; padding: 0 20px; font-size: 15px; }
+  .hero-cta .sec { display: inline-flex; align-items: center; gap: 8px; transition: color .15s ease; }
+  .hero-cta .sec svg { flex: none; }
   .hero-cta a:not(.pill):hover { color: var(--fg); }
 
   .stage { position: relative; }
   .app { border: 1px solid var(--line2); border-radius: 14px; background: var(--panel); overflow: hidden;
-         box-shadow: 0 0 0 1px rgba(255,255,255,.02), 0 40px 120px rgba(0,0,0,.7), 0 -30px 120px rgba(255,107,44,.05);
-         display: grid; grid-template-columns: 220px 1fr 360px; height: 600px; font-size: 13.5px; }
-  .side { border-right: 1px solid var(--line); padding: 14px 10px; color: var(--mute); }
-  .side .org { display: flex; align-items: center; gap: 8px; color: var(--fg); font-weight: 600; padding: 4px 8px 14px; }
+         box-shadow: 0 0 0 1px rgba(255,255,255,.02), 0 40px 120px rgba(0,0,0,.6);
+         display: grid; grid-template-columns: 220px 1fr 360px; height: 600px; font-size: 13px; }
+  .side { border-right: 1px solid var(--line); padding: 16px 12px; color: var(--mute); }
+  .side .org { display: flex; align-items: center; gap: 8px; color: var(--fg); font-weight: 500; padding: 4px 8px 16px; }
   .side .org img { width: 18px; }
-  .side .it { display: flex; align-items: center; gap: 9px; padding: 6px 8px; border-radius: 6px; }
+  .side .it { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border-radius: 6px; margin-bottom: 2px; }
   .side .it.on { background: var(--panel2); color: var(--fg); }
   .side .it .n { margin-left: auto; font-size: 12px; color: var(--dim); }
-  .side h6 { margin: 18px 8px 6px; font-size: 12px; font-weight: 500; color: var(--dim); }
+  .side h6 { margin: 24px 8px 8px; font-size: 12px; font-weight: 500; color: var(--dim); }
   .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
   .ico { width: 14px; height: 14px; border: 1.5px solid currentColor; border-radius: 4px; opacity: .8; flex: none; }
 
   .main { display: flex; flex-direction: column; min-width: 0; }
-  .bar { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 18px; border-bottom: 1px solid var(--line); color: var(--mute); white-space: nowrap; overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 16px; border-bottom: 1px solid var(--line); color: var(--mute); white-space: nowrap; overflow: hidden; }
   .bar b { color: var(--fg); font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
   .bar .chip { margin-left: auto; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line2); border-radius: 999px; padding: 2px 9px; font-size: 12px; color: var(--mute); }
-  .live { color: var(--tan); border-color: rgba(255,107,44,.35); }
-  .live i { width: 6px; height: 6px; border-radius: 50%; background: var(--tan); animation: pulse 1.4s infinite; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; height: 24px; border: 1px solid var(--line2); border-radius: 6px; padding: 0 8px; font-size: 12px; color: var(--mute); }
+  .live { color: var(--fg); }
+  .live i { width: 6px; height: 6px; border-radius: 50%; background: var(--tan); }
   @keyframes pulse { 50% { opacity: .25; } }
 
-  .run { padding: 22px 26px 0; overflow: hidden; flex: 1; }
-  .run h3 { margin: 0 0 4px; font-size: 21px; font-weight: 600; letter-spacing: -.01em; }
+  .run { padding: 24px 24px 0; overflow: hidden; flex: 1; }
+  .run h3 { margin: 0 0 4px; font-size: 20px; font-weight: 500; letter-spacing: -.01em; }
   .run .ask { color: var(--mute); margin: 0 0 16px; }
   .steps { list-style: none; margin: 0 0 16px; padding: 0; }
-  .steps li { display: flex; align-items: center; gap: 10px; padding: 5px 0; color: var(--mute); }
+  .steps li { display: flex; align-items: center; gap: 12px; min-height: 28px; padding: 2px 0; color: var(--mute); }
   .steps li.done { color: var(--fg); }
   .steps li .s { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--dim); flex: none; display: grid; place-items: center; font-size: 10px; }
   .steps li.done .s { background: var(--green); border-color: var(--green); color: var(--bg); }
   .steps li.now .s { border-color: var(--tan); border-top-color: transparent; animation: spin 1s linear infinite; }
   .steps li .t { margin-left: auto; color: var(--dim); font-size: 12px; font-family: var(--mono); }
   @keyframes spin { to { transform: rotate(360deg); } }
-  .term { background: #060707; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font: 12.5px/1.65 var(--mono); color: #9DA3AC; height: 200px; overflow: hidden; }
-  .term .ok { color: var(--green); } .term .k { color: var(--tan); } .term .c { color: var(--dim); }
+  .term { background: #060707; border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; font: 12px/1.7 var(--mono); color: #9DA3AC; height: 200px; overflow: hidden; }
+  .term .ok { color: var(--green); } .term .k { color: #C9CCD1; } .term .w { color: var(--tan); } .term .c { color: var(--dim); }
   .term .cur { display: inline-block; width: 7px; height: 14px; background: var(--fg); vertical-align: -2px; animation: pulse 1s steps(1) infinite; }
 
   .right { border-left: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; }
-  .fileh { display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 14px; border-bottom: 1px solid var(--line); color: var(--mute); font: 12px var(--mono); }
+  .fileh { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 16px; border-bottom: 1px solid var(--line); color: var(--mute); font: 12px var(--mono); }
   .fileh .plus { color: var(--green); margin-left: auto; } .fileh .minus { color: var(--red); }
   .diff { font: 12px/1.7 var(--mono); padding: 8px 0; color: #9DA3AC; flex: 1; overflow: hidden; }
-  .diff div { padding: 0 14px; white-space: pre; }
+  .diff div { padding: 0 16px; white-space: pre; }
   .diff .a { background: rgba(76,183,130,.09); color: #C8EBD7; } .diff .d { background: rgba(235,87,87,.09); color: #F0C2C2; }
-  .diff .ln { color: var(--dim); display: inline-block; width: 26px; }
-  .wait { margin: 12px; border: 1px solid rgba(255,107,44,.35); background: rgba(255,107,44,.06); border-radius: 12px; padding: 14px; }
+  .diff .ln { color: var(--dim); display: inline-block; width: 28px; }
+  .wait { margin: 12px; border: 1px solid var(--line2); background: var(--panel2); border-radius: 12px; padding: 16px; }
   .wait .h { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 6px; }
-  .wait p { margin: 0 0 12px; color: #C9CCD1; font-size: 13.5px; }
+  .wait p { margin: 0 0 12px; color: #C9CCD1; font-size: 13px; }
   .btns { display: flex; gap: 8px; }
-  .btn { flex: 1; text-align: center; padding: 8px; border-radius: 8px; font-weight: 600; font-size: 13.5px; border: 1px solid var(--line2); color: var(--fg); }
+  .btn { flex: 1; text-align: center; padding: 8px; border-radius: 8px; font-weight: 500; font-size: 13px; border: 1px solid var(--line2); color: var(--fg); }
   .btn.go { background: var(--tan); border-color: var(--tan); color: var(--ink); }
 
   /* phone */
@@ -108,31 +111,31 @@
            box-shadow: 0 30px 90px rgba(0,0,0,.8); }
   .phone .scr { height: 100%; border-radius: 31px; background: var(--panel); overflow: hidden; display: flex; flex-direction: column; font-size: 12.5px; }
   .phone .notch { width: 80px; height: 22px; background: #000; border-radius: 0 0 14px 14px; margin: 0 auto 8px; flex: none; }
-  .phone .ph { display: flex; align-items: center; gap: 8px; padding: 0 14px 10px; border-bottom: 1px solid var(--line); font-weight: 600; }
+  .phone .ph { display: flex; align-items: center; gap: 8px; padding: 0 16px 12px; border-bottom: 1px solid var(--line); font-weight: 500; }
   .phone .ph img { width: 18px; }
   .phone .msgs { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-  .phone .me { align-self: end; background: var(--fg); color: var(--ink); border-radius: 14px 14px 4px 14px; padding: 8px 11px; max-width: 85%; }
-  .phone .hj { background: var(--panel2); border: 1px solid var(--line); border-radius: 14px 14px 14px 4px; padding: 9px 11px; color: #C9CCD1; max-width: 92%; }
-  .phone .card { border: 1px solid rgba(255,107,44,.35); background: rgba(255,107,44,.06); border-radius: 12px; padding: 10px; }
+  .phone .me { align-self: end; background: var(--fg); color: var(--ink); border-radius: 14px 14px 4px 14px; padding: 8px 12px; max-width: 85%; }
+  .phone .hj { background: var(--panel2); border: 1px solid var(--line); border-radius: 14px 14px 14px 4px; padding: 8px 12px; color: #C9CCD1; max-width: 92%; }
+  .phone .card { border: 1px solid var(--line2); background: var(--panel2); border-radius: 12px; padding: 12px; }
   .phone .card b { display: block; margin-bottom: 4px; }
   .phone .card .btns { margin-top: 8px; }
-  .phone .btn { padding: 7px; font-size: 12.5px; }
-  .phone .inp { margin: 10px; border: 1px solid var(--line2); border-radius: 999px; padding: 8px 12px; color: var(--dim); }
-  .stage .phone { position: absolute; right: -26px; bottom: -48px; transform: scale(.82); transform-origin: bottom right; }
+  .phone .btn { padding: 8px; font-size: 12px; }
+  .phone .inp { margin: 12px; border: 1px solid var(--line2); border-radius: 12px; padding: 8px 12px; color: var(--dim); }
+  .stage .phone { position: absolute; right: -24px; bottom: -48px; transform: scale(.82); transform-origin: bottom right; }
   /* On wide screens the phone carries the approval, so the window's own card steps aside. */
   @media (min-width: 1101px) { .stage .wait { display: none; } }
 
   /* sections */
-  section { border-top: 1px solid var(--line); padding: 120px 0 110px; }
-  #team { margin-top: 110px; }
+  section { border-top: 1px solid var(--line); padding: 120px 0 112px; }
+  #team { margin-top: 112px; }
   .sh { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 64px; }
-  h2 { font-size: clamp(36px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -.035em; font-weight: 600; margin: 0; }
-  .sh p { font-size: 19px; color: var(--mute); margin: 6px 0 0; max-width: 36ch; }
+  h2 { font-size: clamp(36px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -.035em; font-weight: 500; margin: 0; }
+  .sh p { font-size: 18px; color: var(--mute); margin: 6px 0 0; max-width: 36ch; }
   .sh p b { color: var(--fg); font-weight: 500; }
   .feat { display: grid; grid-template-columns: 1fr 1fr 1fr; margin-top: 44px; font-size: 14px; color: var(--mute); }
-  .feat > div { padding-left: 18px; border-left: 1px solid var(--line); }
+  .feat > div { padding-left: 20px; border-left: 1px solid var(--line); }
   .feat > div:first-child { border: 0; padding: 0; color: var(--dim); }
-  .feat span { display: block; padding: 3px 0; }
+  .feat span { display: block; padding: 4px 0; }
 
   .frame { border: 1px solid var(--line2); border-radius: 14px; background: var(--panel); overflow: hidden; box-shadow: 0 30px 100px rgba(0,0,0,.6); }
 
@@ -140,41 +143,41 @@
   .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 16px; font-size: 13px; }
   .col h5 { display: flex; align-items: center; gap: 8px; margin: 2px 4px 10px; font-size: 13px; font-weight: 500; }
   .col h5 em { font-style: normal; color: var(--dim); }
-  .card { background: var(--panel2); border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; margin-bottom: 8px; }
+  .card { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin-bottom: 8px; }
   .card .id { display: flex; justify-content: space-between; font: 11px var(--mono); color: var(--dim); }
   .card .tt { margin: 3px 0 8px; }
   .card .meta { display: flex; gap: 6px; align-items: center; color: var(--mute); font-size: 12px; }
-  .kind { font: 10.5px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
-  .k-build { color: var(--tan); } .k-connect { color: var(--blue); } .k-answer { color: var(--green); } .k-plan { color: var(--amber); }
+  .kind { font: 11px var(--mono); color: var(--dim); }
+  
   .ava { width: 18px; height: 18px; border-radius: 5px; overflow: hidden; flex: none; }
   .ava img { width: 18px; display: block; }
-  .prog { height: 3px; border-radius: 3px; background: var(--line2); margin-top: 9px; overflow: hidden; }
-  .prog i { display: block; height: 100%; background: var(--tan); animation: grow 6s ease-in-out infinite alternate; }
+  .prog { height: 4px; border-radius: 2px; background: var(--line2); margin-top: 8px; overflow: hidden; }
+  .prog i { display: block; height: 100%; width: 60%; background: var(--mute); }
   @keyframes grow { from { width: 20%; } to { width: 85%; } }
 
   /* models */
   .models { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
-  .jobs .r { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+  .jobs .r { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--line); font-size: 14px; }
   .jobs .r:last-child { border: 0; }
   .jobs .r small { display: block; color: var(--mute); font-size: 13px; }
-  .pick { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); background: var(--panel2); border-radius: 8px; padding: 6px 10px; font: 12.5px var(--mono); color: var(--fg); }
+  .pick { display: inline-flex; align-items: center; gap: 8px; height: 32px; border: 1px solid var(--line2); background: var(--panel2); border-radius: 8px; padding: 0 12px; font: 12px var(--mono); color: var(--fg); }
   .pick::after { content: "▾"; color: var(--dim); }
-  .pick i { width: 7px; height: 7px; border-radius: 50%; }
-  .keys { padding: 20px; font-size: 14.5px; }
-  .keys h4 { margin: 0 0 14px; font-size: 13px; font-weight: 500; color: var(--mute); }
+  .pick i { display: none; }
+  .keys { padding: 20px; font-size: 14px; }
+  .keys h4 { margin: 0 0 12px; font-size: 13px; font-weight: 500; color: var(--mute); }
   .keys .r { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
   .keys .r span { margin-left: auto; font: 12px var(--mono); }
-  .keys .note { color: var(--mute); font-size: 13.5px; margin: 16px 0 0; }
+  .keys .note { color: var(--mute); font-size: 13px; margin: 16px 0 0; }
 
   /* checks + record */
   .two { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; }
-  .checks { padding: 8px 18px 12px; }
+  .checks { padding: 8px 20px 12px; }
   .checks .r { display: flex; align-items: center; gap: 10px; padding: 10px 4px; border-bottom: 1px solid var(--line); font-size: 14px; }
   .checks .r:last-child { border: 0; }
   .checks .r .t { margin-left: auto; font: 12px var(--mono); color: var(--dim); }
   .ok { color: var(--green); }
   .rec { font-size: 14px; }
-  .rec .r { display: grid; grid-template-columns: 52px 1fr auto; gap: 14px; padding: 11px 18px; border-bottom: 1px solid var(--line); color: var(--mute); }
+  .rec .r { display: grid; grid-template-columns: 52px 1fr auto; gap: 16px; padding: 12px 20px; border-bottom: 1px solid var(--line); color: var(--mute); }
   .rec .r:last-child { border: 0; }
   .rec .r b { color: var(--fg); font-weight: 500; }
   .rec .r .t { font: 12px var(--mono); color: var(--dim); }
@@ -182,31 +185,31 @@
   /* phone section */
   .mobile { display: grid; grid-template-columns: 1fr auto; gap: 60px; align-items: center; }
   .mobile ul { list-style: none; padding: 0; margin: 0; font-size: 17px; }
-  .mobile li { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-  .mobile li b { display: block; font-weight: 600; }
+  .mobile li { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .mobile li b { display: block; font-weight: 500; }
   .mobile li span { color: var(--mute); font-size: 15px; }
-  .mobile li i { font-style: normal; color: var(--tan); font: 13px var(--mono); padding-top: 3px; }
+  .mobile li i { font-style: normal; color: var(--dim); font: 13px var(--mono); padding-top: 4px; }
 
   /* built with */
   .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
-  .stat { border: 1px solid var(--line2); border-radius: 14px; background: var(--panel); padding: 22px 24px; }
-  .stat b { display: block; font-size: 44px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+  .stat { border: 1px solid var(--line2); border-radius: 14px; background: var(--panel); padding: 24px; }
+  .stat b { display: block; font-size: 44px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -.02em; line-height: 1.1; }
   .stat span { color: var(--mute); font-size: 14px; }
   .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .shots .frame img { width: 100%; display: block; filter: brightness(.9); }
-  .cap { padding: 16px 18px; border-top: 1px solid var(--line); }
-  .cap b { display: block; font-weight: 600; font-size: 17px; }
+  .cap { padding: 16px 20px; border-top: 1px solid var(--line); }
+  .cap b { display: block; font-weight: 500; font-size: 17px; }
   .cap b a { border-bottom: 1px solid var(--line2); } .cap b a:hover { border-color: var(--fg); }
   .cap span { color: var(--mute); font-size: 14px; }
 
-  .end { text-align: center; padding: 150px 0; border-top: 1px solid var(--line); background: radial-gradient(600px 260px at 50% 100%, rgba(255,107,44,.10), transparent); }
-  .end h2 { margin-bottom: 14px; }
-  .end p { color: var(--mute); font-size: 19px; margin: 0 0 32px; }
-  .big { display: inline-block; background: var(--fg); color: var(--bg); padding: 13px 22px; border-radius: 999px; font-weight: 600; }
+  .end { text-align: center; padding: 128px 0; border-top: 1px solid var(--line); }
+  .end h2 { margin-bottom: 16px; }
+  .end p { color: var(--mute); font-size: 18px; margin: 0 0 32px; }
+  .big { display: inline-flex; align-items: center; height: 48px; background: var(--fg); color: var(--bg); padding: 0 24px; border-radius: 10px; font-weight: 500; box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
   .big:hover { background: #fff; }
   footer { border-top: 1px solid var(--line); padding: 40px 0 60px; color: var(--dim); font-size: 14px; }
   footer .wrap { display: flex; justify-content: space-between; align-items: center; }
-  footer .legal a { margin-right: 22px; } footer .legal a:hover { color: var(--fg); }
+  footer .legal a { margin-right: 24px; } footer .legal a:hover { color: var(--fg); }
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
 
@@ -216,8 +219,8 @@
   }
   @media (max-width: 860px) {
     .wrap { padding: 0 20px; }
-    nav a:not(.pill) { display: none; }
-    .hero { flex-direction: column; align-items: start; gap: 22px; padding-top: 36px; }
+    nav a:not(.cta) { display: none; }
+    .hero { flex-direction: column; align-items: start; gap: 24px; padding-top: 40px; }
     .hero-cta { align-items: start; }
     .app { grid-template-columns: 1fr; height: auto; } .right { display: none; }
     .run { padding-bottom: 20px; } .steps li .t { display: none; }
@@ -233,11 +236,11 @@
   @media (max-width: 520px) { .board { grid-template-columns: 1fr; } }
   .why { text-align: center; padding: 120px 0 40px; }
   .why .mark { height: min(120px, 20vw); margin: 0 auto 40px; display: block; }
-  .why .eyebrow { color: var(--tan); font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
-  .why h2 { max-width: 900px; margin: 14px auto 0; }
-  .why p { max-width: 640px; margin: 22px auto 0; font-size: 20px; color: var(--mute); }
+  .why .eyebrow { color: var(--mute); font-size: 15px; }
+  .why h2 { max-width: 900px; margin: 12px auto 0; }
+  .why p { max-width: 640px; margin: 24px auto 0; font-size: 20px; color: var(--mute); }
   .why p a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 3px; }
-  .why .weave { font-size: 15px; color: var(--dim); margin-top: 28px; }
+  .why .weave { font-size: 15px; color: var(--dim); margin-top: 32px; }
 </style>
 </head>
 <body>
@@ -245,8 +248,7 @@
 <header><div class="wrap">
   <a class="brand" href="/" aria-label="Hadji home"><img src="/assets/wordmark.svg" alt="Hadji"></a>
   <nav>
-    <a href="#factory">Factory</a><a href="#line">The line</a><a href="#models">Any model</a><a href="#phone">Phone</a><a href="#built">Proof</a><a href="#why">Why Hadji</a>
-    <a class="pill" href="https://docs.google.com/forms/d/e/1FAIpQLSeXhepqTlClRulPfzfcVWBVjMBx3YRTRbz-kNk48ORORa-Zxw/viewform" target="_blank" rel="noopener">Get early access</a>
+    <a href="#factory">Factory</a><a href="#line">The line</a><a href="#models">Any model</a><a href="#phone">Phone</a><a href="#built">Proof</a><a href="#why">Why Hadji</a><a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeXhepqTlClRulPfzfcVWBVjMBx3YRTRbz-kNk48ORORa-Zxw/viewform" target="_blank" rel="noopener">Get early access</a>
   </nav>
 </div></header>
 
@@ -255,12 +257,12 @@
   <div class="hero">
     <div>
       <span class="eyebrow">The AI software factory</span>
-      <h1>Clear the backlog.</h1>
+      <h1>Clear the backlog</h1>
       <div class="hero-sub"><b>Hadji plans, builds, tests, reviews and ships — many jobs at once.</b> New apps, daily fixes, connections between tools, full rewrites. Any AI model. Run it from your phone.</div>
     </div>
     <div class="hero-cta">
       <a class="pill" href="https://docs.google.com/forms/d/e/1FAIpQLSeXhepqTlClRulPfzfcVWBVjMBx3YRTRbz-kNk48ORORa-Zxw/viewform" target="_blank" rel="noopener">Get early access</a>
-      <a href="#built"><b style="color:var(--fg)">Live</b>&nbsp; Door codes for OMNI Tahoe →</a>
+      <a class="sec" href="#built">See it live: door codes for OMNI Tahoe<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
     </div>
   </div>
 
@@ -270,13 +272,13 @@
         <div class="org"><img src="/assets/icon.svg" alt="">Your company ▾</div>
         <div class="it"><span class="ico"></span>Inbox<span class="n">3</span></div>
         <div class="it on"><span class="ico"></span>Running now<span class="n">4</span></div>
-        <div class="it"><span class="ico"></span>Needs you<span class="n" style="color:var(--tan)">1</span></div>
+        <div class="it"><span class="ico"></span>Needs you<span class="n" style="color:var(--fg)">1</span></div>
         <div class="it"><span class="ico"></span>Done</div>
         <h6>Projects</h6>
-        <div class="it"><span class="dot" style="background:var(--tan)"></span>Online shop</div>
-        <div class="it"><span class="dot" style="background:var(--green)"></span>Gym door app</div>
-        <div class="it"><span class="dot" style="background:var(--blue)"></span>Van screen</div>
-        <div class="it"><span class="dot" style="background:var(--amber)"></span>Weekly numbers</div>
+        <div class="it"><span class="ico"></span>Online shop</div>
+        <div class="it"><span class="ico"></span>Gym door app</div>
+        <div class="it"><span class="ico"></span>Van screen</div>
+        <div class="it"><span class="ico"></span>Weekly numbers</div>
         <h6>Agents</h6>
         <div class="it"><span class="dot" style="background:var(--green)"></span>Builder<span class="n">busy</span></div>
         <div class="it"><span class="dot" style="background:var(--green)"></span>Checker<span class="n">busy</span></div>
@@ -337,14 +339,14 @@
 
 <section id="team"><div class="wrap">
   <div class="sh" style="margin-bottom:0">
-    <h2>One product mind.<br>A whole software team.</h2>
+    <h2>One product mind,<br>a whole software team</h2>
     <p>You decide what gets made and what good looks like. <b>Hadji runs the floor</b> — and stops for your OK on anything that touches money, customers or live systems.</p>
   </div>
 </div></section>
 
 <section id="factory"><div class="wrap">
   <div class="sh">
-    <h2>Many jobs<br>at once.</h2>
+    <h2>Many jobs<br>at once</h2>
     <p>Put the backlog in. Builders, checkers and writers work it side by side — <b>no one has to drive each job.</b> Come back to finished work.</p>
   </div>
   <div class="frame"><div class="board">
@@ -353,15 +355,15 @@
       <div class="card"><div class="id"><span>Gym</span><span class="kind k-connect">connect</span></div><div class="tt">Text the door code, not just email</div><div class="meta"><span class="ava"><img src="/assets/icon.svg" alt=""></span>Queued</div></div>
       <div class="card"><div class="id"><span>Numbers</span><span class="kind k-answer">answer</span></div><div class="tt">Which members lapsed this month?</div><div class="meta"><span class="ava"><img src="/assets/icon.svg" alt=""></span>Queued</div></div>
     </div>
-    <div class="col"><h5><span style="color:var(--tan)">◐</span> Working <em>4</em></h5>
-      <div class="card"><div class="id"><span>Shop</span><span class="kind k-build">build</span></div><div class="tt">Checkout total off by a cent</div><div class="meta"><span class="ava"><img src="/assets/icon.svg" alt=""></span>Running checks</div><div class="prog"><i></i></div></div>
-      <div class="card"><div class="id"><span>Van</span><span class="kind k-build">build</span></div><div class="tt">Water tank level on the phone app</div><div class="meta"><span class="ava"><img src="/assets/icon.svg" alt=""></span>Writing code</div><div class="prog"><i style="animation-delay:-2s"></i></div></div>
-      <div class="card"><div class="id"><span>Numbers</span><span class="kind k-connect">connect</span></div><div class="tt">Monday sales email from the shop + bank</div><div class="meta"><span class="ava"><img src="/assets/icon.svg" alt=""></span>Linking accounts</div><div class="prog"><i style="animation-delay:-4s"></i></div></div>
+    <div class="col"><h5><span style="color:var(--dim)">◐</span> Working <em>4</em></h5>
+      <div class="card"><div class="id"><span>Shop</span><span class="kind k-build">build</span></div><div class="tt">Checkout total off by a cent</div><div class="meta"><span class="ava"><img src="/assets/icon.svg" alt=""></span>Running checks</div><div class="prog"><i style="width:85%"></i></div></div>
+      <div class="card"><div class="id"><span>Van</span><span class="kind k-build">build</span></div><div class="tt">Water tank level on the phone app</div><div class="meta"><span class="ava"><img src="/assets/icon.svg" alt=""></span>Writing code</div><div class="prog"><i style="width:35%"></i></div></div>
+      <div class="card"><div class="id"><span>Numbers</span><span class="kind k-connect">connect</span></div><div class="tt">Monday sales email from the shop + bank</div><div class="meta"><span class="ava"><img src="/assets/icon.svg" alt=""></span>Linking accounts</div><div class="prog"><i style="width:20%"></i></div></div>
     </div>
-    <div class="col"><h5><span style="color:var(--amber)">●</span> Needs you <em>1</em></h5>
-      <div class="card" style="border-color:rgba(255,107,44,.4)"><div class="id"><span>Shop</span><span class="kind k-build">build</span></div><div class="tt">Refunds for part of an order</div><div class="meta" style="color:var(--tan)">Touches payments — your OK</div></div>
+    <div class="col"><h5><span style="color:var(--tan)">●</span> Needs you <em>1</em></h5>
+      <div class="card" style="border-color:rgba(255,107,44,.4)"><div class="id"><span>Shop</span><span class="kind k-build">build</span></div><div class="tt">Refunds for part of an order</div><div class="meta" style="color:var(--fg)">Touches payments, your OK</div></div>
     </div>
-    <div class="col"><h5><span style="color:var(--green)">✓</span> Done <em>27</em></h5>
+    <div class="col"><h5><span style="color:var(--dim)">✓</span> Done <em>27</em></h5>
       <div class="card"><div class="id"><span>Gym</span><span class="kind k-build">build</span></div><div class="tt">Door code on purchase</div><div class="meta ok">Live</div></div>
       <div class="card"><div class="id"><span>Van</span><span class="kind k-build">build</span></div><div class="tt">Heat and lights screen</div><div class="meta ok">Live</div></div>
       <div class="card"><div class="id"><span>Numbers</span><span class="kind k-answer">answer</span></div><div class="tt">Best-selling plan last quarter</div><div class="meta ok">Answered</div></div>
@@ -372,7 +374,7 @@
 
 <section id="line"><div class="wrap">
   <div class="sh">
-    <h2>The whole line,<br>built in.</h2>
+    <h2>The whole line,<br>built in</h2>
     <p>Plan, build, test, review, ship. Every change is tested and reviewed by a second agent. Money, customers, anything live — <b>Hadji pauses and asks.</b> And every step is written down: who asked, what changed, who said yes.</p>
   </div>
   <div class="two">
@@ -398,7 +400,7 @@
 
 <section id="models"><div class="wrap">
   <div class="sh">
-    <h2>Any model.<br>Yours.</h2>
+    <h2>Any model,<br>yours</h2>
     <p>Bring your own AI accounts. Pick the best model for each job, and <b>switch the day a better one ships</b>. No lock-in, no markup on what you already pay for.</p>
   </div>
   <div class="models">
@@ -423,7 +425,7 @@
 <section id="phone"><div class="wrap">
   <div class="mobile">
     <div>
-      <h2 style="margin-bottom:24px">Run it from<br>your phone.</h2>
+      <h2 style="margin-bottom:24px">Run it from<br>your phone</h2>
       <ul>
         <li><i>01</i><div><b>Ask</b><span>Start any job in plain words, wherever you are.</span></div></li>
         <li><i>02</i><div><b>Check in</b><span>See what's moving, what's done, what's waiting.</span></div></li>
@@ -447,7 +449,7 @@
 
 <section id="built"><div class="wrap">
   <div class="sh">
-    <h2>Built with Hadji.</h2>
+    <h2>Built with Hadji</h2>
     <p>Hadji builds Hadji — the product is made on its own line. And real things run on it today — <b>built by agents, approved by a person.</b></p>
   </div>
   <div class="stats">
@@ -462,14 +464,14 @@
 <section class="why" id="why"><div class="wrap">
   <img class="mark" src="/assets/wordmark.svg" alt="Hadji">
   <span class="eyebrow">Why "Hadji"?</span>
-  <h2>Named for the friend who has your back.</h2>
+  <h2>Named for the friend who has your back</h2>
   <p>Hadji was the founder's nickname in high school — after <a href="https://en.wikipedia.org/wiki/Jonny_Quest_(TV_series)" target="_blank" rel="noopener">Hadji in the 1960s cartoon <i>Jonny Quest</i></a>, Jonny's adopted brother and right-hand man. That's the whole idea: a right hand for the person in charge.</p>
   <p class="weave">The H is woven from three threads — a quiet nod to a flying carpet.</p>
 </div></section>
 </main>
 
 <div class="end"><div class="wrap">
-  <h2>Lift the load.</h2>
+  <h2>Lift the load</h2>
   <p>Opening to a few teams first.</p>
   <a class="big" href="https://docs.google.com/forms/d/e/1FAIpQLSeXhepqTlClRulPfzfcVWBVjMBx3YRTRbz-kNk48ORORa-Zxw/viewform" target="_blank" rel="noopener">Get early access</a>
 </div></div>
@@ -486,7 +488,7 @@
     '<span class="k">checker</span>  lint ......... <span class="ok">pass</span>',
     '<span class="k">checker</span>  tests 412 .... <span class="ok">pass</span>',
     '<span class="k">checker</span>  review ....... <span class="ok">no problems</span>',
-    '<span class="k">hadji</span>    touches payments → <span class="k">waiting for your OK</span>',
+    '<span class="k">hadji</span>    touches payments, <span class="w">waiting for your OK</span>',
   ];
   const term = document.getElementById('term');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
