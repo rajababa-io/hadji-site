@@ -15,6 +15,7 @@
  * shows (cross-fade). A single image with class "on" is a static frame.
  * Always give <img> width/height; use loading="lazy" below the fold.
  * Screens: desktop *-desktop.webp 1600x1000, phone *-phone.webp 780x1688.
+ * .frame-pan zooms with one transform: translate((1-s)*x%, (1-s)*y%) scale(s), origin 0 0.
  * Tokens come from the page (--line, --line2, --panel, --tan).
  */
 .frame-pair { position: relative; min-width: 0; }
@@ -29,13 +30,13 @@
 .frame-flat { background: #17181A; border-radius: 14px; padding: 8px; box-shadow: inset 0 0 0 1px var(--line2); }
 .frame-flat .frame-screen { border-radius: 8px; }
 .frame-flat img { display: block; width: 100%; height: auto; }
-.frame-pan { position: absolute; inset: 0; transform-origin: var(--ox, 50%) var(--oy, 50%); transition: transform 1400ms cubic-bezier(.65, 0, .35, 1); }
-.frame-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; opacity: 0; transition: opacity 600ms ease; }
+.frame-pan { position: absolute; inset: 0; transform-origin: 0 0; transition: transform 1400ms cubic-bezier(.65, 0, .35, 1); }
+.frame-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; opacity: 0; transition: opacity 0s linear 400ms; }
 .frame-phone .frame-screen img { object-position: top center; }
-.frame-screen img.on { opacity: 1; }
+.frame-screen img.on { opacity: 1; z-index: 1; transition: opacity 400ms cubic-bezier(.23, 1, .32, 1); }
 .frame-tap { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; opacity: 0; transition: opacity 300ms ease; pointer-events: none; }
 .frame-tap::before { content: ""; position: absolute; width: var(--w, 46px); height: var(--h, 22px); left: calc(var(--w, 46px) / -2); top: calc(var(--h, 22px) / -2); border-radius: 8px; box-shadow: 0 0 0 2px var(--tan), 0 0 0 7px rgba(255,107,44,.22); }
-.frame-tap.on { opacity: 1; }
+.frame-tap.on { opacity: 1; transition: opacity 200ms cubic-bezier(.23, 1, .32, 1) 1000ms; }
 .frame-still .frame-pan, .frame-still img, .frame-still .frame-tap { transition: none; }
 @media (max-width: 520px) {
   .frame-phone { border-radius: 20px; padding: 4px; width: 30%; }
@@ -43,5 +44,6 @@
   .frame-laptop .lid { padding: 6px 6px 8px; border-radius: 10px 10px 4px 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .frame-pan, .frame-screen img, .frame-tap { transition: none; }
+  .frame-pan, .frame-tap { transition: none; }
+  .frame-screen img.on { transition: opacity 200ms ease; }
 }

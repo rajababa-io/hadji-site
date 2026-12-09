@@ -4,32 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hadji — The AI software factory</title>
-<meta name="description" content="The AI software factory. Clear the backlog: Hadji plans, builds, tests, reviews and ships — many jobs at once, on any AI model, run from your phone, and stops for your OK on anything that matters.">
+<meta name="description" content="The AI software factory. Clear the backlog: Hadji plans, builds, tests, reviews and ships — many jobs at once, on the AI models you choose, run from your phone, and stops for your OK on anything that matters.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#08090A">
 <meta property="og:title" content="Hadji — The AI software factory">
-<meta property="og:description" content="Clear the backlog. Many jobs at once. Any AI model. Run it from your phone.">
+<meta property="og:description" content="Clear the backlog. Many jobs at once, on the AI models you choose. Run it from your phone.">
 <meta property="og:image" content="https://hadji.ai/assets/og.png">
 <meta property="og:url" content="https://hadji.ai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hadji">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hadji, the AI software factory">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":"https://hadji.ai/#org","name":"Hadji","url":"https://hadji.ai/","logo":"https://hadji.ai/assets/icon-180.png"},
+ {"@type":"WebSite","@id":"https://hadji.ai/#site","name":"Hadji","url":"https://hadji.ai/","publisher":{"@id":"https://hadji.ai/#org"}},
+ {"@type":"SoftwareApplication","name":"Hadji","applicationCategory":"DeveloperApplication","operatingSystem":"Web, iOS (installable web app)","url":"https://hadji.ai/","publisher":{"@id":"https://hadji.ai/#org"},
+  "description":"Write what you want in plain words. Hadji files it as a GitHub issue, builds and tests it in its own sandbox, has a second agent review it, and waits for your OK before it ships."}]}
+</script>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="canonical" href="https://hadji.ai/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/outfit-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/frames.css">
 <script>document.documentElement.classList.add("js")</script>
 <style>
+  @font-face { font-family: "Outfit Fallback"; src: local("Arial"); size-adjust: 97.5%; ascent-override: 102.6%; descent-override: 26.7%; line-gap-override: 0%; }
+  @font-face { font-family: Outfit; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/outfit-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: Outfit; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/outfit-latin-500-normal.woff2) format("woff2"); }
+  @font-face { font-family: Outfit; font-style: normal; font-weight: 600; font-display: swap; src: url(/assets/fonts/outfit-latin-600-normal.woff2) format("woff2"); }
   :root {
     --bg: #08090A; --panel: #0F1011; --panel2: #141516; --line: #1E1F22; --line2: #2A2B2F;
-    --fg: #F7F8F8; --mute: #8A8F98; --dim: #5C6068; --ink: #111111;
+    --fg: #F7F8F8; --mute: #8A8F98; --dim: #7A7F88; --ink: #111111;
     --tan: #FF6B2C; --green: #4CB782; --amber: #F2C94C; --blue: #5E9EFF; --red: #EB5757;
     --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 Outfit, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 Outfit, "Outfit Fallback", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
   .wrap { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
 
@@ -155,8 +170,8 @@
   /* board: GitHub issue statuses as columns, session states as rings */
   .board-scroll { overflow-x: auto; }
   .board { display: grid; grid-template-columns: repeat(5, minmax(168px, 1fr)); gap: 12px; padding: 16px; font-size: 13px; min-width: 900px; }
-  .col h5 { display: flex; align-items: center; gap: 8px; margin: 2px 4px 10px; font-size: 13px; font-weight: 500; }
-  .col h5 em { font-style: normal; color: var(--dim); }
+  .col h3 { display: flex; align-items: center; gap: 8px; margin: 2px 4px 10px; font-size: 13px; font-weight: 500; }
+  .col h3 em { font-style: normal; color: var(--dim); }
   .sd { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--mute); flex: none; }
   .sd.blk { border-color: var(--red); } .sd.prog { border-color: var(--amber); background: linear-gradient(90deg, var(--amber) 50%, transparent 50%); }
   .sd.rev { border-color: var(--blue); background: var(--blue); } .sd.done { border-color: var(--green); background: var(--green); }
@@ -187,6 +202,8 @@
   .route h3 { font-size: 16px; font-weight: 500; margin: 8px 0 6px; }
   .route p { color: var(--mute); font-size: 14px; margin: 0; }
   .pair { display: grid; grid-template-columns: 1fr 200px; gap: 24px; align-items: end; }
+  .frame-phone.phone-real { position: relative; right: auto; bottom: auto; width: 300px; justify-self: end; }
+  @media (max-width: 860px) { .frame-phone.phone-real { justify-self: center; margin-top: 32px; width: min(300px, 100%); } }
   .frame-phone.solo { position: relative; width: 100%; right: auto; }
   .keys2 { border: 1px solid var(--line2); border-radius: 14px; background: var(--panel); padding: 20px; margin-bottom: 24px; }
   .keys2 .mk { padding: 12px 14px; border: 1px solid var(--line2); border-radius: 8px; background: var(--panel2); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; }
@@ -212,7 +229,7 @@
   .pick::after { content: "▾"; color: var(--dim); }
   .pick i { display: none; }
   .keys { padding: 20px; font-size: 14px; }
-  .keys h4 { margin: 0 0 12px; font-size: 13px; font-weight: 500; color: var(--mute); }
+  .keys h3 { margin: 0 0 12px; font-size: 13px; font-weight: 500; color: var(--mute); }
   .keys .r { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
   .keys .r span { margin-left: auto; font: 12px var(--mono); }
   .keys .note { color: var(--mute); font-size: 13px; margin: 16px 0 0; }
@@ -360,10 +377,10 @@
         <div class="frame-laptop">
           <div class="lid"><div class="frame-screen" id="desk">
             <div class="frame-pan">
-              <img class="on" src="/assets/screens/main-desktop.webp" width="1600" height="1000" alt="Hadji on a laptop: the session list beside a working session" data-s="0">
-              <img src="/assets/screens/menu-desktop.webp" width="1600" height="1000" alt="The project menu open on the laptop" data-s="1" loading="lazy">
-              <img src="/assets/screens/ask-desktop.webp" width="1600" height="1000" alt="A question card on the laptop" data-s="2" loading="lazy">
-              <img src="/assets/screens/for-you-desktop.webp" width="1600" height="1000" alt="A For you step on the laptop, with Reply and Mark done" data-s="3 4" loading="lazy">
+              <img class="on" fetchpriority="high" src="/assets/screens/main-desktop.webp" srcset="/assets/screens/main-desktop-800.webp 800w, /assets/screens/main-desktop.webp 1600w" sizes="(max-width: 860px) 100vw, 60vw" width="1600" height="1000" alt="Hadji on a laptop: the session list beside a working session" data-s="0">
+              <img src="/assets/screens/menu-desktop.webp" srcset="/assets/screens/menu-desktop-800.webp 800w, /assets/screens/menu-desktop.webp 1600w" sizes="(max-width: 860px) 100vw, 60vw" width="1600" height="1000" alt="The project menu open on the laptop" data-s="1" loading="lazy">
+              <img src="/assets/screens/ask-desktop.webp" srcset="/assets/screens/ask-desktop-800.webp 800w, /assets/screens/ask-desktop.webp 1600w" sizes="(max-width: 860px) 100vw, 60vw" width="1600" height="1000" alt="A question card on the laptop" data-s="2" loading="lazy">
+              <img src="/assets/screens/for-you-desktop.webp" srcset="/assets/screens/for-you-desktop-800.webp 800w, /assets/screens/for-you-desktop.webp 1600w" sizes="(max-width: 860px) 100vw, 60vw" width="1600" height="1000" alt="A For you step on the laptop, with Reply and Mark done" data-s="3 4" loading="lazy">
               <span class="frame-tap" id="tap-d" style="--x:67.4%;--y:56.6%;--w:50px;--h:24px" aria-hidden="true"></span>
             </div>
           </div></div>
@@ -371,10 +388,10 @@
         </div>
         <div class="frame-phone">
           <div class="frame-screen" id="pocket">
-            <img class="on" src="/assets/screens/main-phone.webp" width="780" height="1688" alt="The same session on a phone" data-s="0">
-            <img src="/assets/screens/menu-phone.webp" width="780" height="1688" alt="The menu open on the phone" data-s="1" loading="lazy">
-            <img src="/assets/screens/ask-phone.webp" width="780" height="1688" alt="The same question card on the phone" data-s="2" loading="lazy">
-            <img src="/assets/screens/for-you-phone.webp" width="780" height="1688" alt="The same For you step on the phone" data-s="3 4" loading="lazy">
+            <img class="on" src="/assets/screens/main-phone.webp" srcset="/assets/screens/main-phone-400.webp 400w, /assets/screens/main-phone.webp 780w" sizes="(max-width: 860px) 40vw, 300px" width="780" height="1688" alt="The same session on a phone" data-s="0">
+            <img src="/assets/screens/menu-phone.webp" srcset="/assets/screens/menu-phone-400.webp 400w, /assets/screens/menu-phone.webp 780w" sizes="(max-width: 860px) 40vw, 300px" width="780" height="1688" alt="The menu open on the phone" data-s="1" loading="lazy">
+            <img src="/assets/screens/ask-phone.webp" srcset="/assets/screens/ask-phone-400.webp 400w, /assets/screens/ask-phone.webp 780w" sizes="(max-width: 860px) 40vw, 300px" width="780" height="1688" alt="The same question card on the phone" data-s="2" loading="lazy">
+            <img src="/assets/screens/for-you-phone.webp" srcset="/assets/screens/for-you-phone-400.webp 400w, /assets/screens/for-you-phone.webp 780w" sizes="(max-width: 860px) 40vw, 300px" width="780" height="1688" alt="The same For you step on the phone" data-s="3 4" loading="lazy">
             <span class="frame-tap" id="tap-p" style="--x:84.4%;--y:50.4%;--w:44px;--h:22px" aria-hidden="true"></span>
           </div>
         </div>
@@ -419,7 +436,7 @@
         <h3>An idea becomes a GitHub issue</h3>
         <p>Write what you want in plain words, with what "done" means. Hadji files it as an issue on your repository, where your team already looks.</p>
       </div>
-      <div class="frame-flat stop-shot"><div class="frame-screen"><img src="/assets/screens/issue.webp" width="1500" height="1125" loading="lazy" alt="Issue 412, Checkout: pay with Apple Pay, with its Done when list, status In Review and three sub-issues"></div></div>
+      <div class="frame-flat stop-shot"><div class="frame-screen"><img src="/assets/screens/issue.webp" srcset="/assets/screens/issue-800.webp 800w, /assets/screens/issue.webp 1500w" sizes="(max-width: 860px) 100vw, 60vw" width="1500" height="1125" loading="lazy" alt="Issue 412, Checkout: pay with Apple Pay, with its Done when list, status In Review and three sub-issues"></div></div>
     </li>
     <li class="stop">
       <div class="stop-copy">
@@ -427,7 +444,7 @@
         <h3>Each issue gets its own session</h3>
         <p>Every session works in its own sandbox. Big work splits into <b>child sessions that run side by side</b>, each with its own sub-issue, and the parent merges them as they pass.</p>
       </div>
-      <div class="frame-flat stop-shot"><div class="frame-screen"><img src="/assets/screens/main-desktop.webp" width="1600" height="1000" loading="lazy" alt="Session 412 working, with nested sessions: one working, one waiting on checks"></div></div>
+      <div class="frame-flat stop-shot"><div class="frame-screen"><img src="/assets/screens/main-desktop.webp" srcset="/assets/screens/main-desktop-800.webp 800w, /assets/screens/main-desktop.webp 1600w" sizes="(max-width: 860px) 100vw, 60vw" width="1600" height="1000" loading="lazy" alt="Session 412 working, with nested sessions: one working, one waiting on checks"></div></div>
     </li>
     <li class="stop">
       <div class="stop-copy">
@@ -435,7 +452,7 @@
         <h3>Nothing moves on until it passes</h3>
         <p>Lint, types, tests and a preview deploy run on every change. A second agent reads the change before you do. The session details show each check as it finishes.</p>
       </div>
-      <div class="frame-flat stop-shot"><div class="frame-screen"><img src="/assets/screens/details-desktop.webp" width="1600" height="1000" loading="lazy" alt="Session details showing 3 of 5 checks passed and 2 running"></div></div>
+      <div class="frame-flat stop-shot"><div class="frame-screen"><img src="/assets/screens/details-desktop.webp" srcset="/assets/screens/details-desktop-800.webp 800w, /assets/screens/details-desktop.webp 1600w" sizes="(max-width: 860px) 100vw, 60vw" width="1600" height="1000" loading="lazy" alt="Session details showing 3 of 5 checks passed and 2 running"></div></div>
     </li>
     <li class="stop go">
       <div class="stop-copy">
@@ -444,8 +461,8 @@
         <p>When a choice is yours, it asks one clear question with a recommended answer. A step only you can take lands in <b>For you</b> with numbered instructions. Same card on your laptop and your phone.</p>
       </div>
       <div class="frame-pair stop-shot">
-        <div class="frame-flat"><div class="frame-screen"><img src="/assets/screens/ask-desktop.webp" width="1600" height="1000" loading="lazy" alt="A question card with a recommended answer"></div></div>
-        <div class="frame-phone"><div class="frame-screen"><img class="on" src="/assets/screens/for-you-phone.webp" width="780" height="1688" loading="lazy" alt="A For you step on a phone, with numbered instructions"></div></div>
+        <div class="frame-flat"><div class="frame-screen"><img src="/assets/screens/ask-desktop.webp" srcset="/assets/screens/ask-desktop-800.webp 800w, /assets/screens/ask-desktop.webp 1600w" sizes="(max-width: 860px) 100vw, 60vw" width="1600" height="1000" loading="lazy" alt="A question card with a recommended answer"></div></div>
+        <div class="frame-phone"><div class="frame-screen"><img class="on" src="/assets/screens/for-you-phone.webp" srcset="/assets/screens/for-you-phone-400.webp 400w, /assets/screens/for-you-phone.webp 780w" sizes="(max-width: 860px) 40vw, 300px" width="780" height="1688" loading="lazy" alt="A For you step on a phone, with numbered instructions"></div></div>
       </div>
     </li>
     <li class="stop">
@@ -454,7 +471,7 @@
         <h3>Merged, live, and written down</h3>
         <p>The pull request merges once its checks pass, the issue closes, and the session tells you what went live. Then it is ready to archive and the next job moves up.</p>
       </div>
-      <div class="frame-flat stop-shot"><div class="frame-screen"><div class="frame-pan" style="--ox:35%;--oy:30%;transform:scale(1.5)"><img class="on" src="/assets/screens/main-desktop.webp" width="1600" height="1000" loading="lazy" alt="Agent message: the domain file is merged and live, Apple verified the domain on the first try"></div></div></div>
+      <div class="frame-flat stop-shot"><div class="frame-screen"><div class="frame-pan" style="transform:translate(-17.5%,-15%) scale(1.5)"><img class="on" src="/assets/screens/main-desktop.webp" srcset="/assets/screens/main-desktop-800.webp 800w, /assets/screens/main-desktop.webp 1600w" sizes="(max-width: 860px) 100vw, 60vw" width="1600" height="1000" loading="lazy" alt="Agent message: the domain file is merged and live, Apple verified the domain on the first try"></div></div></div>
     </li>
   </ol>
 </div></section>
@@ -474,23 +491,23 @@
   </div>
   <div class="frame" role="img" aria-label="Example issue board with columns Todo, Blocked, In Progress, In Review and Done. Cards show session states: your turn, working, waiting on CI, ready to archive.">
     <div class="board-scroll"><div class="board">
-      <div class="col"><h5><span class="sd"></span>Todo <em>2</em></h5>
+      <div class="col"><h3><span class="sd"></span>Todo <em>2</em></h3>
         <div class="card"><div class="id"><span>#426</span></div><div class="tt">Low-stock email for the warehouse</div></div>
         <div class="card"><div class="id"><span>#424</span></div><div class="tt">Order history on the account page</div></div>
       </div>
-      <div class="col"><h5><span class="sd blk"></span>Blocked <em>1</em></h5>
+      <div class="col"><h3><span class="sd blk"></span>Blocked <em>1</em></h3>
         <div class="card"><div class="id"><span>#419</span></div><div class="tt">Ship to Canada</div><span class="st you">To do for you</span><span class="meta">Waits on a carrier account</span></div>
       </div>
-      <div class="col"><h5><span class="sd prog"></span>In Progress <em>3</em></h5>
+      <div class="col"><h3><span class="sd prog"></span>In Progress <em>3</em></h3>
         <div class="card"><div class="id"><span>#418</span></div><div class="tt">Stripe webhook retries twice</div><span class="st you">Question for you</span></div>
         <div class="card"><div class="id"><span>#413</span><span>in #412</span></div><div class="tt">Apple Pay button on the cart page</div><span class="st work">Working</span></div>
         <div class="card"><div class="id"><span>#405</span></div><div class="tt">Product photos load slowly</div><span class="st work">Working</span></div>
       </div>
-      <div class="col"><h5><span class="sd rev"></span>In Review <em>2</em></h5>
+      <div class="col"><h3><span class="sd rev"></span>In Review <em>2</em></h3>
         <div class="card"><div class="id"><span>#412</span></div><div class="tt">Checkout: pay with Apple Pay</div><span class="st work">Working</span><span class="meta">1 of 3 sub-issues done</span></div>
         <div class="card"><div class="id"><span>#415</span><span>in #412</span></div><div class="tt">Receipts show the card brand</div><span class="st ci">Waiting on CI</span><span class="meta">Pull request open</span></div>
       </div>
-      <div class="col"><h5><span class="sd done"></span>Done <em>2</em></h5>
+      <div class="col"><h3><span class="sd done"></span>Done <em>2</em></h3>
         <div class="card"><div class="id"><span>#414</span><span>in #412</span></div><div class="tt">Domain file for Apple Pay</div><span class="st ready">Ready to archive</span><span class="meta">Pull request merged</span></div>
         <div class="card"><div class="id"><span>#409</span></div><div class="tt">Faster search on mobile</div><span class="meta">Pull request merged</span></div>
       </div>
@@ -520,14 +537,14 @@
     </div></div>
     <div class="frame rec"><div class="fileh">record</div>
       <div class="r"><span class="t">09:12</span><span><b>You</b> asked: fix the cent-off checkout total</span><span class="t">phone</span></div>
-      <div class="r"><span class="t">09:13</span><span><b>Builder</b> found the cause</span><span class="t">0:42</span></div>
-      <div class="r"><span class="t">09:15</span><span><b>Builder</b> fixed rounding, added a test</span><span class="t">+6 −3</span></div>
-      <div class="r"><span class="t">09:17</span><span><b>Checker</b> passed 6 of 6 checks</span><span class="t">2m 14s</span></div>
+      <div class="r"><span class="t">09:13</span><span><b>Session</b> found the cause</span><span class="t">0:42</span></div>
+      <div class="r"><span class="t">09:15</span><span><b>Session</b> fixed rounding, added a test</span><span class="t">+6 −3</span></div>
+      <div class="r"><span class="t">09:17</span><span><b>Checks</b> passed 6 of 6, second agent reviewed</span><span class="t">2m 14s</span></div>
       <div class="r"><span class="t">09:17</span><span><b>Hadji</b> paused — touches payments</span><span class="t" style="color:var(--tan)">waiting</span></div>
       <div class="r"><span class="t">09:31</span><span><b>You</b> approved from your phone</span><span class="t ok">shipped</span></div>
     </div>
   </div>
-  <div class="feat"><div>What you get</div><div><span>You choose what needs a yes</span><span>Fixes its own failed checks</span></div><div><span>A full record</span><span>Nothing hidden</span></div></div>
+  <div class="feat"><div>What you get</div><div><span>You choose what needs a yes</span><span>A second agent reviews every change</span></div><div><span>A full record</span><span>Nothing hidden</span></div></div>
 </div></section>
 
 <section id="routing"><div class="wrap">
@@ -544,8 +561,8 @@
   </div>
   <div class="split">
     <div class="pair">
-      <div><div class="frame-flat"><div class="frame-screen" style="aspect-ratio:16/10"><img class="on" src="/assets/screens/for-you-desktop.webp" alt="A For you step in the Hadji console, with numbered instructions and Done and Reply buttons" width="1600" height="1000" loading="lazy"></div></div><p class="shotcap">A For you step: numbered instructions, then Done or Reply.</p></div>
-      <div class="frame-phone solo"><div class="frame-screen"><img class="on" src="/assets/screens/for-you-phone.webp" alt="The same For you list on a phone" width="780" height="1688" loading="lazy"></div></div>
+      <div><div class="frame-flat"><div class="frame-screen" style="aspect-ratio:16/10"><img class="on" src="/assets/screens/for-you-desktop.webp" srcset="/assets/screens/for-you-desktop-800.webp 800w, /assets/screens/for-you-desktop.webp 1600w" sizes="(max-width: 860px) 100vw, 60vw" alt="A For you step in the Hadji console, with numbered instructions and Done and Reply buttons" width="1600" height="1000" loading="lazy"></div></div><p class="shotcap">A For you step: numbered instructions, then Done or Reply.</p></div>
+      <div class="frame-phone solo"><div class="frame-screen"><img class="on" src="/assets/screens/for-you-phone.webp" srcset="/assets/screens/for-you-phone-400.webp 400w, /assets/screens/for-you-phone.webp 780w" sizes="(max-width: 860px) 40vw, 300px" alt="The same For you list on a phone" width="780" height="1688" loading="lazy"></div></div>
     </div>
     <div>
       <h3 style="font-size:20px;font-weight:500;margin:0 0 20px">The same routing for everything else</h3>
@@ -580,7 +597,7 @@
         <li><b>An audit log</b><span>Every key made, every approval, every time a value is shown.</span></li>
       </ul>
     </div>
-    <div><div class="frame-flat"><div class="frame-screen" style="aspect-ratio:16/10"><img class="on" src="/assets/screens/settings-secrets.webp" alt="Settings, Secrets: records grouped as Org and Project, one locked, values hidden" width="1600" height="1000" loading="lazy"></div></div><p class="shotcap">Settings, Secrets. Values are never listed.</p></div>
+    <div><div class="frame-flat"><div class="frame-screen" style="aspect-ratio:16/10"><img class="on" src="/assets/screens/settings-secrets.webp" srcset="/assets/screens/settings-secrets-800.webp 800w, /assets/screens/settings-secrets.webp 1500w" sizes="(max-width: 860px) 100vw, 60vw" alt="Settings, Secrets: records grouped as Org and Project, one locked, values hidden" width="1600" height="1000" loading="lazy"></div></div><p class="shotcap">Settings, Secrets. Values are never listed.</p></div>
   </div>
 </div></section>
 
@@ -590,7 +607,7 @@
     <p>Long jobs outlast any one conversation. Hadji keeps the thread, so <b>you and the agent can pick it up cold.</b></p>
   </div>
   <div class="split top">
-    <div><div class="frame-flat"><div class="frame-screen" style="aspect-ratio:16/10"><img class="on" src="/assets/screens/details-desktop.webp" alt="Session details: owner, branch, pull request, checks, context and cost, with nested sessions" width="1600" height="1000" loading="lazy"></div></div><p class="shotcap">Session details: owner, branch, pull request, checks, context and cost.</p></div>
+    <div><div class="frame-flat"><div class="frame-screen" style="aspect-ratio:16/10"><img class="on" src="/assets/screens/details-desktop.webp" srcset="/assets/screens/details-desktop-800.webp 800w, /assets/screens/details-desktop.webp 1600w" sizes="(max-width: 860px) 100vw, 60vw" alt="Session details: owner, branch, pull request, checks, context and cost, with nested sessions" width="1600" height="1000" loading="lazy"></div></div><p class="shotcap">Session details: owner, branch, pull request, checks, context and cost.</p></div>
     <div>
       <div class="note3"><b>Handoff</b><p>When a conversation gets long, the session writes a note and carries on fresh, in the same session.</p>
         <dl><dt>Done</dt><dd>What landed</dd><dt>Left</dt><dd>What is still open</dd><dt>Traps</dt><dd>What not to try again</dd></dl></div>
@@ -609,8 +626,8 @@
     <p>Teach Hadji how your company works, and connect the tools you use. <b>A person reviews each one before it turns on.</b></p>
   </div>
   <div class="split top">
-    <div><div class="frame-flat"><div class="frame-screen" style="aspect-ratio:16/10"><img class="on" src="/assets/screens/settings-skills.webp" alt="Settings, Skills: skills with switches for You, Project and Workspace" width="1600" height="1000" loading="lazy"></div></div><p class="shotcap">Settings, Skills. Switch each one for you, a project or the workspace.</p></div>
-    <div><div class="frame-flat"><div class="frame-screen" style="aspect-ratio:16/10"><img class="on" src="/assets/screens/settings-connectors.webp" alt="Settings, Connectors: tool servers added by admins" width="1600" height="1000" loading="lazy"></div></div><p class="shotcap">Settings, Connectors. Admins add them.</p></div>
+    <div><div class="frame-flat"><div class="frame-screen" style="aspect-ratio:16/10"><img class="on" src="/assets/screens/settings-skills.webp" srcset="/assets/screens/settings-skills-800.webp 800w, /assets/screens/settings-skills.webp 1500w" sizes="(max-width: 860px) 100vw, 60vw" alt="Settings, Skills: skills with switches for You, Project and Workspace" width="1600" height="1000" loading="lazy"></div></div><p class="shotcap">Settings, Skills. Switch each one for you, a project or the workspace.</p></div>
+    <div><div class="frame-flat"><div class="frame-screen" style="aspect-ratio:16/10"><img class="on" src="/assets/screens/settings-connectors.webp" srcset="/assets/screens/settings-connectors-800.webp 800w, /assets/screens/settings-connectors.webp 1500w" sizes="(max-width: 860px) 100vw, 60vw" alt="Settings, Connectors: tool servers added by admins" width="1600" height="1000" loading="lazy"></div></div><p class="shotcap">Settings, Connectors. Admins add them.</p></div>
   </div>
   <ul class="rl gh3">
     <li style="border:0;padding:0"><b>Add a skill</b><span>From a zip, a folder, GitHub, or a draft a session wrote.</span></li>
@@ -626,7 +643,7 @@
   </div>
   <div class="split top">
     <div>
-      <div class="frame-flat"><div class="frame-screen" style="aspect-ratio:16/10"><img class="on" src="/assets/screens/settings-members.webp" alt="Settings, Members: people and roles" width="1600" height="1000" loading="lazy"></div></div>
+      <div class="frame-flat"><div class="frame-screen" style="aspect-ratio:16/10"><img class="on" src="/assets/screens/settings-members.webp" srcset="/assets/screens/settings-members-800.webp 800w, /assets/screens/settings-members.webp 1500w" sizes="(max-width: 860px) 100vw, 60vw" alt="Settings, Members: people and roles" width="1600" height="1000" loading="lazy"></div></div>
       <p class="shotcap">Settings, Members.</p>
       <ul class="rl" style="margin-top:24px">
         <li><b>Roles</b><span>Owner, Admin and Member, plus Viewer on a single project. Invite by email or by company domain.</span></li>
@@ -650,26 +667,25 @@
 
 <section id="models"><div class="wrap">
   <div class="sh">
-    <h2>Any model,<br>yours</h2>
-    <p>Bring your own AI accounts. Pick the best model for each job, and <b>switch the day a better one ships</b>. No lock-in, no markup on what you already pay for.</p>
+    <h2>Your models,<br>your subscriptions</h2>
+    <p>Bring the AI subscriptions you already pay for. Hadji runs on <b>Claude from Anthropic and Codex from OpenAI</b>, and also works with OpenCode, Pi and Copilot. Pick a size for each job, and switch a session's model any time.</p>
   </div>
   <div class="models">
     <div class="frame jobs">
-      <div class="r"><div>Write and fix code<small>Builder</small></div><span class="pick"><i style="background:#D97757"></i>Claude</span></div>
-      <div class="r"><div>Review every change<small>Checker</small></div><span class="pick"><i style="background:#10A37F"></i>GPT</span></div>
-      <div class="r"><div>Read long documents<small>Researcher</small></div><span class="pick"><i style="background:var(--blue)"></i>Gemini</span></div>
-      <div class="r"><div>Quick sorting and summaries<small>Writer</small></div><span class="pick"><i style="background:var(--amber)"></i>open model</span></div>
+      <div class="r"><div>Lookups and lists<small>Small</small></div><span class="pick"><i style="background:#D97757"></i>Claude</span></div>
+      <div class="r"><div>Everyday building<small>Medium</small></div><span class="pick"><i style="background:#D97757"></i>Claude</span></div>
+      <div class="r"><div>Planning, review and hard bugs<small>Large</small></div><span class="pick"><i style="background:#10A37F"></i>Codex</span></div>
+      <div class="r"><div>If the first model is busy<small>Backup</small></div><span class="pick"><i style="background:var(--dim)"></i>your pick</span></div>
     </div>
     <div class="frame keys">
-      <h4>Your AI accounts</h4>
-      <div class="r">Anthropic<span class="ok">connected</span></div>
-      <div class="r">OpenAI<span class="ok">connected</span></div>
-      <div class="r">Google<span class="ok">connected</span></div>
-      <div class="r">Your own server<span style="color:var(--dim)">add</span></div>
-      <p class="note">Keys stay with your company. Hadji uses them; it never resells them.</p>
+      <h3>Your AI accounts</h3>
+      <div class="r">Claude (Anthropic)<span class="ok">connected</span></div>
+      <div class="r">Codex (OpenAI)<span class="ok">connected</span></div>
+      <div class="r">OpenCode, Pi, Copilot<span style="color:var(--dim)">add</span></div>
+      <p class="note">You bring your own subscriptions. Each person can connect their own.</p>
     </div>
   </div>
-  <div class="feat"><div>What you get</div><div><span>Model per job</span><span>Switch any time</span></div><div><span>Your accounts, your bill</span><span>Your data stays yours</span></div></div>
+  <div class="feat"><div>What you get</div><div><span>A size per job</span><span>A backup model</span></div><div><span>Your subscriptions</span><span>Switch a session's model any time</span></div></div>
 </div></section>
 
 <section id="phone"><div class="wrap">
@@ -682,17 +698,8 @@
         <li><i>03</i><div><b>Approve</b><span>One tap to ship — or “show me first”.</span></div></li>
       </ul>
     </div>
-    <div class="phone"><div class="scr">
-      <div class="notch"></div>
-      <div class="ph"><img src="/assets/icon.svg" alt="">Hadji</div>
-      <div class="msgs">
-        <div class="me">Add a water tank gauge to the van app</div>
-        <div class="hj">On it. Built the gauge, tested it on the van screen and the phone app.</div>
-        <div class="hj">Here's how it looks — want it live?</div>
-        <div class="card"><b>Van: water tank gauge</b><span style="color:#C9CCD1">Ready to ship</span>
-          <div class="btns"><span class="btn go">Ship it</span><span class="btn">Show me</span></div></div>
-      </div>
-      <div class="inp">Ask Hadji…</div>
+    <div class="frame-phone phone-real"><div class="frame-screen">
+      <img class="on" src="/assets/screens/ask-phone.webp" srcset="/assets/screens/ask-phone-400.webp 400w, /assets/screens/ask-phone.webp 780w" sizes="(max-width: 860px) 40vw, 300px" width="780" height="1688" loading="lazy" alt="The Hadji phone app showing a question card with a recommended answer, ready to tap">
     </div></div>
   </div>
 </div></section>
@@ -707,8 +714,8 @@
     <div class="stat"><b>46</b><span>releases to production that same week — new work reaches users the day it is done.</span></div>
   </div>
   <div class="shots">
-    <div class="frame"><img src="/assets/gym-dashboard.webp" alt="The gym's dashboard: members, what happened today, and 30 days of purchases" loading="lazy"><div class="cap"><b>Door codes for <a href="https://omnitahoe.com" target="_blank" rel="noopener">OMNI Tahoe</a></b><span>Buy a membership on the website, get a door code by email. Runs the front door every day. Names and emails replaced.</span></div></div>
-    <div class="frame"><img src="/assets/van.webp" alt="A camper van's control screen and the phone app that mirrors it" loading="lazy"><div class="cap"><b>A control screen for a camper van</b><span>Heat, power, water and lights on the van's screen and a phone app — first sketch to working prototype in days.</span></div></div>
+    <div class="frame"><img src="/assets/gym-dashboard.webp" width="1600" height="1000" alt="The gym's dashboard: members, what happened today, and 30 days of purchases" loading="lazy"><div class="cap"><b>Door codes for <a href="https://omnitahoe.com" target="_blank" rel="noopener">OMNI Tahoe</a></b><span>Buy a membership on the website, get a door code by email. Runs the front door every day. Names and emails replaced.</span></div></div>
+    <div class="frame"><img src="/assets/van.webp" width="1600" height="752" alt="A camper van's control screen and the phone app that mirrors it" loading="lazy"><div class="cap"><b>A control screen for a camper van</b><span>Heat, power, water and lights on the van's screen and a phone app — first sketch to working prototype in days.</span></div></div>
   </div>
 </div></section>
 <section class="why" id="why"><div class="wrap">
@@ -742,7 +749,7 @@
     "A step only you can take lands in For you, with numbered instructions.",
     "Mark it done on your phone. The laptop shows it at the same moment.",
   ];
-  const zoom = [{ s: 1, x: "50%", y: "50%" }, { s: 1.18, x: "0%", y: "20%" }, { s: 1.22, x: "40%", y: "70%" }, { s: 1.22, x: "50%", y: "80%" }, { s: 1.4, x: "66%", y: "60%" }];
+  const zoom = [{ s: 1, x: 50, y: 50 }, { s: 1.18, x: 0, y: 20 }, { s: 1.22, x: 40, y: 70 }, { s: 1.22, x: 50, y: 80 }, { s: 1.4, x: 66, y: 60 }];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   let t = 0, last = 0, paused = false, visible = true, raf = 0, shown = -1;
   function show(i) {
@@ -753,8 +760,7 @@
     stepBtns.forEach((b, k) => (k === i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")));
     caption.textContent = words[i];
     const z = reduce.matches ? zoom[0] : zoom[i];
-    pan.style.setProperty("--ox", z.x); pan.style.setProperty("--oy", z.y);
-    pan.style.transform = "scale(" + z.s + ")";
+    pan.style.transform = "translate(" + (1 - z.s) * z.x + "%, " + (1 - z.s) * z.y + "%) scale(" + z.s + ")";
   }
   function frame(now) {
     raf = 0;
