@@ -241,6 +241,14 @@
   .why p { max-width: 640px; margin: 24px auto 0; font-size: 20px; color: var(--mute); }
   .why p a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 3px; }
   .why .weave { font-size: 15px; color: var(--dim); margin-top: 32px; }
+
+  /* hero drawing: the Hairline "gate" figure (assets/hairline, MIT) */
+  .line { position: relative; margin: 0 auto 48px; max-width: 1100px; height: 440px; overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+          --hairline-hi: #F7F8F8; --hairline-edge: #8A8F98; --hairline-mid: #5C6068; --hairline-lo: #34363B; --hairline-stroke: 1.1; }
+  #fig { width: 760px; max-width: 100%; margin: -84px auto 0; }
+  .line-tag, .line-read { position: absolute; top: 16px; font: 12px/1 var(--mono); color: var(--dim); z-index: 1; }
+  .line-tag { left: 16px; } .line-read { right: 16px; color: var(--mute); }
+  @media (max-width: 860px) { .line { height: auto; margin-bottom: 32px; } #fig { margin: -12% auto -8%; } }
 </style>
 </head>
 <body>
@@ -264,6 +272,17 @@
       <a class="pill" href="https://docs.google.com/forms/d/e/1FAIpQLSeXhepqTlClRulPfzfcVWBVjMBx3YRTRbz-kNk48ORORa-Zxw/viewform" target="_blank" rel="noopener">Get early access</a>
       <a class="sec" href="#built">See it live: door codes for OMNI Tahoe<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
     </div>
+  </div>
+  <figure class="line" aria-label="Jobs ride a line through a check to a gate, where one waits for your OK">
+    <span class="line-tag">the line</span><span class="line-read" id="fig-read" aria-live="polite">rest</span>
+    <div id="fig"></div>
+  </figure>
+</div>
+
+<section id="team"><div class="wrap">
+  <div class="sh">
+    <h2>One product mind,<br>a whole software team</h2>
+    <p>You decide what gets made and what good looks like. <b>Hadji runs the floor</b> — and stops for your OK on anything that touches money, customers or live systems.</p>
   </div>
 
   <div class="stage" aria-label="The Hadji app fixing a checkout bug and waiting for approval">
@@ -334,13 +353,6 @@
       </div>
       <div class="inp">Ask Hadji…</div>
     </div></div>
-  </div>
-</div>
-
-<section id="team"><div class="wrap">
-  <div class="sh" style="margin-bottom:0">
-    <h2>One product mind,<br>a whole software team</h2>
-    <p>You decide what gets made and what good looks like. <b>Hadji runs the floor</b> — and stops for your OK on anything that touches money, customers or live systems.</p>
   </div>
 </div></section>
 
@@ -507,5 +519,17 @@
     setInterval(() => { s++; clock.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }, 1000);
   }
 </script>
+<script src="/assets/hairline/kernel.js"></script>
+<script>
+window.hairline = (figure) => {
+  HL.inject(document);
+  const stage = document.getElementById("fig"), out = document.getElementById("fig-read");
+  stage.setAttribute("data-hairline", figure.name);
+  stage.setAttribute("data-hairline-theme", "dark");
+  const svg = HL.mk("svg", { viewBox: "0 0 400 320", "aria-hidden": "true" }, stage);
+  figure.mount({ stage, svg, read: { set textContent(v) { out.textContent = v; } } }, figure.range[1]);
+};
+</script>
+<script src="/assets/hairline/gate.js"></script>
 </body>
 </html>
