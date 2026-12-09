@@ -265,6 +265,38 @@
   .line-tag, .line-read { position: absolute; top: 16px; font: 12px/1 var(--mono); color: var(--dim); z-index: 1; }
   .line-tag { left: 16px; } .line-read { right: 16px; color: var(--mute); }
   @media (max-width: 860px) { .line { height: auto; margin-bottom: 32px; } #fig { margin: -12% auto -8%; } }
+
+  /* how an idea ships: the moving drawing, outside labels, five stops */
+  .how-fig { position: relative; margin: 0 auto; max-width: 820px; --hairline-hi: #F7F8F8; --hairline-edge: #8A8F98; --hairline-mid: #5C6068; --hairline-lo: #34363B; --hairline-stroke: 1.1; }
+  #fig { width: 100%; margin: -17% 0 -15%; touch-action: pan-y; cursor: pointer; }
+  .how-read { position: absolute; right: 0; top: 0; z-index: 1; font: 12px/1 var(--mono); color: var(--mute); }
+  .how-labels { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; counter-reset: none; }
+  .how-labels li { border-top: 1px solid var(--line2); padding-top: 14px; font-size: 14px; line-height: 1.45; color: var(--mute); }
+  .how-labels b { display: block; color: var(--fg); font-weight: 500; font-size: 16px; margin-bottom: 4px; }
+  .how-labels span, .stop .where span { display: inline-block; font: 12px/1 var(--mono); color: var(--dim); margin-bottom: 10px; }
+  .how-labels span { display: block; }
+  .how-labels .go { border-top-color: var(--tan); } .how-labels .go span, .stop.go .where { color: var(--tan); }
+  .stops { list-style: none; margin: 112px 0 0; padding: 0; display: grid; gap: 96px; }
+  .stop { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 64px; align-items: center; }
+  .stop .where { font-size: 14px; color: var(--mute); margin-bottom: 14px; }
+  .stop .where span { margin: 0 10px 0 0; }
+  .stop h3 { font-size: 28px; line-height: 1.12; letter-spacing: -.02em; font-weight: 500; margin: 0 0 14px; }
+  .stop p { font-size: 17px; color: var(--mute); margin: 0; max-width: 40ch; }
+  .stop p b { color: var(--fg); font-weight: 500; }
+  .stop-shot .frame-flat { padding: 8px; }
+  .stop-shot.frame-flat .frame-screen { aspect-ratio: 16 / 10; }
+  .frame-pair.stop-shot > .frame-flat .frame-screen { aspect-ratio: 16 / 10; }
+  .stop-shot img { position: static; opacity: 1; }
+  .frame-pair .frame-phone { width: 24%; right: -2%; bottom: -8%; }
+  .frame-pair .frame-phone img { position: absolute; }
+  .stop-shot.frame-flat img, .stop-shot.frame-flat .frame-pan img { position: absolute; }
+  @media (max-width: 860px) {
+    .how-labels { grid-template-columns: 1fr; gap: 16px; margin-top: 8px; }
+    .how-labels li { display: grid; grid-template-columns: 28px 1fr; padding-top: 12px; } .how-labels span { grid-row: span 2; margin: 3px 0 0; }
+    .stops { margin-top: 64px; gap: 64px; }
+    .stop { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .frame-pair .frame-phone { right: 0; bottom: -4%; width: 28%; }
+  }
 </style>
 </head>
 <body>
@@ -326,6 +358,70 @@
     </div>
   </div>
 </div>
+
+<section id="how"><div class="wrap">
+  <div class="sh">
+    <h2>Ideas go in.<br>Working software comes out.</h2>
+    <p>This drawing is the real path. Jobs ride a line, pass a check, and wait at a gate for <b>your OK.</b> Point at the one that waits.</p>
+  </div>
+  <figure class="how-fig" aria-label="Jobs ride a conveyor through a checker arch and queue at a gate, where the front one waits for your OK. Point at it and the gate lifts.">
+    <span class="how-read" id="fig-read" aria-live="polite">rest</span>
+    <div id="fig"></div>
+  </figure>
+  <ol class="how-labels">
+    <li><span>1</span><b>Your idea</b>Written in plain words, filed as a GitHub issue.</li>
+    <li><span>2</span><b>A session builds it</b>Its own sandbox. Big jobs split into side-by-side sessions.</li>
+    <li><span>3</span><b>Checks and a second agent</b>Tests run, then another agent reads the change.</li>
+    <li class="go"><span>4</span><b>Your OK</b>It stops and asks, on your laptop or phone.</li>
+    <li><span>5</span><b>Shipped</b>Merged, live, and written down.</li>
+  </ol>
+
+  <ol class="stops">
+    <li class="stop">
+      <div class="stop-copy">
+        <div class="where"><span>1 of 5</span>Your idea</div>
+        <h3>An idea becomes a GitHub issue</h3>
+        <p>Write what you want in plain words, with what "done" means. Hadji files it as an issue on your repository, where your team already looks.</p>
+      </div>
+      <div class="frame-flat stop-shot"><div class="frame-screen"><img src="/assets/screens/issue.webp" width="1500" height="1125" loading="lazy" alt="Issue 412, Checkout: pay with Apple Pay, with its Done when list, status In Review and three sub-issues"></div></div>
+    </li>
+    <li class="stop">
+      <div class="stop-copy">
+        <div class="where"><span>2 of 5</span>A session builds it</div>
+        <h3>Each issue gets its own session</h3>
+        <p>Every session works in its own sandbox. Big work splits into <b>child sessions that run side by side</b>, each with its own sub-issue, and the parent merges them as they pass.</p>
+      </div>
+      <div class="frame-flat stop-shot"><div class="frame-screen"><img src="/assets/screens/main-desktop.webp" width="1600" height="1000" loading="lazy" alt="Session 412 working, with nested sessions: one working, one waiting on checks"></div></div>
+    </li>
+    <li class="stop">
+      <div class="stop-copy">
+        <div class="where"><span>3 of 5</span>Checks and a second agent</div>
+        <h3>Nothing moves on until it passes</h3>
+        <p>Lint, types, tests and a preview deploy run on every change. A second agent reads the change before you do. The session details show each check as it finishes.</p>
+      </div>
+      <div class="frame-flat stop-shot"><div class="frame-screen"><img src="/assets/screens/details-desktop.webp" width="1600" height="1000" loading="lazy" alt="Session details showing 3 of 5 checks passed and 2 running"></div></div>
+    </li>
+    <li class="stop go">
+      <div class="stop-copy">
+        <div class="where"><span>4 of 5</span>Your OK</div>
+        <h3>It stops for you</h3>
+        <p>When a choice is yours, it asks one clear question with a recommended answer. A step only you can take lands in <b>For you</b> with numbered instructions. Same card on your laptop and your phone.</p>
+      </div>
+      <div class="frame-pair stop-shot">
+        <div class="frame-flat"><div class="frame-screen"><img src="/assets/screens/ask-desktop.webp" width="1600" height="1000" loading="lazy" alt="A question card with a recommended answer"></div></div>
+        <div class="frame-phone"><div class="frame-screen"><img class="on" src="/assets/screens/for-you-phone.webp" width="780" height="1688" loading="lazy" alt="A For you step on a phone, with numbered instructions"></div></div>
+      </div>
+    </li>
+    <li class="stop">
+      <div class="stop-copy">
+        <div class="where"><span>5 of 5</span>Shipped</div>
+        <h3>Merged, live, and written down</h3>
+        <p>The pull request merges once its checks pass, the issue closes, and the session tells you what went live. Then it is ready to archive and the next job moves up.</p>
+      </div>
+      <div class="frame-flat stop-shot"><div class="frame-screen"><div class="frame-pan" style="--ox:35%;--oy:30%;transform:scale(1.5)"><img class="on" src="/assets/screens/main-desktop.webp" width="1600" height="1000" loading="lazy" alt="Agent message: the domain file is merged and live, Apple verified the domain on the first try"></div></div></div>
+    </li>
+  </ol>
+</div></section>
 
 <section id="team"><div class="wrap">
   <div class="sh">
@@ -626,5 +722,18 @@
   };
 })();
 </script>
+<script src="/assets/hairline/kernel.js"></script>
+<script>
+/* the drawing under the hero: Hairline "gate-flow" (assets/hairline, MIT) */
+window.hairline = (figure) => {
+  HL.inject(document);
+  const stage = document.getElementById("fig"), out = document.getElementById("fig-read");
+  stage.setAttribute("data-hairline", figure.name);
+  stage.setAttribute("data-hairline-theme", "dark");
+  const svg = HL.mk("svg", { viewBox: "0 0 400 320", "aria-hidden": "true" }, stage);
+  figure.mount({ stage, svg, read: { set textContent(v) { out.textContent = v; } } }, figure.range[1]);
+};
+</script>
+<script src="/assets/hairline/gate-flow.js"></script>
 </body>
 </html>
