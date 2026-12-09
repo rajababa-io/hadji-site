@@ -465,75 +465,6 @@
     <p>You decide what gets made and what good looks like. <b>Hadji runs the floor</b> — and stops for your OK on anything that touches money, customers or live systems.</p>
   </div>
 
-  <div class="stage" aria-label="The Hadji app fixing a checkout bug and waiting for approval">
-    <div class="app">
-      <aside class="side">
-        <div class="org"><img src="/assets/icon.svg" alt="">Your company ▾</div>
-        <div class="it"><span class="ico"></span>Inbox<span class="n">3</span></div>
-        <div class="it on"><span class="ico"></span>Running now<span class="n">4</span></div>
-        <div class="it"><span class="ico"></span>Needs you<span class="n" style="color:var(--fg)">1</span></div>
-        <div class="it"><span class="ico"></span>Done</div>
-        <h6>Projects</h6>
-        <div class="it"><span class="ico"></span>Online shop</div>
-        <div class="it"><span class="ico"></span>Gym door app</div>
-        <div class="it"><span class="ico"></span>Van screen</div>
-        <div class="it"><span class="ico"></span>Weekly numbers</div>
-        <h6>Agents</h6>
-        <div class="it"><span class="dot" style="background:var(--green)"></span>Builder<span class="n">busy</span></div>
-        <div class="it"><span class="dot" style="background:var(--green)"></span>Checker<span class="n">busy</span></div>
-        <div class="it"><span class="dot" style="background:var(--dim)"></span>Writer<span class="n">idle</span></div>
-      </aside>
-
-      <div class="main">
-        <div class="bar">Online shop › <b>Checkout total off by a cent</b><span class="chip live"><i></i>Building</span></div>
-        <div class="run">
-          <h3>Checkout total off by a cent</h3>
-          <p class="ask">“Customers say the total is a cent off with a coupon. Fix it before the weekend sale.”</p>
-          <ul class="steps">
-            <li class="done"><span class="s">✓</span>Found the cause — tax rounded per line, not per cart<span class="t">0:42</span></li>
-            <li class="done"><span class="s">✓</span>Wrote a test that fails the old way<span class="t">1:10</span></li>
-            <li class="done"><span class="s">✓</span>Fixed the rounding<span class="t">2:31</span></li>
-            <li class="now"><span class="s"></span>Running all checks<span class="t" id="clock">3:04</span></li>
-            <li><span class="s"></span>Wait for your OK — touches payments</li>
-          </ul>
-          <div class="term" id="term"></div>
-        </div>
-      </div>
-
-      <div class="right">
-        <div class="fileh">cart/total.ts<span class="plus">+6</span><span class="minus">−3</span></div>
-        <div class="diff">
-<div><span class="ln">18</span>export function cartTotal(lines, coupon) {</div>
-<div class="d"><span class="ln">19</span>  const taxed = lines.map(l =&gt;</div>
-<div class="d"><span class="ln">20</span>    round(l.price * (1 + l.taxRate)));</div>
-<div class="d"><span class="ln">21</span>  return sum(taxed) - coupon;</div>
-<div class="a"><span class="ln">19</span>  const net = sum(lines.map(l =&gt; l.price));</div>
-<div class="a"><span class="ln">20</span>  const tax = sum(lines.map(l =&gt;</div>
-<div class="a"><span class="ln">21</span>    l.price * l.taxRate));</div>
-<div class="a"><span class="ln">22</span>  // round once, on the whole cart</div>
-<div class="a"><span class="ln">23</span>  return round(net + tax - coupon);</div>
-<div class="a"><span class="ln">24</span>}</div>
-        </div>
-        <div class="wait">
-          <div class="h"><img src="/assets/icon.svg" width="16" alt="">Waiting for you</div>
-          <p>Fix is done and every check passes. It touches payments, so I paused before shipping.</p>
-          <div class="btns"><span class="btn go">Approve &amp; ship</span><span class="btn">Show me first</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="phone" aria-hidden="true"><div class="scr">
-      <div class="notch"></div>
-      <div class="ph"><img src="/assets/icon.svg" alt="">Hadji</div>
-      <div class="msgs">
-        <div class="me">How's the checkout fix?</div>
-        <div class="hj">Done and tested. One thing touches payments — your call.</div>
-        <div class="card"><b>Ship the checkout fix?</b><span style="color:#C9CCD1">6 of 6 checks passed</span>
-          <div class="btns"><span class="btn go">Approve</span><span class="btn">Later</span></div></div>
-      </div>
-      <div class="inp">Ask Hadji…</div>
-    </div></div>
-  </div>
 </div></section>
 
 <section id="factory"><div class="wrap">
@@ -797,35 +728,6 @@
 
 <footer><div class="wrap"><span class="brand"><img src="/assets/wordmark.svg" alt="Hadji" style="height:20px"></span><span class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>© 2026 Hadji</span></div></footer>
 
-<script>
-  // The hero log: lines arrive one at a time, then the run starts over.
-  const lines = [
-    '<span class="c">$ hadji run shop/checkout-cent</span>',
-    '<span class="k">builder</span>  editing cart/total.ts',
-    '<span class="k">builder</span>  added test "coupon cart is exact"',
-    '<span class="k">checker</span>  types ........ <span class="ok">pass</span>',
-    '<span class="k">checker</span>  lint ......... <span class="ok">pass</span>',
-    '<span class="k">checker</span>  tests 412 .... <span class="ok">pass</span>',
-    '<span class="k">checker</span>  review ....... <span class="ok">no problems</span>',
-    '<span class="k">hadji</span>    touches payments, <span class="w">waiting for your OK</span>',
-  ];
-  const term = document.getElementById('term');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (still) {
-    term.innerHTML = lines.join('<br>');
-  } else {
-    let i = 0;
-    const tick = () => {
-      if (i >= lines.length) { i = 0; term.innerHTML = ''; }
-      term.innerHTML = term.innerHTML.replace('<span class="cur"></span>', '') + lines[i++] + '<br><span class="cur"></span>';
-      setTimeout(tick, i === lines.length ? 3500 : 900);
-    };
-    tick();
-    let s = 184;
-    const clock = document.getElementById('clock');
-    setInterval(() => { s++; clock.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }, 1000);
-  }
-</script>
 <script>
 /* hero demo: one timeline drives the laptop and the phone */
 (() => {
