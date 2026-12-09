@@ -156,15 +156,17 @@ for (const a of articles) { if (ids.has(a.id)) throw new Error(`duplicate id ${a
 const byOrder = (a, b) => a.order - b.order || String(a.data.title).localeCompare(String(b.data.title)) || a.slug.localeCompare(b.slug);
 const areas = [...new Set(articles.map(a => a.area))].sort().map(k => ({ key: k, title: titleCase(k), items: articles.filter(a => a.area === k).sort(byOrder) }));
 
+// Placeholder guides (sample-*) stay out of search until real ones replace them.
+const isSample = a => a.slug.startsWith('sample-');
+
 // ---------- templates ----------
-const head = (title, desc, urlPath) => `<!doctype html>
+const head = (title, desc, urlPath, hide = false) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(desc)}">
-<meta name="robots" content="noindex">
+<meta name="description" content="${esc(desc)}">${hide ? '\n<meta name="robots" content="noindex">' : ''}
 <meta name="theme-color" content="#08090A">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
@@ -193,7 +195,7 @@ function articlePage(a) {
     `about ${d.minutes || Math.max(1, Math.round(a.body.split(/\s+/).length / 180))} minute${(d.minutes || 0) === 1 ? '' : 's'}`].filter(Boolean).join(' · ');
   const area = areas.find(x => x.key === a.area);
   const toc = a.md.headings.map(h => `<a href="#${h.id}">${esc(h.text)}</a>`).join('');
-  return `${head(`${d.title} — Hadji Docs`, d.summary || '', `/docs/${a.area}/${a.slug}/`)}
+  return `${head(`${d.title} — Hadji Docs`, d.summary || '', `/docs/${a.area}/${a.slug}/`, isSample(a))}
 <body>
 ${topbar('guides')}
 <div class="layout">
@@ -243,6 +245,9 @@ const manifest = articles.sort((a, b) => a.area.localeCompare(b.area) || byOrder
   screens: a.data.screens || [], kind: a.data.kind || 'guide', updated: a.updated,
 }));
 write(path.join(OUT, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+// docs/sitemap.xml: the docs home and every real guide (robots.txt points here and to /sitemap.xml).
+const urls = [`${SITE}/docs/`, ...articles.filter(a => !isSample(a)).map(a => a.url)];
+write(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 for (const f of ['docs.css', 'docs.js']) fs.copyFileSync(path.join(ROOT, 'scripts', 'docs-assets', f), path.join(OUT, 'assets', f));
 console.log(`docs: ${articles.length} article(s), ${areas.length} area(s)`);
