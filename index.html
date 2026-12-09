@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hadji — The AI software factory</title>
-<meta name="description" content="The AI software factory. Clear the backlog: Hadji plans, builds, tests, reviews and ships — many jobs at once, on the AI models you choose, run from your phone, and stops for your OK on anything that matters.">
+<meta name="description" content="The AI software factory. Say what you want in plain words: Hadji builds it, tests it, has a second agent review it, and ships it only after your OK. Many jobs at once, from your laptop or phone.">
 <meta name="theme-color" content="#08090A">
 <meta property="og:title" content="Hadji — The AI software factory">
-<meta property="og:description" content="Clear the backlog. Many jobs at once, on the AI models you choose. Run it from your phone.">
+<meta property="og:description" content="Say what you want. Hadji builds it, checks it, and waits for your OK before it ships.">
 <meta property="og:image" content="https://hadji.ai/assets/og.png">
 <meta property="og:url" content="https://hadji.ai/">
 <meta property="og:type" content="website">
@@ -28,7 +28,6 @@
 <link rel="canonical" href="https://hadji.ai/">
 <link rel="preload" href="/assets/fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/outfit-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/frames.css">
 <script>document.documentElement.classList.add("js")</script>
 <style>
   @font-face { font-family: "Outfit Fallback"; src: local("Arial"); size-adjust: 97.5%; ascent-override: 102.6%; descent-override: 26.7%; line-gap-override: 0%; }
@@ -37,318 +36,101 @@
   @font-face { font-family: Outfit; font-style: normal; font-weight: 600; font-display: swap; src: url(/assets/fonts/outfit-latin-600-normal.woff2) format("woff2"); }
   :root {
     --bg: #08090A; --panel: #0F1011; --panel2: #141516; --line: #1E1F22; --line2: #2A2B2F;
-    --fg: #F7F8F8; --mute: #8A8F98; --dim: #7A7F88; --ink: #111111;
-    --tan: #FF6B2C; --green: #4CB782; --amber: #F2C94C; --blue: #5E9EFF; --red: #EB5757;
+    --fg: #F7F8F8; --mute: #8A8F98; --dim: #7A7F88; --ink: #111111; --tan: #FF6B2C; --green: #4CB782;
     --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; }
+  html, body { overflow-x: clip; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 Outfit, "Outfit Fallback", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.55 Outfit, "Outfit Fallback", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
-  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--tan); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
 
-  /* top bar */
-  header { position: sticky; top: 0; z-index: 10; background: rgba(8,9,10,.8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+  header { position: sticky; top: 0; z-index: 10; background: rgba(8,9,10,.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
   header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 20px; letter-spacing: -.01em; }
   .brand img { height: 28px; width: auto; display: block; }
-  nav { display: flex; align-items: center; gap: 24px; font-size: 14px; color: var(--mute); }
+  nav { display: flex; align-items: center; gap: 28px; font-size: 15px; color: var(--mute); }
   nav a:hover { color: var(--fg); }
   nav a.cta { color: var(--fg); font-weight: 500; }
-  .pill { display: inline-flex; align-items: center; height: 36px; background: var(--fg); color: var(--bg); padding: 0 16px; border-radius: 10px; font-weight: 500; font-size: 14px; white-space: nowrap; box-shadow: inset 0 1px 0 rgba(255,255,255,.12); transition: background-color .15s ease; }
-  .pill:hover { background: #fff; }
+  .btn { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 10px; background: var(--fg); color: var(--bg); font-weight: 500; transition: background-color .15s ease; }
+  .btn:hover { background: #fff; }
 
-  /* hero: headline and button beside a synced laptop + phone (assets/frames.css) */
-  .hero { padding: 40px 0 24px; display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); align-items: center; gap: 56px; }
-  h1 { font-size: clamp(36px, 3.8vw, 52px); line-height: 1.02; letter-spacing: -.035em; font-weight: 500; margin: 0; }
-  .hero-sub { margin-top: 16px; color: var(--mute); font-size: 18px; }
-  .hero-sub b { color: var(--fg); font-weight: 500; }
-  .hero-cta { display: flex; flex-direction: column; align-items: start; gap: 16px; margin-top: 28px; font-size: 15px; color: var(--mute); }
-  .hero-cta .pill { height: 44px; padding: 0 20px; font-size: 15px; }
-  .hero-cta .sec { display: inline-flex; align-items: center; gap: 8px; transition: color .15s ease; }
-  .hero-cta .sec svg { flex: none; }
-  .hero-cta a:not(.pill):hover { color: var(--fg); }
-  .demo { min-width: 0; padding-right: 3%; }
-  .demo-steps { display: flex; align-items: center; gap: 4px; margin-top: 22px; flex-wrap: wrap; }
-  .js .demo-steps, .js .demo-caption { visibility: visible; }
-  html:not(.js) .demo-steps { display: none; }
-  .demo-steps button { appearance: none; background: transparent; border: 0; color: var(--mute); font: inherit; font-size: 14px; padding: 0 14px; min-height: 40px; border-radius: 999px; cursor: pointer; transition: color .15s ease, background-color .15s ease; }
-  .demo-steps button:hover { color: var(--fg); }
-  .demo-steps button[aria-current="step"] { color: var(--fg); background: var(--panel2); box-shadow: inset 0 0 0 1px var(--line2); }
-  .demo-steps button:focus-visible { outline: 2px solid var(--tan); outline-offset: 2px; }
-  .demo-steps .play { width: 40px; padding: 0; display: inline-grid; place-items: center; box-shadow: inset 0 0 0 1px var(--line2); margin-right: 8px; }
-  .demo-steps .play svg { width: 13px; height: 13px; fill: currentColor; }
-  .demo-steps .play svg[hidden] { display: none; }
-  .demo-caption { margin: 8px 0 0 14px; min-height: 1.5em; color: var(--mute); font-size: 14px; }
+  /* hero: the factory line is the picture */
+  .hero { padding: 56px 0 0; text-align: center; }
+  h1 { font-size: clamp(40px, 5.6vw, 72px); line-height: 1.02; letter-spacing: -.04em; font-weight: 500; margin: 0 auto; max-width: 14ch; overflow-wrap: break-word; }
+  .lede { font-size: 20px; color: var(--mute); max-width: 34em; margin: 20px auto 32px; }
+  .lede b { color: var(--fg); font-weight: 500; }
+  .factory { position: relative; max-width: 940px; margin: 0 auto; --hairline-hi: #F7F8F8; --hairline-edge: #9AA0A9; --hairline-mid: #5C6068; --hairline-lo: #34363B; --hairline-stroke: 1.15; }
+  #fig { width: 100%; margin: -14% 0 -13%; touch-action: pan-y; cursor: pointer; }
+  .read { position: absolute; right: 8px; bottom: 16%; font: 13px/1 var(--mono); color: var(--mute); }
+  .stations { list-style: none; margin: 0 auto; padding: 0; max-width: 1040px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; text-align: left; }
+  .stations li { border-top: 1px solid var(--line2); padding-top: 14px; color: var(--mute); font-size: 15px; line-height: 1.45; }
+  .stations b { display: block; color: var(--fg); font-weight: 500; font-size: 17px; margin-bottom: 4px; }
+  .stations i { display: block; font: 13px/1 var(--mono); font-style: normal; color: var(--dim); margin-bottom: 10px; }
+  .stations .ok { border-top-color: var(--tan); } .stations .ok i { color: var(--tan); }
 
-  .stage { position: relative; }
-  .app { border: 1px solid var(--line2); border-radius: 14px; background: var(--panel); overflow: hidden;
-         box-shadow: 0 0 0 1px rgba(255,255,255,.02), 0 40px 120px rgba(0,0,0,.6);
-         display: grid; grid-template-columns: 220px 1fr 360px; height: 600px; font-size: 13px; }
-  .side { border-right: 1px solid var(--line); padding: 16px 12px; color: var(--mute); }
-  .side .org { display: flex; align-items: center; gap: 8px; color: var(--fg); font-weight: 500; padding: 4px 8px 16px; }
-  .side .org img { width: 18px; }
-  .side .it { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border-radius: 6px; margin-bottom: 2px; }
-  .side .it.on { background: var(--panel2); color: var(--fg); }
-  .side .it .n { margin-left: auto; font-size: 12px; color: var(--dim); }
-  .side h6 { margin: 24px 8px 8px; font-size: 12px; font-weight: 500; color: var(--dim); }
-  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
-  .ico { width: 14px; height: 14px; border: 1.5px solid currentColor; border-radius: 4px; opacity: .8; flex: none; }
+  section { border-top: 1px solid var(--line); padding: 112px 0; }
+  .hero + section { margin-top: 112px; }
+  h2 { font-size: clamp(34px, 4.2vw, 52px); line-height: 1.04; letter-spacing: -.035em; font-weight: 500; margin: 0; overflow-wrap: break-word; }
+  .intro { max-width: 40em; color: var(--mute); font-size: 19px; margin: 16px 0 0; }
 
-  .main { display: flex; flex-direction: column; min-width: 0; }
-  .bar { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 16px; border-bottom: 1px solid var(--line); color: var(--mute); white-space: nowrap; overflow: hidden; }
-  .bar b { color: var(--fg); font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
-  .bar .chip { margin-left: auto; }
-  .chip { display: inline-flex; align-items: center; gap: 8px; height: 24px; border: 1px solid var(--line2); border-radius: 6px; padding: 0 8px; font-size: 12px; color: var(--mute); }
-  .live { color: var(--fg); }
-  .live i { width: 6px; height: 6px; border-radius: 50%; background: var(--tan); }
-  @keyframes pulse { 50% { opacity: .25; } }
+  /* what you get: one real component per feature, shown big enough to read */
+  .feat { margin-top: 88px; }
+  .feat > div { max-width: 40em; margin-bottom: 28px; }
+  .feat .close { max-width: var(--w, 1000px); }
+  .feat h3, .trio h3 { font-size: 26px; line-height: 1.15; letter-spacing: -.02em; font-weight: 500; margin: 0 0 10px; }
+  .feat p, .trio p { color: var(--mute); margin: 0; }
+  .close { margin: 0; border: 1px solid var(--line2); border-radius: 14px; overflow: hidden; background: #0A0B0C; box-shadow: 0 30px 90px rgba(0,0,0,.55); }
+  .close img { display: block; width: 100%; height: auto; }
+  .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 88px; }
+  .trio .close { margin-top: 24px; }
+  .trio p { min-height: 3.1em; }
 
-  .run { padding: 24px 24px 0; overflow: hidden; flex: 1; }
-  .run h3 { margin: 0 0 4px; font-size: 20px; font-weight: 500; letter-spacing: -.01em; }
-  .run .ask { color: var(--mute); margin: 0 0 16px; }
-  .steps { list-style: none; margin: 0 0 16px; padding: 0; }
-  .steps li { display: flex; align-items: center; gap: 12px; min-height: 28px; padding: 2px 0; color: var(--mute); }
-  .steps li.done { color: var(--fg); }
-  .steps li .s { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--dim); flex: none; display: grid; place-items: center; font-size: 10px; }
-  .steps li.done .s { background: var(--green); border-color: var(--green); color: var(--bg); }
-  .steps li.now .s { border-color: var(--tan); border-top-color: transparent; animation: spin 1s linear infinite; }
-  .steps li .t { margin-left: auto; color: var(--dim); font-size: 12px; font-family: var(--mono); }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .term { background: #060707; border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; font: 12px/1.7 var(--mono); color: #9DA3AC; height: 200px; overflow: hidden; }
-  .term .ok { color: var(--green); } .term .k { color: #C9CCD1; } .term .w { color: var(--tan); } .term .c { color: var(--dim); }
-  .term .cur { display: inline-block; width: 7px; height: 14px; background: var(--fg); vertical-align: -2px; animation: pulse 1s steps(1) infinite; }
+  /* everything else: a plain list */
+  .lists { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 56px; }
+  .lists h3 { font-size: 18px; font-weight: 500; margin: 0 0 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line2); }
+  .lists ul { list-style: none; margin: 0; padding: 0; }
+  .lists li { padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--mute); font-size: 16px; }
+  .lists li b { color: var(--fg); font-weight: 500; }
 
-  .right { border-left: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; }
-  .fileh { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 16px; border-bottom: 1px solid var(--line); color: var(--mute); font: 12px var(--mono); }
-  .fileh .plus { color: var(--green); margin-left: auto; } .fileh .minus { color: var(--red); }
-  .diff { font: 12px/1.7 var(--mono); padding: 8px 0; color: #9DA3AC; flex: 1; overflow: hidden; }
-  .diff div { padding: 0 16px; white-space: pre; }
-  .diff .a { background: rgba(76,183,130,.09); color: #C8EBD7; } .diff .d { background: rgba(235,87,87,.09); color: #F0C2C2; }
-  .diff .ln { color: var(--dim); display: inline-block; width: 28px; }
-  .wait { margin: 12px; border: 1px solid var(--line2); background: var(--panel2); border-radius: 12px; padding: 16px; }
-  .wait .h { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 6px; }
-  .wait p { margin: 0 0 12px; color: #C9CCD1; font-size: 13px; }
-  .btns { display: flex; gap: 8px; }
-  .btn { flex: 1; text-align: center; padding: 8px; border-radius: 8px; font-weight: 500; font-size: 13px; border: 1px solid var(--line2); color: var(--fg); }
-  .btn.go { background: var(--tan); border-color: var(--tan); color: var(--ink); }
-
-  /* phone */
-  .phone { width: 250px; height: 500px; border-radius: 40px; background: #000; border: 1px solid var(--line2); padding: 10px;
-           box-shadow: 0 30px 90px rgba(0,0,0,.8); }
-  .phone .scr { height: 100%; border-radius: 31px; background: var(--panel); overflow: hidden; display: flex; flex-direction: column; font-size: 12.5px; }
-  .phone .notch { width: 80px; height: 22px; background: #000; border-radius: 0 0 14px 14px; margin: 0 auto 8px; flex: none; }
-  .phone .ph { display: flex; align-items: center; gap: 8px; padding: 0 16px 12px; border-bottom: 1px solid var(--line); font-weight: 500; }
-  .phone .ph img { width: 18px; }
-  .phone .msgs { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-  .phone .me { align-self: end; background: var(--fg); color: var(--ink); border-radius: 14px 14px 4px 14px; padding: 8px 12px; max-width: 85%; }
-  .phone .hj { background: var(--panel2); border: 1px solid var(--line); border-radius: 14px 14px 14px 4px; padding: 8px 12px; color: #C9CCD1; max-width: 92%; }
-  .phone .card { border: 1px solid var(--line2); background: var(--panel2); border-radius: 12px; padding: 12px; }
-  .phone .card b { display: block; margin-bottom: 4px; }
-  .phone .card .btns { margin-top: 8px; }
-  .phone .btn { padding: 8px; font-size: 12px; }
-  .phone .inp { margin: 12px; border: 1px solid var(--line2); border-radius: 12px; padding: 8px 12px; color: var(--dim); }
-  .stage .phone { position: absolute; right: -24px; bottom: -48px; transform: scale(.82); transform-origin: bottom right; }
-  /* On wide screens the phone carries the approval, so the window's own card steps aside. */
-  @media (min-width: 1101px) { .stage .wait { display: none; } }
-
-  /* sections */
-  section { border-top: 1px solid var(--line); padding: 120px 0 112px; }
-  #team { margin-top: 0; }
-  .sh { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 64px; }
-  h2 { font-size: clamp(36px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -.035em; font-weight: 500; margin: 0; }
-  .sh p { font-size: 18px; color: var(--mute); margin: 6px 0 0; max-width: 36ch; }
-  .sh p b { color: var(--fg); font-weight: 500; }
-  .feat { display: grid; grid-template-columns: 1fr 1fr 1fr; margin-top: 44px; font-size: 14px; color: var(--mute); }
-  .feat > div { padding-left: 20px; border-left: 1px solid var(--line); }
-  .feat > div:first-child { border: 0; padding: 0; color: var(--dim); }
-  .feat span { display: block; padding: 4px 0; }
-
-  .frame { border: 1px solid var(--line2); border-radius: 14px; background: var(--panel); overflow: hidden; box-shadow: 0 30px 100px rgba(0,0,0,.6); }
-
-  /* board: GitHub issue statuses as columns, session states as rings */
-  .board-scroll { overflow-x: auto; }
-  .board { display: grid; grid-template-columns: repeat(5, minmax(168px, 1fr)); gap: 12px; padding: 16px; font-size: 13px; min-width: 900px; }
-  .col h3 { display: flex; align-items: center; gap: 8px; margin: 2px 4px 10px; font-size: 13px; font-weight: 500; }
-  .col h3 em { font-style: normal; color: var(--dim); }
-  .sd { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--mute); flex: none; }
-  .sd.blk { border-color: var(--red); } .sd.prog { border-color: var(--amber); background: linear-gradient(90deg, var(--amber) 50%, transparent 50%); }
-  .sd.rev { border-color: var(--blue); background: var(--blue); } .sd.done { border-color: var(--green); background: var(--green); }
-  .board .card { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin-bottom: 8px; }
-  .board .id { display: flex; justify-content: space-between; font: 11px var(--mono); color: var(--dim); }
-  .board .tt { margin: 3px 0 8px; }
-  .board .meta { display: block; color: var(--mute); font-size: 12px; margin-top: 6px; }
-  .st { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--mute); }
-  .st::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--c, var(--mute)); flex: none; }
-  .st.you { --c: var(--tan); color: var(--fg); } .st.work { --c: var(--blue); } .st.ci { --c: var(--amber); } .st.ready { --c: var(--green); }
-  .board-legend { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 14px 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--mute); }
-  .board-legend .st { color: var(--mute); }
-  .gh3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 44px; }
-  .gh3 h3, .rl li b { font-size: 16px; font-weight: 500; margin: 0 0 6px; display: block; }
-  .gh3 p, .rl li span { color: var(--mute); font-size: 15px; margin: 0; display: block; }
-  .rl.gh3 { margin-top: 44px; }
-  /* feature sections */
-  .rl { list-style: none; margin: 0; padding: 0; }
-  .rl li { padding: 16px 0; border-top: 1px solid var(--line); }
-  .rl li:first-child { border-top: 0; padding-top: 0; }
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .split.top { align-items: start; }
-  .shotcap { color: var(--dim); font-size: 13px; margin: 12px 4px 0; }
-  .route { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-bottom: 56px; border: 1px solid var(--line2); border-radius: 14px; background: var(--panel); overflow: hidden; }
-  .route > div { padding: 20px; border-left: 1px solid var(--line); }
-  .route > div:first-child { border: 0; }
-  .route i { font: 12px var(--mono); color: var(--tan); font-style: normal; }
-  .route h3 { font-size: 16px; font-weight: 500; margin: 8px 0 6px; }
-  .route p { color: var(--mute); font-size: 14px; margin: 0; }
-  .pair { display: grid; grid-template-columns: 1fr 200px; gap: 24px; align-items: end; }
-  .frame-phone.phone-real { position: relative; right: auto; bottom: auto; width: 300px; justify-self: end; }
-  @media (max-width: 860px) { .frame-phone.phone-real { justify-self: center; margin-top: 32px; width: min(300px, 100%); } }
-  .frame-phone.solo { position: relative; width: 100%; right: auto; }
-  .keys2 { border: 1px solid var(--line2); border-radius: 14px; background: var(--panel); padding: 20px; margin-bottom: 24px; }
-  .keys2 .mk { padding: 12px 14px; border: 1px solid var(--line2); border-radius: 8px; background: var(--panel2); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; }
-  .keys2 .mk span { color: var(--dim); }
-  .keys2 .sk { margin: 8px 0 0 28px; padding: 10px 14px; border-left: 1px solid var(--line2); display: flex; justify-content: space-between; font-size: 14px; color: var(--mute); }
-  .keys2 .sk span { color: var(--dim); font: 12px var(--mono); }
-  .keys2 p { margin: 14px 0 0; font-size: 13px; color: var(--dim); }
-  .note3 { background: var(--panel2); border: 1px solid var(--line2); border-radius: 12px; padding: 20px; }
-  .note3 dl { display: grid; grid-template-columns: 70px 1fr; gap: 8px 12px; margin: 14px 0 0; font-size: 14px; }
-  .note3 dt { color: var(--tan); font: 12px var(--mono); padding-top: 2px; } .note3 dd { margin: 0; color: var(--mute); }
-  .note3 b { font-weight: 500; } .note3 p { margin: 6px 0 0; color: var(--mute); font-size: 14px; }
-  .slack { border: 1px solid var(--line2); border-radius: 14px; background: var(--panel); padding: 18px 20px; font-size: 14px; display: grid; gap: 14px; }
-  .slack .m b { font-weight: 500; } .slack .m > span { color: var(--dim); font-size: 12px; margin-left: 6px; } .slack .m p { margin: 2px 0 0; color: var(--mute); }
-  .slack .btns { display: flex; gap: 8px; margin-top: 8px; }
-  .slack .btns span { border: 1px solid var(--line2); border-radius: 6px; padding: 4px 10px; font-size: 13px; color: var(--fg); }
-
-  /* models */
-  .models { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
-  .jobs .r { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--line); font-size: 14px; }
-  .jobs .r:last-child { border: 0; }
-  .jobs .r small { display: block; color: var(--mute); font-size: 13px; }
-  .pick { display: inline-flex; align-items: center; gap: 8px; height: 32px; border: 1px solid var(--line2); background: var(--panel2); border-radius: 8px; padding: 0 12px; font: 12px var(--mono); color: var(--fg); }
-  .pick::after { content: "▾"; color: var(--dim); }
-  .pick i { display: none; }
-  .keys { padding: 20px; font-size: 14px; }
-  .keys h3 { margin: 0 0 12px; font-size: 13px; font-weight: 500; color: var(--mute); }
-  .keys .r { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-  .keys .r span { margin-left: auto; font: 12px var(--mono); }
-  .keys .note { color: var(--mute); font-size: 13px; margin: 16px 0 0; }
-
-  /* checks + record */
-  .two { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; }
-  .checks { padding: 8px 20px 12px; }
-  .checks .r { display: flex; align-items: center; gap: 10px; padding: 10px 4px; border-bottom: 1px solid var(--line); font-size: 14px; }
-  .checks .r:last-child { border: 0; }
-  .checks .r .t { margin-left: auto; font: 12px var(--mono); color: var(--dim); }
-  .ok { color: var(--green); }
-  .rec { font-size: 14px; }
-  .rec .r { display: grid; grid-template-columns: 52px 1fr auto; gap: 16px; padding: 12px 20px; border-bottom: 1px solid var(--line); color: var(--mute); }
-  .rec .r:last-child { border: 0; }
-  .rec .r b { color: var(--fg); font-weight: 500; }
-  .rec .r .t { font: 12px var(--mono); color: var(--dim); }
-
-  /* phone section */
-  .mobile { display: grid; grid-template-columns: 1fr auto; gap: 60px; align-items: center; }
-  .mobile ul { list-style: none; padding: 0; margin: 0; font-size: 17px; }
-  .mobile li { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-  .mobile li b { display: block; font-weight: 500; }
-  .mobile li span { color: var(--mute); font-size: 15px; }
-  .mobile li i { font-style: normal; color: var(--dim); font: 13px var(--mono); padding-top: 4px; }
-
-  /* built with */
-  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
-  .stat { border: 1px solid var(--line2); border-radius: 14px; background: var(--panel); padding: 24px; }
-  .stat b { display: block; font-size: 44px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -.02em; line-height: 1.1; }
-  .stat span { color: var(--mute); font-size: 14px; }
+  /* proof */
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 56px 0 16px; }
+  .stat { border: 1px solid var(--line2); border-radius: 14px; background: var(--panel); padding: 28px; }
+  .stat b { display: block; font-size: 56px; font-weight: 500; letter-spacing: -.03em; line-height: 1; margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--mute); }
   .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .shots .frame img { width: 100%; display: block; filter: brightness(.9); }
-  .cap { padding: 16px 20px; border-top: 1px solid var(--line); }
-  .cap b { display: block; font-weight: 500; font-size: 17px; }
-  .cap b a { border-bottom: 1px solid var(--line2); } .cap b a:hover { border-color: var(--fg); }
-  .cap span { color: var(--mute); font-size: 14px; }
+  .shot { border: 1px solid var(--line2); border-radius: 14px; background: var(--panel); overflow: hidden; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot div { padding: 18px 22px; border-top: 1px solid var(--line); }
+  .shot b { display: block; font-weight: 500; font-size: 18px; }
+  .shot b a { border-bottom: 1px solid var(--line2); }
+  .shot span { color: var(--mute); font-size: 15px; }
 
-  .end { text-align: center; padding: 128px 0; border-top: 1px solid var(--line); }
-  .end h2 { margin-bottom: 16px; }
-  .end p { color: var(--mute); font-size: 18px; margin: 0 0 32px; }
-  .big { display: inline-flex; align-items: center; height: 48px; background: var(--fg); color: var(--bg); padding: 0 24px; border-radius: 10px; font-weight: 500; box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
-  .big:hover { background: #fff; }
-  footer { border-top: 1px solid var(--line); padding: 40px 0 60px; color: var(--dim); font-size: 14px; }
+  .why { text-align: center; }
+  .why h2 { max-width: 18ch; margin: 0 auto; }
+  .why p { max-width: 36em; margin: 20px auto 0; color: var(--mute); font-size: 19px; }
+  .why p a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 3px; }
+  .end { text-align: center; }
+  .end p { color: var(--mute); font-size: 19px; margin: 16px 0 32px; }
+  footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--dim); font-size: 15px; }
   footer .wrap { display: flex; justify-content: space-between; align-items: center; }
-  footer .legal a { margin-right: 24px; } footer .legal a:hover { color: var(--fg); }
+  footer .legal a { margin-right: 24px; } footer a:hover { color: var(--fg); }
 
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
-
-  @media (max-width: 1100px) {
-    .app { grid-template-columns: 1fr 340px; } .side { display: none; }
-    .stage .phone { display: none; }
-  }
-  @media (max-width: 860px) {
+  @media (max-width: 900px) {
     .wrap { padding: 0 20px; }
     nav a:not(.cta) { display: none; }
-    .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 32px; }
-    .demo { padding-right: 0; }
-    .demo-steps { flex-wrap: nowrap; gap: 0; margin-left: -4px; }
-    .demo-steps button:not(.play) { padding: 0 7px; font-size: 13px; white-space: nowrap; }
-    .demo-steps .play { margin-right: 4px; flex: none; }
-    .app { grid-template-columns: 1fr; height: auto; } .right { display: none; }
-    .run { padding-bottom: 20px; } .steps li .t { display: none; }
-    #team { margin-top: 0; }
-    section { padding: 80px 0; }
-    .sh, .models, .two, .mobile, .shots, .stats { grid-template-columns: 1fr; }
-    .sh { gap: 16px; margin-bottom: 40px; }
-    .split, .pair, .gh3 { grid-template-columns: 1fr; } .split { gap: 32px; } .gh3 { gap: 20px; }
-    .route { grid-template-columns: 1fr; } .route > div { border-left: 0; border-top: 1px solid var(--line); } .route > div:first-child { border-top: 0; }
-    .pair { max-width: 520px; } .pair .frame-phone { max-width: 200px; }
-    .feat { grid-template-columns: 1fr; gap: 12px; } .feat > div { border: 0; padding: 0; }
-    .mobile .phone { margin: 0 auto; }
+    .hero { padding-top: 48px; }
+    .lede { font-size: 18px; }
+    #fig { margin: -10% 0 -9%; }
+    .stations { grid-template-columns: 1fr; gap: 0; margin-top: 16px; }
+    .stations li { display: grid; grid-template-columns: 32px 1fr; padding: 14px 0; }
+    .stations i { grid-row: span 2; margin: 4px 0 0; }
+    section { padding: 80px 0; } .hero + section { margin-top: 72px; }
+    .feat { margin-top: 64px; }
+    .trio, .lists, .stats, .shots { grid-template-columns: minmax(0, 1fr); }
+    .trio { margin-top: 64px; gap: 48px; }
     footer .wrap { flex-direction: column; gap: 10px; }
-  }
-  .why { text-align: center; padding: 120px 0 40px; }
-  .why .mark { height: min(120px, 20vw); margin: 0 auto 40px; display: block; }
-  .why .eyebrow { color: var(--mute); font-size: 15px; }
-  .why h2 { max-width: 900px; margin: 12px auto 0; }
-  .why p { max-width: 640px; margin: 24px auto 0; font-size: 20px; color: var(--mute); }
-  .why p a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 3px; }
-  .why .weave { font-size: 15px; color: var(--dim); margin-top: 32px; }
-
-  /* hero drawing: the Hairline "gate" figure (assets/hairline, MIT) */
-  .line { position: relative; margin: 0 auto 48px; max-width: 1100px; height: 440px; overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-          --hairline-hi: #F7F8F8; --hairline-edge: #8A8F98; --hairline-mid: #5C6068; --hairline-lo: #34363B; --hairline-stroke: 1.1; }
-  #fig { width: 760px; max-width: 100%; margin: -84px auto 0; }
-  .line-tag, .line-read { position: absolute; top: 16px; font: 12px/1 var(--mono); color: var(--dim); z-index: 1; }
-  .line-tag { left: 16px; } .line-read { right: 16px; color: var(--mute); }
-  @media (max-width: 860px) { .line { height: auto; margin-bottom: 32px; } #fig { margin: -12% auto -8%; } }
-
-  /* how an idea ships: the moving drawing, outside labels, five stops */
-  .how-fig { position: relative; margin: 0 auto; max-width: 820px; --hairline-hi: #F7F8F8; --hairline-edge: #8A8F98; --hairline-mid: #5C6068; --hairline-lo: #34363B; --hairline-stroke: 1.1; }
-  #fig { width: 100%; margin: -17% 0 -15%; touch-action: pan-y; cursor: pointer; }
-  #how .sh { margin-bottom: 96px; }
-  .how-read { position: absolute; right: 0; top: 0; z-index: 1; font: 12px/1 var(--mono); color: var(--mute); }
-  .how-labels { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; counter-reset: none; }
-  .how-labels li { border-top: 1px solid var(--line2); padding-top: 14px; font-size: 14px; line-height: 1.45; color: var(--mute); }
-  .how-labels b { display: block; color: var(--fg); font-weight: 500; font-size: 16px; margin-bottom: 4px; }
-  .how-labels span, .stop .where span { display: inline-block; font: 12px/1 var(--mono); color: var(--dim); margin-bottom: 10px; }
-  .how-labels span { display: block; }
-  .how-labels .go { border-top-color: var(--tan); } .how-labels .go span, .stop.go .where { color: var(--tan); }
-  .stops { list-style: none; margin: 112px 0 0; padding: 0; display: grid; gap: 96px; }
-  .stop { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 64px; align-items: center; }
-  .stop .where { font-size: 14px; color: var(--mute); margin-bottom: 14px; }
-  .stop .where span { margin: 0 10px 0 0; }
-  .stop h3 { font-size: 28px; line-height: 1.12; letter-spacing: -.02em; font-weight: 500; margin: 0 0 14px; }
-  .stop p { font-size: 17px; color: var(--mute); margin: 0; max-width: 40ch; }
-  .stop p b { color: var(--fg); font-weight: 500; }
-  .stop-shot .frame-flat { padding: 8px; }
-  .stop-shot.frame-flat .frame-screen { aspect-ratio: 16 / 10; }
-  .frame-pair.stop-shot > .frame-flat .frame-screen { aspect-ratio: 16 / 10; }
-  .stop-shot img { position: static; opacity: 1; }
-  .frame-pair .frame-phone { width: 24%; right: -2%; bottom: -8%; }
-  .frame-pair .frame-phone img { position: absolute; }
-  .stop-shot.frame-flat img, .stop-shot.frame-flat .frame-pan img { position: absolute; }
-  @media (max-width: 860px) {
-    .how-labels { grid-template-columns: 1fr; gap: 16px; margin-top: 8px; }
-    .how-labels li { display: grid; grid-template-columns: 28px 1fr; padding-top: 12px; } .how-labels span { grid-row: span 2; margin: 3px 0 0; }
-    .stops { margin-top: 64px; gap: 64px; }
-    .stop { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-    .frame-pair .frame-phone { right: 0; bottom: -4%; width: 28%; }
   }
 </style>
 </head>
@@ -357,446 +139,127 @@
 <header><div class="wrap">
   <a class="brand" href="/" aria-label="Hadji home"><img src="/assets/wordmark.svg" alt="Hadji"></a>
   <nav>
-    <a href="#how">How it works</a><a href="#built">Proof</a><a href="#security">Security</a><a href="#people">Team</a><a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeXhepqTlClRulPfzfcVWBVjMBx3YRTRbz-kNk48ORORa-Zxw/viewform" target="_blank" rel="noopener">Get early access</a>
+    <a href="#get">What you get</a><a href="#more">Security and team</a><a href="#proof">Proof</a><a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeXhepqTlClRulPfzfcVWBVjMBx3YRTRbz-kNk48ORORa-Zxw/viewform" target="_blank" rel="noopener">Get early access</a>
   </nav>
 </div></header>
 
 <main>
-<div class="wrap">
-  <div class="hero">
-    <div class="hero-copy">
-      <h1>Clear the backlog</h1>
-      <div class="hero-sub"><b>Say what you want in plain words. Hadji builds it, tests it, and asks you before it goes live.</b> Many jobs at once, from your laptop or your phone.</div>
-      <div class="hero-cta">
-        <a class="pill" href="https://docs.google.com/forms/d/e/1FAIpQLSeXhepqTlClRulPfzfcVWBVjMBx3YRTRbz-kNk48ORORa-Zxw/viewform" target="_blank" rel="noopener">Get early access</a>
-        <a class="sec" href="#built">See it live: door codes for OMNI Tahoe<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-      </div>
-    </div>
-    <div class="demo" id="demo" aria-label="The same Hadji session on a laptop and a phone">
-      <div class="frame-pair">
-        <div class="frame-laptop">
-          <div class="lid"><div class="frame-screen" id="desk">
-            <div class="frame-pan">
-              <img class="on" fetchpriority="high" src="/assets/screens/main-desktop.webp" srcset="/assets/screens/main-desktop-800.webp 800w, /assets/screens/main-desktop.webp 1600w" sizes="(max-width: 860px) 100vw, 60vw" width="1600" height="1000" alt="Hadji on a laptop: the session list beside a working session" data-s="0">
-              <img src="/assets/screens/menu-desktop.webp" srcset="/assets/screens/menu-desktop-800.webp 800w, /assets/screens/menu-desktop.webp 1600w" sizes="(max-width: 860px) 100vw, 60vw" width="1600" height="1000" alt="The project menu open on the laptop" data-s="1" loading="lazy">
-              <img src="/assets/screens/ask-desktop.webp" srcset="/assets/screens/ask-desktop-800.webp 800w, /assets/screens/ask-desktop.webp 1600w" sizes="(max-width: 860px) 100vw, 60vw" width="1600" height="1000" alt="A question card on the laptop" data-s="2" loading="lazy">
-              <img src="/assets/screens/for-you-desktop.webp" srcset="/assets/screens/for-you-desktop-800.webp 800w, /assets/screens/for-you-desktop.webp 1600w" sizes="(max-width: 860px) 100vw, 60vw" width="1600" height="1000" alt="A For you step on the laptop, with Reply and Mark done" data-s="3 4" loading="lazy">
-              <span class="frame-tap" id="tap-d" style="--x:67.4%;--y:56.6%;--w:50px;--h:24px" aria-hidden="true"></span>
-            </div>
-          </div></div>
-          <div class="base" aria-hidden="true"></div>
-        </div>
-        <div class="frame-phone">
-          <div class="frame-screen" id="pocket">
-            <img class="on" src="/assets/screens/main-phone.webp" srcset="/assets/screens/main-phone-400.webp 400w, /assets/screens/main-phone.webp 780w" sizes="(max-width: 860px) 40vw, 300px" width="780" height="1688" alt="The same session on a phone" data-s="0">
-            <img src="/assets/screens/menu-phone.webp" srcset="/assets/screens/menu-phone-400.webp 400w, /assets/screens/menu-phone.webp 780w" sizes="(max-width: 860px) 40vw, 300px" width="780" height="1688" alt="The menu open on the phone" data-s="1" loading="lazy">
-            <img src="/assets/screens/ask-phone.webp" srcset="/assets/screens/ask-phone-400.webp 400w, /assets/screens/ask-phone.webp 780w" sizes="(max-width: 860px) 40vw, 300px" width="780" height="1688" alt="The same question card on the phone" data-s="2" loading="lazy">
-            <img src="/assets/screens/for-you-phone.webp" srcset="/assets/screens/for-you-phone-400.webp 400w, /assets/screens/for-you-phone.webp 780w" sizes="(max-width: 860px) 40vw, 300px" width="780" height="1688" alt="The same For you step on the phone" data-s="3 4" loading="lazy">
-            <span class="frame-tap" id="tap-p" style="--x:84.4%;--y:50.4%;--w:44px;--h:22px" aria-hidden="true"></span>
-          </div>
-        </div>
-      </div>
-      <div class="demo-steps" role="group" aria-label="Demo steps">
-        <button class="play" type="button" id="play" aria-label="Pause the demo" aria-pressed="false">
-          <svg viewBox="0 0 14 14" aria-hidden="true" class="i-pause"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg>
-          <svg viewBox="0 0 14 14" aria-hidden="true" class="i-play" hidden><path d="M3 1.5v11l9.5-5.5z"/></svg>
-        </button>
-        <button type="button" data-step="0" aria-current="step">Sessions</button>
-        <button type="button" data-step="1">Menu</button>
-        <button type="button" data-step="2">A question</button>
-        <button type="button" data-step="3">For you</button>
-        <button type="button" data-step="4">Done</button>
-      </div>
-      <p class="demo-caption" id="caption" aria-live="polite">A session is working. Laptop and phone show the same list.</p>
-    </div>
-  </div>
-</div>
-
-<section id="how"><div class="wrap">
-  <div class="sh">
-    <h2>Ideas go in.<br>Working software comes out.</h2>
-    <p><b>Hadji is an AI software team for people who run a business:</b> you write what you want, agents build and test it, and it waits for your OK before it ships. The drawing is that path. Point at the job that waits.</p>
-  </div>
-  <figure class="how-fig" aria-label="Jobs ride a conveyor through a checker arch and queue at a gate, where the front one waits for your OK. Point at it and the gate lifts.">
-    <span class="how-read" id="fig-read" aria-live="polite">rest</span>
+<div class="hero"><div class="wrap">
+  <h1>Your software factory</h1>
+  <p class="lede"><b>Say what you want in plain words.</b> Hadji builds it, tests it, has a second agent review it, and ships it only after your OK. Many jobs at once.</p>
+  <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeXhepqTlClRulPfzfcVWBVjMBx3YRTRbz-kNk48ORORa-Zxw/viewform" target="_blank" rel="noopener">Get early access</a>
+  <figure class="factory" aria-label="Jobs ride a conveyor through a checker arch and queue at a gate, where the front one waits for your OK. Point at it and the gate lifts.">
+    <span class="read" id="fig-read" aria-live="polite">rest</span>
     <div id="fig"></div>
   </figure>
-  <ol class="how-labels">
-    <li><span>1</span><b>Your idea</b>Written in plain words, filed as a GitHub issue.</li>
-    <li><span>2</span><b>A session builds it</b>Its own sandbox. Big jobs split into side-by-side sessions.</li>
-    <li><span>3</span><b>Checks and a second agent</b>Tests run, then another agent reads the change.</li>
-    <li class="go"><span>4</span><b>Your OK</b>It stops and asks, on your laptop or phone.</li>
-    <li><span>5</span><b>Shipped</b>Merged, live, and written down.</li>
+  <ol class="stations">
+    <li><i>1</i><b>Your idea</b>Plain words, filed as a GitHub issue.</li>
+    <li><i>2</i><b>A session builds it</b>In its own sandbox. Big jobs split up.</li>
+    <li><i>3</i><b>Checks and a review</b>Your tests run, then a second agent reads it.</li>
+    <li class="ok"><i>4</i><b>Your OK</b>It stops and asks, on laptop or phone.</li>
+    <li><i>5</i><b>Shipped</b>Merged, live, and written down.</li>
   </ol>
+</div></div>
 
-  <ol class="stops">
-    <li class="stop">
-      <div class="stop-copy">
-        <div class="where"><span>1 of 5</span>Your idea</div>
-        <h3>An idea becomes a GitHub issue</h3>
-        <p>Write what you want in plain words, with what "done" means. Hadji files it as an issue on your repository, where your team already looks.</p>
-      </div>
-      <div class="frame-flat stop-shot"><div class="frame-screen"><img src="/assets/screens/issue.webp" srcset="/assets/screens/issue-800.webp 800w, /assets/screens/issue.webp 1500w" sizes="(max-width: 860px) 100vw, 60vw" width="1500" height="1125" loading="lazy" alt="Issue 412, Checkout: pay with Apple Pay, with its Done when list, status In Review and three sub-issues"></div></div>
-    </li>
-    <li class="stop">
-      <div class="stop-copy">
-        <div class="where"><span>2 of 5</span>A session builds it</div>
-        <h3>Each issue gets its own session</h3>
-        <p>Every session works in its own sandbox. Big work splits into <b>child sessions that run side by side</b>, each with its own sub-issue, and the parent merges them as they pass.</p>
-      </div>
-      <div class="frame-flat stop-shot"><div class="frame-screen"><img src="/assets/screens/main-desktop.webp" srcset="/assets/screens/main-desktop-800.webp 800w, /assets/screens/main-desktop.webp 1600w" sizes="(max-width: 860px) 100vw, 60vw" width="1600" height="1000" loading="lazy" alt="Session 412 working, with nested sessions: one working, one waiting on checks"></div></div>
-    </li>
-    <li class="stop">
-      <div class="stop-copy">
-        <div class="where"><span>3 of 5</span>Checks and a second agent</div>
-        <h3>Nothing moves on until it passes</h3>
-        <p>Your project's checks run on every change. A second agent reads the change before you do. The session details show each check as it finishes.</p>
-      </div>
-      <div class="frame-flat stop-shot"><div class="frame-screen"><img src="/assets/screens/details-desktop.webp" srcset="/assets/screens/details-desktop-800.webp 800w, /assets/screens/details-desktop.webp 1600w" sizes="(max-width: 860px) 100vw, 60vw" width="1600" height="1000" loading="lazy" alt="Session details showing 3 of 5 checks passed and 2 running"></div></div>
-    </li>
-    <li class="stop go">
-      <div class="stop-copy">
-        <div class="where"><span>4 of 5</span>Your OK</div>
-        <h3>It stops for you</h3>
-        <p>When a choice is yours, it asks one clear question with a recommended answer. A step only you can take lands in <b>For you</b> with numbered instructions. Same card on your laptop and your phone.</p>
-      </div>
-      <div class="frame-pair stop-shot">
-        <div class="frame-flat"><div class="frame-screen"><img src="/assets/screens/ask-desktop.webp" srcset="/assets/screens/ask-desktop-800.webp 800w, /assets/screens/ask-desktop.webp 1600w" sizes="(max-width: 860px) 100vw, 60vw" width="1600" height="1000" loading="lazy" alt="A question card with a recommended answer"></div></div>
-        <div class="frame-phone"><div class="frame-screen"><img class="on" src="/assets/screens/for-you-phone.webp" srcset="/assets/screens/for-you-phone-400.webp 400w, /assets/screens/for-you-phone.webp 780w" sizes="(max-width: 860px) 40vw, 300px" width="780" height="1688" loading="lazy" alt="A For you step on a phone, with numbered instructions"></div></div>
-      </div>
-    </li>
-    <li class="stop">
-      <div class="stop-copy">
-        <div class="where"><span>5 of 5</span>Shipped</div>
-        <h3>Merged, live, and written down</h3>
-        <p>The pull request merges once its checks pass, the issue closes, and the session tells you what went live. Then it is ready to archive and the next job moves up.</p>
-      </div>
-      <div class="frame-flat stop-shot"><div class="frame-screen"><div class="frame-pan" style="transform:translate(-17.5%,-15%) scale(1.5)"><img class="on" src="/assets/screens/main-desktop.webp" srcset="/assets/screens/main-desktop-800.webp 800w, /assets/screens/main-desktop.webp 1600w" sizes="(max-width: 860px) 100vw, 60vw" width="1600" height="1000" loading="lazy" alt="Agent message: the domain file is merged and live, Apple verified the domain on the first try"></div></div></div>
-    </li>
-  </ol>
+<section id="get"><div class="wrap">
+  <h2>What you get</h2>
+  <p class="intro">The real app, up close. These are pieces of the Hadji screen you would use every day.</p>
+
+  <div class="feat">
+    <div>
+      <h3>It asks. You decide.</h3>
+      <p>When a choice is yours, you get one clear question with the evidence and a recommended answer. Tap a letter, or type your own.</p>
+    </div>
+    <figure class="close"><img src="/assets/close/question.webp" width="1476" height="752" loading="lazy" alt="A question card: 37 orders got two emails last week. How should the shop skip a webhook it already handled? Option A, remember each event id, is recommended."></figure>
+  </div>
+
+  <div class="trio">
+    <div>
+      <h3>Many jobs, one glance</h3>
+      <p>Every job is sorted by what it needs: your turn, working, waiting on checks, or done.</p>
+      <figure class="close"><img src="/assets/close/sessions.webp" width="638" height="691" loading="lazy" alt="Sessions grouped by state: Your turn, Working, Waiting on CI, Ready to archive"></figure>
+    </div>
+    <div>
+      <h3>Nothing ships unchecked</h3>
+      <p>Your project's checks run on every change, and you watch them pass one by one.</p>
+      <figure class="close"><img src="/assets/close/checks.webp" width="593" height="375" loading="lazy" alt="Pull request 433 with 3 of 5 checks passed: lint, type-check and unit tests passed; end-to-end and preview running"></figure>
+    </div>
+    <div>
+      <h3>Lives in your GitHub</h3>
+      <p>Each job is a GitHub issue with its session, pull request and sub-issues beside it.</p>
+      <figure class="close"><img src="/assets/close/issue.webp" width="676" height="655" loading="lazy" alt="Issue 412 in review, with its session working, pull request 429 open, checks running and 1 of 3 sub-issues done"></figure>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div>
+      <h3>Steps only you can take, spelled out</h3>
+      <p>If a job needs you to click something in another service, it lands in <b>For you</b> with numbered steps, the exact text to paste, and what "done" looks like.</p>
+    </div>
+    <figure class="close" style="--w:900px"><img src="/assets/close/for-you.webp" width="1280" height="761" loading="lazy" alt="A For you step: add stripe.com webhooks for the staging shop, with the address to copy, three numbered steps, and what happens when you finish"></figure>
+  </div>
 </div></section>
 
-<section id="built"><div class="wrap">
-  <div class="sh">
-    <h2>Built with Hadji</h2>
-    <p>Hadji builds Hadji — the product is made on its own line. And real things run on it today — <b>built by agents, approved by a person.</b></p>
+<section id="more"><div class="wrap">
+  <h2>Everything else</h2>
+  <p class="intro">The rest, in plain words.</p>
+  <div class="lists">
+    <div><h3>Your keys stay safe</h3><ul>
+      <li><b>Master keys</b> for Supabase or Vercel never enter a session.</li>
+      <li>A session asks for a <b>small key for one project</b>.</li>
+      <li>Up to three <b>key approvers</b> say yes, on laptop or phone.</li>
+      <li>Secrets are encrypted. <b>The agent never sees a value.</b></li>
+      <li>Each session has its own sandbox and a closed network.</li>
+      <li>An <b>audit log</b> records every key and approval.</li>
+    </ul></div>
+    <div><h3>Your team</h3><ul>
+      <li>Owners, admins, members, and viewers per project.</li>
+      <li>Requests go to <b>the person whose job it is</b>: keys to key approvers, websites and connectors to admins.</li>
+      <li>Every project has an owner, and <b>ownership can be handed over</b>.</li>
+      <li>Share a session so a teammate sees what you see.</li>
+      <li>Name <b>@Hadji in Slack</b> to start a job, and answer from Slack.</li>
+    </ul></div>
+    <div><h3>How you work</h3><ul>
+      <li><b>Hundreds of sessions</b> side by side; big jobs split into child sessions.</li>
+      <li><b>Never lose your place</b>: long sessions write a handoff note and carry on.</li>
+      <li>Ask about a session without interrupting it.</li>
+      <li>The <b>phone app</b> shows the same jobs and sends a push when one needs you.</li>
+      <li><b>Skills and connectors</b> teach Hadji your tools, reviewed before they turn on.</li>
+      <li>Runs on <b>Claude and Codex</b>, plus OpenCode, Pi and Copilot, with your own subscriptions.</li>
+    </ul></div>
   </div>
+</div></section>
+
+<section id="proof"><div class="wrap">
+  <h2>Built with Hadji</h2>
+  <p class="intro">Hadji is made on its own line. Real things run on it today, built by agents and approved by a person.</p>
   <div class="stats">
-    <div class="stat"><b>392</b><span>changes merged into Hadji in one week — Oct 18 to 24, 2026. Counted on Hadji's own GitHub.</span></div>
+    <div class="stat"><b>392</b><span>changes merged into Hadji in one week, Oct 18 to 24, 2026. Counted on Hadji's own GitHub.</span></div>
     <div class="stat"><b>46</b><span>releases to production that same week.</span></div>
   </div>
   <div class="shots">
-    <div class="frame"><img src="/assets/gym-dashboard.webp" width="1600" height="1000" alt="The gym's dashboard: members, what happened today, and 30 days of purchases" loading="lazy"><div class="cap"><b>Door codes for <a href="https://omnitahoe.com" target="_blank" rel="noopener">OMNI Tahoe</a></b><span>Buy a membership on the website, get a door code by email. Runs the front door every day. Names and emails replaced.</span></div></div>
-    <div class="frame"><img src="/assets/van.webp" width="1600" height="752" alt="A camper van's control screen and the phone app that mirrors it" loading="lazy"><div class="cap"><b>A control screen for a camper van</b><span>Heat, power, water and lights, on the van's screen and on a phone app.</span></div></div>
-  </div>
-</div></section>
-
-<section id="team"><div class="wrap">
-  <div class="sh">
-    <h2>One product mind,<br>a whole software team</h2>
-    <p>You decide what gets made and what good looks like. <b>Hadji runs the floor</b> — and stops for your OK on anything that touches money, customers or live systems.</p>
-  </div>
-
-</div></section>
-
-<section id="factory"><div class="wrap">
-  <div class="sh">
-    <h2>Many jobs<br>at once</h2>
-    <p>Every job is a GitHub issue on the board you already use. Sessions work them side by side, and <b>each card shows what its session is doing right now.</b></p>
-  </div>
-  <div class="frame" role="img" aria-label="Example issue board with columns Todo, Blocked, In Progress, In Review and Done. Cards show session states: your turn, working, waiting on CI, ready to archive.">
-    <div class="board-scroll"><div class="board">
-      <div class="col"><h3><span class="sd"></span>Todo <em>2</em></h3>
-        <div class="card"><div class="id"><span>#426</span></div><div class="tt">Low-stock email for the warehouse</div></div>
-        <div class="card"><div class="id"><span>#424</span></div><div class="tt">Order history on the account page</div></div>
-      </div>
-      <div class="col"><h3><span class="sd blk"></span>Blocked <em>1</em></h3>
-        <div class="card"><div class="id"><span>#419</span></div><div class="tt">Ship to Canada</div><span class="st you">To do for you</span><span class="meta">Waits on a carrier account</span></div>
-      </div>
-      <div class="col"><h3><span class="sd prog"></span>In Progress <em>3</em></h3>
-        <div class="card"><div class="id"><span>#418</span></div><div class="tt">Stripe webhook retries twice</div><span class="st you">Question for you</span></div>
-        <div class="card"><div class="id"><span>#413</span><span>in #412</span></div><div class="tt">Apple Pay button on the cart page</div><span class="st work">Working</span></div>
-        <div class="card"><div class="id"><span>#405</span></div><div class="tt">Product photos load slowly</div><span class="st work">Working</span></div>
-      </div>
-      <div class="col"><h3><span class="sd rev"></span>In Review <em>2</em></h3>
-        <div class="card"><div class="id"><span>#412</span></div><div class="tt">Checkout: pay with Apple Pay</div><span class="st work">Working</span><span class="meta">1 of 3 sub-issues done</span></div>
-        <div class="card"><div class="id"><span>#415</span><span>in #412</span></div><div class="tt">Receipts show the card brand</div><span class="st ci">Waiting on CI</span><span class="meta">Pull request open</span></div>
-      </div>
-      <div class="col"><h3><span class="sd done"></span>Done <em>2</em></h3>
-        <div class="card"><div class="id"><span>#414</span><span>in #412</span></div><div class="tt">Domain file for Apple Pay</div><span class="st ready">Ready to archive</span><span class="meta">Pull request merged</span></div>
-        <div class="card"><div class="id"><span>#409</span></div><div class="tt">Faster search on mobile</div><span class="meta">Pull request merged</span></div>
-      </div>
-    </div></div>
-    <div class="board-legend"><span>Columns are issue statuses.</span><span class="st you">Your turn</span><span class="st work">Working</span><span class="st ci">Waiting on CI</span><span class="st ready">Ready to archive</span></div>
-  </div>
-  <div class="gh3">
-    <div><h3>Big jobs split up</h3><p>A session can start up to five child sessions. Each child's issue becomes a sub-issue of the parent.</p></div>
-    <div><h3>The pull request closes the issue</h3><p>Hadji watches the checks. Safe merging lines changes up and merges them in batches, so green changes stay green together.</p></div>
-    <div><h3>Bot updates get a session too</h3><p>When Dependabot opens a pull request, a session reviews it and asks you whether to merge.</p></div>
-  </div>
-</div></section>
-
-<section id="line"><div class="wrap">
-  <div class="sh">
-    <h2>The whole line,<br>built in</h2>
-    <p>Plan, build, test, review, ship. Every change is tested and reviewed by a second agent. Money, customers, anything live — <b>Hadji pauses and asks.</b> And every step is written down: who asked, what changed, who said yes.</p>
-  </div>
-  <div class="two">
-    <div class="frame"><div class="fileh">checks<span class="plus">6 of 6 passed</span></div><div class="checks">
-      <div class="r"><span class="ok">✓</span>Types<span class="t">4s</span></div>
-      <div class="r"><span class="ok">✓</span>Lint<span class="t">6s</span></div>
-      <div class="r"><span class="ok">✓</span>412 tests<span class="t">38s</span></div>
-      <div class="r"><span class="ok">✓</span>New test: coupon cart is exact<span class="t">0.2s</span></div>
-      <div class="r"><span class="ok">✓</span>Second-agent review — no problems<span class="t">1m 12s</span></div>
-      <div class="r"><span class="ok">✓</span>Builds for the live site<span class="t">51s</span></div>
-    </div></div>
-    <div class="frame rec"><div class="fileh">record</div>
-      <div class="r"><span class="t">09:12</span><span><b>You</b> asked: fix the cent-off checkout total</span><span class="t">phone</span></div>
-      <div class="r"><span class="t">09:13</span><span><b>Session</b> found the cause</span><span class="t">0:42</span></div>
-      <div class="r"><span class="t">09:15</span><span><b>Session</b> fixed rounding, added a test</span><span class="t">+6 −3</span></div>
-      <div class="r"><span class="t">09:17</span><span><b>Checks</b> passed 6 of 6, second agent reviewed</span><span class="t">2m 14s</span></div>
-      <div class="r"><span class="t">09:17</span><span><b>Hadji</b> paused — touches payments</span><span class="t" style="color:var(--tan)">waiting</span></div>
-      <div class="r"><span class="t">09:31</span><span><b>You</b> approved from your phone</span><span class="t ok">shipped</span></div>
-    </div>
-  </div>
-  <div class="feat"><div>What you get</div><div><span>You choose what needs a yes</span><span>A second agent reviews every change</span></div><div><span>A full record</span><span>Nothing hidden</span></div></div>
-</div></section>
-
-<section id="routing"><div class="wrap">
-  <div class="sh">
-    <h2>Every request finds<br>the right person</h2>
-    <p>When a job needs something only a person can give, like a key, Hadji asks <b>the person whose job it is</b>, on their laptop and their phone.</p>
-  </div>
-  <div class="route" aria-label="A key request, step by step">
-    <div><i>1</i><h3>A session needs a key</h3><p>It cannot finish the shop's staging work without database access.</p></div>
-    <div><i>2</i><h3>It asks for a small key</h3><p>Made from your Supabase or Vercel master key. It reaches one project only.</p></div>
-    <div><i>3</i><h3>Your key approvers get it</h3><p>Up to three people, in their For you list and as a phone push.</p></div>
-    <div><i>4</i><h3>Approve and make key</h3><p>One tap, on the laptop or the phone. The master key never enters a sandbox.</p></div>
-    <div><i>5</i><h3>Into the project's secrets</h3><p>The session carries on. Every step is in the audit log.</p></div>
-  </div>
-  <div class="split">
-    <div class="pair">
-      <div><div class="frame-flat"><div class="frame-screen" style="aspect-ratio:16/10"><img class="on" src="/assets/screens/for-you-desktop.webp" srcset="/assets/screens/for-you-desktop-800.webp 800w, /assets/screens/for-you-desktop.webp 1600w" sizes="(max-width: 860px) 100vw, 60vw" alt="A For you step in the Hadji console, with numbered instructions and Done and Reply buttons" width="1600" height="1000" loading="lazy"></div></div><p class="shotcap">A For you step: numbered instructions, then Done or Reply.</p></div>
-      <div class="frame-phone solo"><div class="frame-screen"><img class="on" src="/assets/screens/for-you-phone.webp" srcset="/assets/screens/for-you-phone-400.webp 400w, /assets/screens/for-you-phone.webp 780w" sizes="(max-width: 860px) 40vw, 300px" alt="The same For you list on a phone" width="780" height="1688" loading="lazy"></div></div>
-    </div>
-    <div>
-      <h3 style="font-size:20px;font-weight:500;margin:0 0 20px">The same routing for everything else</h3>
-      <ul class="rl">
-        <li><b>A website the sandbox cannot reach</b><span>The session asks for the host. An admin allows it or refuses it.</span></li>
-        <li><b>A new connector</b><span>Any session can propose one. It waits in your admins' lists.</span></li>
-        <li><b>Session image steps</b><span>A session proposes the setup steps. They are tried in a fresh sandbox, then an admin approves.</span></li>
-      </ul>
-    </div>
-  </div>
-</div></section>
-
-<section id="security"><div class="wrap">
-  <div class="sh">
-    <h2>Keys stay<br>where you put them</h2>
-    <p>Hadji never holds your main keys to Supabase or Vercel. A session asks for a small key for one project, and <b>a person you chose approves it.</b></p>
-  </div>
-  <div class="split top">
-    <div>
-      <div class="keys2">
-        <div class="mk">Master key <span>Supabase or Vercel · org owners only</span></div>
-        <div class="sk">Online shop <span>one project</span></div>
-        <div class="sk">Gym door app <span>one project</span></div>
-        <div class="sk">Website <span>one project</span></div>
-        <p>Each small key reaches one project. Renew it from your phone when it runs out.</p>
-      </div>
-      <ul class="rl">
-        <li><b>Org, Project, Personal</b><span>Three layers of secrets. The nearest one wins, and the org can lock a layer.</span></li>
-        <li><b>The agent never sees the values</b><span>People paste them into a secure form. They are stored encrypted with AES-256-GCM.</span></li>
-        <li><b>Closed network by default</b><span>A sandbox reaches only the hosts an admin allowed.</span></li>
-        <li><b>One sandbox per session</b><span>Companies are kept apart in the database itself.</span></li>
-        <li><b>An audit log</b><span>Every key made, every approval, every time a value is shown.</span></li>
-      </ul>
-    </div>
-    <div><div class="frame-flat"><div class="frame-screen" style="aspect-ratio:16/10"><img class="on" src="/assets/screens/settings-secrets.webp" srcset="/assets/screens/settings-secrets-800.webp 800w, /assets/screens/settings-secrets.webp 1500w" sizes="(max-width: 860px) 100vw, 60vw" alt="Settings, Secrets: records grouped as Org and Project, one locked, values hidden" width="1600" height="1000" loading="lazy"></div></div><p class="shotcap">Settings, Secrets. Values are never listed.</p></div>
-  </div>
-</div></section>
-
-<section id="place"><div class="wrap">
-  <div class="sh">
-    <h2>Many sessions,<br>never lost</h2>
-    <p>Long jobs outlast any one conversation. Hadji keeps the thread, so <b>you and the agent can pick it up cold.</b></p>
-  </div>
-  <div class="split top">
-    <div><div class="frame-flat"><div class="frame-screen" style="aspect-ratio:16/10"><img class="on" src="/assets/screens/details-desktop.webp" srcset="/assets/screens/details-desktop-800.webp 800w, /assets/screens/details-desktop.webp 1600w" sizes="(max-width: 860px) 100vw, 60vw" alt="Session details: owner, branch, pull request, checks, context and cost, with nested sessions" width="1600" height="1000" loading="lazy"></div></div><p class="shotcap">Session details: owner, branch, pull request, checks, context and cost.</p></div>
-    <div>
-      <div class="note3"><b>Handoff</b><p>When a conversation gets long, the session writes a note and carries on fresh, in the same session.</p>
-        <dl><dt>Done</dt><dd>What landed</dd><dt>Left</dt><dd>What is still open</dd><dt>Traps</dt><dd>What not to try again</dd></dl></div>
-      <ul class="rl" style="margin-top:24px">
-        <li><b>Nested sessions</b><span>Five children at once, three levels deep. The parent wakes when a child opens a pull request, merges, is ready or stalls.</span></li>
-        <li><b>Side chat</b><span>Ask about a session without interrupting it.</span></li>
-        <li><b>The same count everywhere</b><span>Laptop and phone show the same waiting count, so you open the one that needs you.</span></li>
-      </ul>
-    </div>
-  </div>
-</div></section>
-
-<section id="skills"><div class="wrap">
-  <div class="sh">
-    <h2>Skills and<br>connectors</h2>
-    <p>Teach Hadji how your company works, and connect the tools you use. <b>A person reviews each one before it turns on.</b></p>
-  </div>
-  <div class="split top">
-    <div><div class="frame-flat"><div class="frame-screen" style="aspect-ratio:16/10"><img class="on" src="/assets/screens/settings-skills.webp" srcset="/assets/screens/settings-skills-800.webp 800w, /assets/screens/settings-skills.webp 1500w" sizes="(max-width: 860px) 100vw, 60vw" alt="Settings, Skills: skills with switches for You, Project and Workspace" width="1600" height="1000" loading="lazy"></div></div><p class="shotcap">Settings, Skills. Switch each one for you, a project or the workspace.</p></div>
-    <div><div class="frame-flat"><div class="frame-screen" style="aspect-ratio:16/10"><img class="on" src="/assets/screens/settings-connectors.webp" srcset="/assets/screens/settings-connectors-800.webp 800w, /assets/screens/settings-connectors.webp 1500w" sizes="(max-width: 860px) 100vw, 60vw" alt="Settings, Connectors: tool servers added by admins" width="1600" height="1000" loading="lazy"></div></div><p class="shotcap">Settings, Connectors. Admins add them.</p></div>
-  </div>
-  <ul class="rl gh3">
-    <li style="border:0;padding:0"><b>Add a skill</b><span>From a zip, a folder, GitHub, or a draft a session wrote.</span></li>
-    <li style="border:0;padding:0"><b>Review first</b><span>You see its scripts, websites and keys before you add it.</span></li>
-    <li style="border:0;padding:0"><b>Sessions can propose</b><span>Any session can propose a connector. It lands in your admins' lists for a yes or no.</span></li>
-  </ul>
-</div></section>
-
-<section id="people"><div class="wrap">
-  <div class="sh">
-    <h2>Your whole team,<br>and Slack</h2>
-    <p>Invite the people. Each project has an owner, and work can start from a channel your team already uses.</p>
-  </div>
-  <div class="split top">
-    <div>
-      <div class="frame-flat"><div class="frame-screen" style="aspect-ratio:16/10"><img class="on" src="/assets/screens/settings-members.webp" srcset="/assets/screens/settings-members-800.webp 800w, /assets/screens/settings-members.webp 1500w" sizes="(max-width: 860px) 100vw, 60vw" alt="Settings, Members: people and roles" width="1600" height="1000" loading="lazy"></div></div>
-      <p class="shotcap">Settings, Members.</p>
-      <ul class="rl" style="margin-top:24px">
-        <li><b>Roles</b><span>Owner, Admin and Member, plus Viewer on a single project. Invite by email or by company domain.</span></li>
-        <li><b>Owners</b><span>Each project has an owner. An owner can hand over ownership.</span></li>
-        <li><b>Share a session</b><span>Send a teammate the session itself, so they see what you see.</span></li>
-      </ul>
-    </div>
-    <div>
-      <div class="slack" aria-label="An example Slack thread">
-        <div class="m"><b>Priya</b><span>in #shop</span><p>@Hadji the receipt email shows the wrong total. Can you look?</p></div>
-        <div class="m"><b>Hadji</b><span>started a session as Priya</span><p>Found it. Tax is rounded per line, not per cart. I have a fix ready. Merge it?</p><div class="btns"><span>Yes, merge</span><span>Not yet</span></div></div>
-      </div>
-      <ul class="rl" style="margin-top:24px">
-        <li><b>Name @Hadji in a channel</b><span>It starts a session as you. Give it a Slack link and it reads the thread.</span></li>
-        <li><b>Answer from Slack</b><span>Questions come with buttons. Hadji posts to a channel only after you confirm.</span></li>
-        <li><b>Your DM is your list</b><span>Your chat with Hadji shows what needs you.</span></li>
-      </ul>
-    </div>
-  </div>
-</div></section>
-
-<section id="models"><div class="wrap">
-  <div class="sh">
-    <h2>Your models,<br>your subscriptions</h2>
-    <p>Bring the AI subscriptions you already pay for. Hadji runs on <b>Claude from Anthropic and Codex from OpenAI</b>, and also works with OpenCode, Pi and Copilot. Pick a size for each job, and switch a session's model any time.</p>
-  </div>
-  <div class="models">
-    <div class="frame jobs">
-      <div class="r"><div>Lookups and lists<small>Small</small></div><span class="pick"><i style="background:#D97757"></i>Claude</span></div>
-      <div class="r"><div>Everyday building<small>Medium</small></div><span class="pick"><i style="background:#D97757"></i>Claude</span></div>
-      <div class="r"><div>Planning, review and hard bugs<small>Large</small></div><span class="pick"><i style="background:#10A37F"></i>Codex</span></div>
-      <div class="r"><div>If the first model is busy<small>Backup</small></div><span class="pick"><i style="background:var(--dim)"></i>your pick</span></div>
-    </div>
-    <div class="frame keys">
-      <h3>Your AI accounts</h3>
-      <div class="r">Claude (Anthropic)<span class="ok">connected</span></div>
-      <div class="r">Codex (OpenAI)<span class="ok">connected</span></div>
-      <div class="r">OpenCode, Pi, Copilot<span style="color:var(--dim)">add</span></div>
-      <p class="note">You bring your own subscriptions. Each person can connect their own.</p>
-    </div>
-  </div>
-  <div class="feat"><div>What you get</div><div><span>A size per job</span><span>A backup model</span></div><div><span>Your subscriptions</span><span>Switch a session's model any time</span></div></div>
-</div></section>
-
-<section id="phone"><div class="wrap">
-  <div class="mobile">
-    <div>
-      <h2 style="margin-bottom:24px">Run it from<br>your phone</h2>
-      <ul>
-        <li><i>01</i><div><b>Ask</b><span>Start any job in plain words, wherever you are.</span></div></li>
-        <li><i>02</i><div><b>Check in</b><span>See what's moving, what's done, what's waiting.</span></div></li>
-        <li><i>03</i><div><b>Approve</b><span>One tap to ship — or “show me first”.</span></div></li>
-      </ul>
-    </div>
-    <div class="frame-phone phone-real"><div class="frame-screen">
-      <img class="on" src="/assets/screens/ask-phone.webp" srcset="/assets/screens/ask-phone-400.webp 400w, /assets/screens/ask-phone.webp 780w" sizes="(max-width: 860px) 40vw, 300px" width="780" height="1688" loading="lazy" alt="The Hadji phone app showing a question card with a recommended answer, ready to tap">
-    </div></div>
+    <div class="shot"><img src="/assets/gym-dashboard.webp" width="1600" height="1000" loading="lazy" alt="The gym's dashboard: members, what happened today, and 30 days of purchases"><div><b>Door codes for <a href="https://omnitahoe.com" target="_blank" rel="noopener">OMNI Tahoe</a></b><span>Buy a membership on the website, get a door code by email. Names and emails replaced.</span></div></div>
+    <div class="shot"><img src="/assets/van.webp" width="1600" height="752" loading="lazy" alt="A camper van's control screen and the phone app that mirrors it"><div><b>A control screen for a camper van</b><span>Heat, power, water and lights, on the van's screen and on a phone app.</span></div></div>
   </div>
 </div></section>
 
 <section class="why" id="why"><div class="wrap">
-  <img class="mark" src="/assets/wordmark.svg" alt="Hadji">
-  <span class="eyebrow">Why "Hadji"?</span>
   <h2>Named for the friend who has your back</h2>
-  <p>Hadji was the founder's nickname in high school — after <a href="https://en.wikipedia.org/wiki/Jonny_Quest_(TV_series)" target="_blank" rel="noopener">Hadji in the 1960s cartoon <i>Jonny Quest</i></a>, Jonny's adopted brother and right-hand man. That's the whole idea: a right hand for the person in charge.</p>
-  <p class="weave">The H is woven from three threads — a quiet nod to a flying carpet.</p>
+  <p>Hadji was the founder's nickname in high school, after <a href="https://en.wikipedia.org/wiki/Jonny_Quest_(TV_series)" target="_blank" rel="noopener">Hadji in the 1960s cartoon Jonny Quest</a>, Jonny's right-hand man. That's the idea: a right hand for the person in charge.</p>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <h2>Tell us what you'd build first</h2>
+  <p>We're opening to a few teams first. Answer a few questions to get early access.</p>
+  <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeXhepqTlClRulPfzfcVWBVjMBx3YRTRbz-kNk48ORORa-Zxw/viewform" target="_blank" rel="noopener">Get early access</a>
 </div></section>
 </main>
 
-<div class="end"><div class="wrap">
-  <h2>Tell us what you'd build first</h2>
-  <p>We're opening to a few teams first. Answer a few questions to get early access.</p>
-  <a class="big" href="https://docs.google.com/forms/d/e/1FAIpQLSeXhepqTlClRulPfzfcVWBVjMBx3YRTRbz-kNk48ORORa-Zxw/viewform" target="_blank" rel="noopener">Get early access</a>
-</div></div>
+<footer><div class="wrap"><span class="brand"><img src="/assets/wordmark.svg" alt="" style="height:20px"></span><span class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>© 2026 Hadji</span></div></footer>
 
-<footer><div class="wrap"><span class="brand"><img src="/assets/wordmark.svg" alt="Hadji" style="height:20px"></span><span class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>© 2026 Hadji</span></div></footer>
-
-<script>
-/* hero demo: one timeline drives the laptop and the phone */
-(() => {
-  const demo = document.getElementById("demo"), caption = document.getElementById("caption"), play = document.getElementById("play");
-  const stepBtns = [...demo.querySelectorAll("[data-step]")], imgs = [...demo.querySelectorAll("img[data-s]")];
-  const taps = [...demo.querySelectorAll(".frame-tap")], pan = demo.querySelector("#desk .frame-pan");
-  const STEP = 3.6, N = 5, TOTAL = STEP * N;
-  const words = [
-    "A session is working. Laptop and phone show the same list.",
-    "Open the menu on either one. Same projects, same waiting count.",
-    "A question comes in. It waits on both screens until you answer.",
-    "A step only you can take lands in For you, with numbered instructions.",
-    "Mark it done on your phone. The laptop shows it at the same moment.",
-  ];
-  const zoom = [{ s: 1, x: 50, y: 50 }, { s: 1.18, x: 0, y: 20 }, { s: 1.22, x: 40, y: 70 }, { s: 1.22, x: 50, y: 80 }, { s: 1.4, x: 66, y: 60 }];
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  let t = 0, last = 0, paused = false, visible = true, raf = 0, shown = -1;
-  function show(i) {
-    if (i === shown) return;
-    shown = i;
-    imgs.forEach((im) => im.classList.toggle("on", im.dataset.s.split(" ").includes(String(i))));
-    taps.forEach((el) => el.classList.toggle("on", i === 4));
-    stepBtns.forEach((b, k) => (k === i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")));
-    caption.textContent = words[i];
-    const z = reduce.matches ? zoom[0] : zoom[i];
-    pan.style.transform = "translate(" + (1 - z.s) * z.x + "%, " + (1 - z.s) * z.y + "%) scale(" + z.s + ")";
-  }
-  function frame(now) {
-    raf = 0;
-    if (paused || !visible || reduce.matches) return;
-    t = (t + Math.max(0, Math.min(0.1, (now - last) / 1000))) % TOTAL;
-    last = now;
-    show(Math.floor(t / STEP));
-    raf = requestAnimationFrame(frame);
-  }
-  function run() { if (!raf && !paused && visible && !reduce.matches) { last = performance.now(); raf = requestAnimationFrame(frame); } }
-  function setPaused(p) {
-    paused = p;
-    play.setAttribute("aria-pressed", String(p));
-    play.setAttribute("aria-label", p ? "Play the demo" : "Pause the demo");
-    play.querySelector(".i-pause").toggleAttribute("hidden", p);
-    play.querySelector(".i-play").toggleAttribute("hidden", !p);
-    if (!p) run();
-  }
-  play.addEventListener("click", () => setPaused(!paused));
-  stepBtns.forEach((b, k) => b.addEventListener("click", () => { t = k * STEP; show(k); setPaused(true); }));
-  new IntersectionObserver((es) => { visible = es[0].isIntersecting; run(); }).observe(demo);
-  reduce.addEventListener("change", () => { if (reduce.matches) { setPaused(true); show(2); } else run(); });
-  if (reduce.matches) { setPaused(true); show(2); } else run();
-  /* for screenshots: stop the timeline at t seconds, no cross-fade */
-  window.__seek = (sec) => {
-    demo.classList.add("frame-still");
-    setPaused(true);
-    t = sec % TOTAL; shown = -1;
-    show(Math.floor(t / STEP));
-  };
-})();
-</script>
 <script src="/assets/hairline/kernel.js"></script>
 <script>
-/* the drawing under the hero: Hairline "gate-flow" (assets/hairline, MIT) */
+/* the hero picture: Hairline "gate-flow" (assets/hairline, MIT) */
 window.hairline = (figure) => {
   HL.inject(document);
   const stage = document.getElementById("fig"), out = document.getElementById("fig-read");
