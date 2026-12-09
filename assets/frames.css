@@ -1,0 +1,47 @@
+/*
+ * Device frames for real console screenshots (assets/screens/*.webp).
+ * Used by the hero demo; parts 2 and 3 reuse them. Plain CSS, no JS needed.
+ *
+ *   .frame-laptop            a laptop: lid + base. Holds one .frame-screen.
+ *     .frame-screen          the 16:10 display. Put <img> tags inside it.
+ *       .frame-pan           optional wrapper that zooms/pans (transform set by JS)
+ *       .frame-tap           optional orange ring marking a button (--x --y --w --h)
+ *   .frame-phone             a phone, 390:844. Holds one .frame-screen.
+ *   .frame-laptop .frame-phone   place the phone with .frame-pair (phone overlaps
+ *                            the laptop's bottom-right corner).
+ *   .frame-flat              a quiet bezel for one wide screenshot, no laptop base.
+ *
+ * Images inside .frame-screen stack on top of each other; only <img class="on">
+ * shows (cross-fade). A single image with class "on" is a static frame.
+ * Always give <img> width/height; use loading="lazy" below the fold.
+ * Screens: desktop *-desktop.webp 1600x1000, phone *-phone.webp 780x1688.
+ * Tokens come from the page (--line, --line2, --panel, --tan).
+ */
+.frame-pair { position: relative; min-width: 0; }
+.frame-laptop { position: relative; }
+.frame-laptop .lid { background: #17181A; border-radius: 16px 16px 6px 6px; padding: 10px 10px 14px; box-shadow: inset 0 0 0 1px var(--line2), 0 40px 100px rgba(0,0,0,.55); }
+.frame-laptop .base { height: 12px; margin: 0 -4%; background: linear-gradient(#26272B, #141516); border-radius: 2px 2px 14px 14px; position: relative; }
+.frame-laptop .base::after { content: ""; position: absolute; left: 42%; right: 42%; top: 0; height: 4px; background: #17181A; border-radius: 0 0 6px 6px; }
+.frame-screen { position: relative; overflow: hidden; background: #0A0B0C; }
+.frame-laptop .frame-screen { aspect-ratio: 16 / 10; border-radius: 4px; }
+.frame-phone { position: absolute; right: 0; bottom: 0; width: 25%; background: #17181A; border-radius: 30px; padding: 7px; box-shadow: inset 0 0 0 1px var(--line2), 0 24px 60px rgba(0,0,0,.6); }
+.frame-phone .frame-screen { aspect-ratio: 390 / 844; border-radius: 23px; }
+.frame-flat { background: #17181A; border-radius: 14px; padding: 8px; box-shadow: inset 0 0 0 1px var(--line2); }
+.frame-flat .frame-screen { border-radius: 8px; }
+.frame-flat img { display: block; width: 100%; height: auto; }
+.frame-pan { position: absolute; inset: 0; transform-origin: var(--ox, 50%) var(--oy, 50%); transition: transform 1400ms cubic-bezier(.65, 0, .35, 1); }
+.frame-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; opacity: 0; transition: opacity 600ms ease; }
+.frame-phone .frame-screen img { object-position: top center; }
+.frame-screen img.on { opacity: 1; }
+.frame-tap { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; opacity: 0; transition: opacity 300ms ease; pointer-events: none; }
+.frame-tap::before { content: ""; position: absolute; width: var(--w, 46px); height: var(--h, 22px); left: calc(var(--w, 46px) / -2); top: calc(var(--h, 22px) / -2); border-radius: 8px; box-shadow: 0 0 0 2px var(--tan), 0 0 0 7px rgba(255,107,44,.22); }
+.frame-tap.on { opacity: 1; }
+.frame-still .frame-pan, .frame-still img, .frame-still .frame-tap { transition: none; }
+@media (max-width: 520px) {
+  .frame-phone { border-radius: 20px; padding: 4px; width: 30%; }
+  .frame-phone .frame-screen { border-radius: 16px; }
+  .frame-laptop .lid { padding: 6px 6px 8px; border-radius: 10px 10px 4px 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame-pan, .frame-screen img, .frame-tap { transition: none; }
+}

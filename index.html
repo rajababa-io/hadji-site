@@ -18,6 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/frames.css">
+<script>document.documentElement.classList.add("js")</script>
 <style>
   :root {
     --bg: #08090A; --panel: #0F1011; --panel2: #141516; --line: #1E1F22; --line2: #2A2B2F;
@@ -42,17 +44,28 @@
   .pill { display: inline-flex; align-items: center; height: 36px; background: var(--fg); color: var(--bg); padding: 0 16px; border-radius: 10px; font-weight: 500; font-size: 14px; white-space: nowrap; box-shadow: inset 0 1px 0 rgba(255,255,255,.12); transition: background-color .15s ease; }
   .pill:hover { background: #fff; }
 
-  /* hero: short headline, then the app fills the first screen */
-  .hero { padding: 48px 0 32px; display: flex; justify-content: space-between; align-items: end; gap: 40px; }
+  /* hero: headline and button beside a synced laptop + phone (assets/frames.css) */
+  .hero { padding: 40px 0 24px; display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); align-items: center; gap: 56px; }
   h1 { font-size: clamp(36px, 3.8vw, 52px); line-height: 1.02; letter-spacing: -.035em; font-weight: 500; margin: 0; }
-  .hero .eyebrow { display: block; margin-bottom: 12px; color: var(--mute); font-size: 15px; font-weight: 400; }
-  .hero-sub { margin-top: 12px; color: var(--mute); font-size: 18px; max-width: 62ch; }
+  .hero-sub { margin-top: 16px; color: var(--mute); font-size: 18px; }
   .hero-sub b { color: var(--fg); font-weight: 500; }
-  .hero-cta { display: flex; flex-direction: column; align-items: end; gap: 16px; font-size: 15px; color: var(--mute); flex: none; }
+  .hero-cta { display: flex; flex-direction: column; align-items: start; gap: 16px; margin-top: 28px; font-size: 15px; color: var(--mute); }
   .hero-cta .pill { height: 44px; padding: 0 20px; font-size: 15px; }
   .hero-cta .sec { display: inline-flex; align-items: center; gap: 8px; transition: color .15s ease; }
   .hero-cta .sec svg { flex: none; }
   .hero-cta a:not(.pill):hover { color: var(--fg); }
+  .demo { min-width: 0; padding-right: 3%; }
+  .demo-steps { display: flex; align-items: center; gap: 4px; margin-top: 22px; flex-wrap: wrap; }
+  .js .demo-steps, .js .demo-caption { visibility: visible; }
+  html:not(.js) .demo-steps { display: none; }
+  .demo-steps button { appearance: none; background: transparent; border: 0; color: var(--mute); font: inherit; font-size: 14px; padding: 0 14px; min-height: 40px; border-radius: 999px; cursor: pointer; transition: color .15s ease, background-color .15s ease; }
+  .demo-steps button:hover { color: var(--fg); }
+  .demo-steps button[aria-current="step"] { color: var(--fg); background: var(--panel2); box-shadow: inset 0 0 0 1px var(--line2); }
+  .demo-steps button:focus-visible { outline: 2px solid var(--tan); outline-offset: 2px; }
+  .demo-steps .play { width: 40px; padding: 0; display: inline-grid; place-items: center; box-shadow: inset 0 0 0 1px var(--line2); margin-right: 8px; }
+  .demo-steps .play svg { width: 13px; height: 13px; fill: currentColor; }
+  .demo-steps .play svg[hidden] { display: none; }
+  .demo-caption { margin: 8px 0 0 14px; min-height: 1.5em; color: var(--mute); font-size: 14px; }
 
   .stage { position: relative; }
   .app { border: 1px solid var(--line2); border-radius: 14px; background: var(--panel); overflow: hidden;
@@ -220,8 +233,11 @@
   @media (max-width: 860px) {
     .wrap { padding: 0 20px; }
     nav a:not(.cta) { display: none; }
-    .hero { flex-direction: column; align-items: start; gap: 24px; padding-top: 40px; }
-    .hero-cta { align-items: start; }
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 32px; }
+    .demo { padding-right: 0; }
+    .demo-steps { flex-wrap: nowrap; gap: 0; margin-left: -4px; }
+    .demo-steps button:not(.play) { padding: 0 7px; font-size: 13px; white-space: nowrap; }
+    .demo-steps .play { margin-right: 4px; flex: none; }
     .app { grid-template-columns: 1fr; height: auto; } .right { display: none; }
     .run { padding-bottom: 20px; } .steps li .t { display: none; }
     #team { margin-top: 0; }
@@ -263,20 +279,52 @@
 <main>
 <div class="wrap">
   <div class="hero">
-    <div>
-      <span class="eyebrow">The AI software factory</span>
+    <div class="hero-copy">
       <h1>Clear the backlog</h1>
-      <div class="hero-sub"><b>Hadji plans, builds, tests, reviews and ships — many jobs at once.</b> New apps, daily fixes, connections between tools, full rewrites. Any AI model. Run it from your phone.</div>
+      <div class="hero-sub"><b>Hadji plans, builds, tests, reviews and ships — many jobs at once.</b> Start on your laptop, answer from your phone.</div>
+      <div class="hero-cta">
+        <a class="pill" href="https://docs.google.com/forms/d/e/1FAIpQLSeXhepqTlClRulPfzfcVWBVjMBx3YRTRbz-kNk48ORORa-Zxw/viewform" target="_blank" rel="noopener">Get early access</a>
+        <a class="sec" href="#built">See it live: door codes for OMNI Tahoe<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
     </div>
-    <div class="hero-cta">
-      <a class="pill" href="https://docs.google.com/forms/d/e/1FAIpQLSeXhepqTlClRulPfzfcVWBVjMBx3YRTRbz-kNk48ORORa-Zxw/viewform" target="_blank" rel="noopener">Get early access</a>
-      <a class="sec" href="#built">See it live: door codes for OMNI Tahoe<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    <div class="demo" id="demo" aria-label="The same Hadji session on a laptop and a phone">
+      <div class="frame-pair">
+        <div class="frame-laptop">
+          <div class="lid"><div class="frame-screen" id="desk">
+            <div class="frame-pan">
+              <img class="on" src="/assets/screens/main-desktop.webp" width="1600" height="1000" alt="Hadji on a laptop: the session list beside a working session" data-s="0">
+              <img src="/assets/screens/menu-desktop.webp" width="1600" height="1000" alt="The project menu open on the laptop" data-s="1" loading="lazy">
+              <img src="/assets/screens/ask-desktop.webp" width="1600" height="1000" alt="A question card on the laptop" data-s="2" loading="lazy">
+              <img src="/assets/screens/for-you-desktop.webp" width="1600" height="1000" alt="A For you step on the laptop, with Reply and Mark done" data-s="3 4" loading="lazy">
+              <span class="frame-tap" id="tap-d" style="--x:67.4%;--y:56.6%;--w:50px;--h:24px" aria-hidden="true"></span>
+            </div>
+          </div></div>
+          <div class="base" aria-hidden="true"></div>
+        </div>
+        <div class="frame-phone">
+          <div class="frame-screen" id="pocket">
+            <img class="on" src="/assets/screens/main-phone.webp" width="780" height="1688" alt="The same session on a phone" data-s="0">
+            <img src="/assets/screens/menu-phone.webp" width="780" height="1688" alt="The menu open on the phone" data-s="1" loading="lazy">
+            <img src="/assets/screens/ask-phone.webp" width="780" height="1688" alt="The same question card on the phone" data-s="2" loading="lazy">
+            <img src="/assets/screens/for-you-phone.webp" width="780" height="1688" alt="The same For you step on the phone" data-s="3 4" loading="lazy">
+            <span class="frame-tap" id="tap-p" style="--x:84.4%;--y:50.4%;--w:44px;--h:22px" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+      <div class="demo-steps" role="group" aria-label="Demo steps">
+        <button class="play" type="button" id="play" aria-label="Pause the demo" aria-pressed="false">
+          <svg viewBox="0 0 14 14" aria-hidden="true" class="i-pause"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg>
+          <svg viewBox="0 0 14 14" aria-hidden="true" class="i-play" hidden><path d="M3 1.5v11l9.5-5.5z"/></svg>
+        </button>
+        <button type="button" data-step="0" aria-current="step">Sessions</button>
+        <button type="button" data-step="1">Menu</button>
+        <button type="button" data-step="2">A question</button>
+        <button type="button" data-step="3">For you</button>
+        <button type="button" data-step="4">Done</button>
+      </div>
+      <p class="demo-caption" id="caption" aria-live="polite">A session is working. Laptop and phone show the same list.</p>
     </div>
   </div>
-  <figure class="line" aria-label="Jobs ride a line through a check to a gate, where one waits for your OK">
-    <span class="line-tag">the line</span><span class="line-read" id="fig-read" aria-live="polite">rest</span>
-    <div id="fig"></div>
-  </figure>
 </div>
 
 <section id="team"><div class="wrap">
@@ -519,17 +567,64 @@
     setInterval(() => { s++; clock.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }, 1000);
   }
 </script>
-<script src="/assets/hairline/kernel.js"></script>
 <script>
-window.hairline = (figure) => {
-  HL.inject(document);
-  const stage = document.getElementById("fig"), out = document.getElementById("fig-read");
-  stage.setAttribute("data-hairline", figure.name);
-  stage.setAttribute("data-hairline-theme", "dark");
-  const svg = HL.mk("svg", { viewBox: "0 0 400 320", "aria-hidden": "true" }, stage);
-  figure.mount({ stage, svg, read: { set textContent(v) { out.textContent = v; } } }, figure.range[1]);
-};
+/* hero demo: one timeline drives the laptop and the phone */
+(() => {
+  const demo = document.getElementById("demo"), caption = document.getElementById("caption"), play = document.getElementById("play");
+  const stepBtns = [...demo.querySelectorAll("[data-step]")], imgs = [...demo.querySelectorAll("img[data-s]")];
+  const taps = [...demo.querySelectorAll(".frame-tap")], pan = demo.querySelector("#desk .frame-pan");
+  const STEP = 3.6, N = 5, TOTAL = STEP * N;
+  const words = [
+    "A session is working. Laptop and phone show the same list.",
+    "Open the menu on either one. Same projects, same waiting count.",
+    "A question comes in. It waits on both screens until you answer.",
+    "A step only you can take lands in For you, with numbered instructions.",
+    "Mark it done on your phone. The laptop shows it at the same moment.",
+  ];
+  const zoom = [{ s: 1, x: "50%", y: "50%" }, { s: 1.18, x: "0%", y: "20%" }, { s: 1.22, x: "40%", y: "70%" }, { s: 1.22, x: "50%", y: "80%" }, { s: 1.4, x: "66%", y: "60%" }];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  let t = 0, last = 0, paused = false, visible = true, raf = 0, shown = -1;
+  function show(i) {
+    if (i === shown) return;
+    shown = i;
+    imgs.forEach((im) => im.classList.toggle("on", im.dataset.s.split(" ").includes(String(i))));
+    taps.forEach((el) => el.classList.toggle("on", i === 4));
+    stepBtns.forEach((b, k) => (k === i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")));
+    caption.textContent = words[i];
+    const z = reduce.matches ? zoom[0] : zoom[i];
+    pan.style.setProperty("--ox", z.x); pan.style.setProperty("--oy", z.y);
+    pan.style.transform = "scale(" + z.s + ")";
+  }
+  function frame(now) {
+    raf = 0;
+    if (paused || !visible || reduce.matches) return;
+    t = (t + Math.max(0, Math.min(0.1, (now - last) / 1000))) % TOTAL;
+    last = now;
+    show(Math.floor(t / STEP));
+    raf = requestAnimationFrame(frame);
+  }
+  function run() { if (!raf && !paused && visible && !reduce.matches) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function setPaused(p) {
+    paused = p;
+    play.setAttribute("aria-pressed", String(p));
+    play.setAttribute("aria-label", p ? "Play the demo" : "Pause the demo");
+    play.querySelector(".i-pause").toggleAttribute("hidden", p);
+    play.querySelector(".i-play").toggleAttribute("hidden", !p);
+    if (!p) run();
+  }
+  play.addEventListener("click", () => setPaused(!paused));
+  stepBtns.forEach((b, k) => b.addEventListener("click", () => { t = k * STEP; show(k); setPaused(true); }));
+  new IntersectionObserver((es) => { visible = es[0].isIntersecting; run(); }).observe(demo);
+  reduce.addEventListener("change", () => { if (reduce.matches) { setPaused(true); show(2); } else run(); });
+  if (reduce.matches) { setPaused(true); show(2); } else run();
+  /* for screenshots: stop the timeline at t seconds, no cross-fade */
+  window.__seek = (sec) => {
+    demo.classList.add("frame-still");
+    setPaused(true);
+    t = sec % TOTAL; shown = -1;
+    show(Math.floor(t / STEP));
+  };
+})();
 </script>
-<script src="/assets/hairline/gate.js"></script>
 </body>
 </html>
