@@ -1,2 +1,5 @@
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://hadji.ai/sitemap.xml
+Sitemap: https://hadji.ai/docs/sitemap.xml
