@@ -154,7 +154,7 @@
 
   /* sections */
   section { border-top: 1px solid var(--line); padding: 120px 0 112px; }
-  #team { margin-top: 112px; }
+  #team { margin-top: 0; }
   .sh { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 64px; }
   h2 { font-size: clamp(36px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -.035em; font-weight: 500; margin: 0; }
   .sh p { font-size: 18px; color: var(--mute); margin: 6px 0 0; max-width: 36ch; }
@@ -321,6 +321,7 @@
   /* how an idea ships: the moving drawing, outside labels, five stops */
   .how-fig { position: relative; margin: 0 auto; max-width: 820px; --hairline-hi: #F7F8F8; --hairline-edge: #8A8F98; --hairline-mid: #5C6068; --hairline-lo: #34363B; --hairline-stroke: 1.1; }
   #fig { width: 100%; margin: -17% 0 -15%; touch-action: pan-y; cursor: pointer; }
+  #how .sh { margin-bottom: 96px; }
   .how-read { position: absolute; right: 0; top: 0; z-index: 1; font: 12px/1 var(--mono); color: var(--mute); }
   .how-labels { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; counter-reset: none; }
   .how-labels li { border-top: 1px solid var(--line2); padding-top: 14px; font-size: 14px; line-height: 1.45; color: var(--mute); }
@@ -356,7 +357,7 @@
 <header><div class="wrap">
   <a class="brand" href="/" aria-label="Hadji home"><img src="/assets/wordmark.svg" alt="Hadji"></a>
   <nav>
-    <a href="#factory">Factory</a><a href="#routing">Who approves</a><a href="#security">Security</a><a href="#people">Team</a><a href="#line">The line</a><a href="#models">Any model</a><a href="#phone">Phone</a><a href="#built">Proof</a><a href="#why">Why Hadji</a><a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeXhepqTlClRulPfzfcVWBVjMBx3YRTRbz-kNk48ORORa-Zxw/viewform" target="_blank" rel="noopener">Get early access</a>
+    <a href="#how">How it works</a><a href="#built">Proof</a><a href="#security">Security</a><a href="#people">Team</a><a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeXhepqTlClRulPfzfcVWBVjMBx3YRTRbz-kNk48ORORa-Zxw/viewform" target="_blank" rel="noopener">Get early access</a>
   </nav>
 </div></header>
 
@@ -365,7 +366,7 @@
   <div class="hero">
     <div class="hero-copy">
       <h1>Clear the backlog</h1>
-      <div class="hero-sub"><b>Hadji plans, builds, tests, reviews and ships — many jobs at once.</b> Start on your laptop, answer from your phone.</div>
+      <div class="hero-sub"><b>Say what you want in plain words. Hadji builds it, tests it, and asks you before it goes live.</b> Many jobs at once, from your laptop or your phone.</div>
       <div class="hero-cta">
         <a class="pill" href="https://docs.google.com/forms/d/e/1FAIpQLSeXhepqTlClRulPfzfcVWBVjMBx3YRTRbz-kNk48ORORa-Zxw/viewform" target="_blank" rel="noopener">Get early access</a>
         <a class="sec" href="#built">See it live: door codes for OMNI Tahoe<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
@@ -414,7 +415,7 @@
 <section id="how"><div class="wrap">
   <div class="sh">
     <h2>Ideas go in.<br>Working software comes out.</h2>
-    <p>This drawing is the real path. Jobs ride a line, pass a check, and wait at a gate for <b>your OK.</b> Point at the one that waits.</p>
+    <p><b>Hadji is an AI software team for people who run a business:</b> you write what you want, agents build and test it, and it waits for your OK before it ships. The drawing is that path. Point at the job that waits.</p>
   </div>
   <figure class="how-fig" aria-label="Jobs ride a conveyor through a checker arch and queue at a gate, where the front one waits for your OK. Point at it and the gate lifts.">
     <span class="how-read" id="fig-read" aria-live="polite">rest</span>
@@ -449,7 +450,7 @@
       <div class="stop-copy">
         <div class="where"><span>3 of 5</span>Checks and a second agent</div>
         <h3>Nothing moves on until it passes</h3>
-        <p>Lint, types, tests and a preview deploy run on every change. A second agent reads the change before you do. The session details show each check as it finishes.</p>
+        <p>Your project's checks run on every change. A second agent reads the change before you do. The session details show each check as it finishes.</p>
       </div>
       <div class="frame-flat stop-shot"><div class="frame-screen"><img src="/assets/screens/details-desktop.webp" srcset="/assets/screens/details-desktop-800.webp 800w, /assets/screens/details-desktop.webp 1600w" sizes="(max-width: 860px) 100vw, 60vw" width="1600" height="1000" loading="lazy" alt="Session details showing 3 of 5 checks passed and 2 running"></div></div>
     </li>
@@ -473,6 +474,21 @@
       <div class="frame-flat stop-shot"><div class="frame-screen"><div class="frame-pan" style="transform:translate(-17.5%,-15%) scale(1.5)"><img class="on" src="/assets/screens/main-desktop.webp" srcset="/assets/screens/main-desktop-800.webp 800w, /assets/screens/main-desktop.webp 1600w" sizes="(max-width: 860px) 100vw, 60vw" width="1600" height="1000" loading="lazy" alt="Agent message: the domain file is merged and live, Apple verified the domain on the first try"></div></div></div>
     </li>
   </ol>
+</div></section>
+
+<section id="built"><div class="wrap">
+  <div class="sh">
+    <h2>Built with Hadji</h2>
+    <p>Hadji builds Hadji — the product is made on its own line. And real things run on it today — <b>built by agents, approved by a person.</b></p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>392</b><span>changes merged into Hadji in one week — Oct 18 to 24, 2026. Counted on Hadji's own GitHub.</span></div>
+    <div class="stat"><b>46</b><span>releases to production that same week.</span></div>
+  </div>
+  <div class="shots">
+    <div class="frame"><img src="/assets/gym-dashboard.webp" width="1600" height="1000" alt="The gym's dashboard: members, what happened today, and 30 days of purchases" loading="lazy"><div class="cap"><b>Door codes for <a href="https://omnitahoe.com" target="_blank" rel="noopener">OMNI Tahoe</a></b><span>Buy a membership on the website, get a door code by email. Runs the front door every day. Names and emails replaced.</span></div></div>
+    <div class="frame"><img src="/assets/van.webp" width="1600" height="752" alt="A camper van's control screen and the phone app that mirrors it" loading="lazy"><div class="cap"><b>A control screen for a camper van</b><span>Heat, power, water and lights, on the van's screen and on a phone app.</span></div></div>
+  </div>
 </div></section>
 
 <section id="team"><div class="wrap">
@@ -549,7 +565,7 @@
 <section id="routing"><div class="wrap">
   <div class="sh">
     <h2>Every request finds<br>the right person</h2>
-    <p>A session does not wait for whoever is online. It asks by role, and the ask lands in that person's <b>For you</b> list and on their phone.</p>
+    <p>When a job needs something only a person can give, like a key, Hadji asks <b>the person whose job it is</b>, on their laptop and their phone.</p>
   </div>
   <div class="route" aria-label="A key request, step by step">
     <div><i>1</i><h3>A session needs a key</h3><p>It cannot finish the shop's staging work without database access.</p></div>
@@ -577,7 +593,7 @@
 <section id="security"><div class="wrap">
   <div class="sh">
     <h2>Keys stay<br>where you put them</h2>
-    <p>Your big keys never reach a session. Sessions get small ones, for one project, and <b>you can see who got what.</b></p>
+    <p>Hadji never holds your main keys to Supabase or Vercel. A session asks for a small key for one project, and <b>a person you chose approves it.</b></p>
   </div>
   <div class="split top">
     <div>
@@ -703,20 +719,6 @@
   </div>
 </div></section>
 
-<section id="built"><div class="wrap">
-  <div class="sh">
-    <h2>Built with Hadji</h2>
-    <p>Hadji builds Hadji — the product is made on its own line. And real things run on it today — <b>built by agents, approved by a person.</b></p>
-  </div>
-  <div class="stats">
-    <div class="stat"><b>392</b><span>changes merged into Hadji in one week — Oct 18 to 24, 2026. Counted on Hadji's own GitHub.</span></div>
-    <div class="stat"><b>46</b><span>releases to production that same week — new work reaches users the day it is done.</span></div>
-  </div>
-  <div class="shots">
-    <div class="frame"><img src="/assets/gym-dashboard.webp" width="1600" height="1000" alt="The gym's dashboard: members, what happened today, and 30 days of purchases" loading="lazy"><div class="cap"><b>Door codes for <a href="https://omnitahoe.com" target="_blank" rel="noopener">OMNI Tahoe</a></b><span>Buy a membership on the website, get a door code by email. Runs the front door every day. Names and emails replaced.</span></div></div>
-    <div class="frame"><img src="/assets/van.webp" width="1600" height="752" alt="A camper van's control screen and the phone app that mirrors it" loading="lazy"><div class="cap"><b>A control screen for a camper van</b><span>Heat, power, water and lights on the van's screen and a phone app — first sketch to working prototype in days.</span></div></div>
-  </div>
-</div></section>
 <section class="why" id="why"><div class="wrap">
   <img class="mark" src="/assets/wordmark.svg" alt="Hadji">
   <span class="eyebrow">Why "Hadji"?</span>
@@ -727,8 +729,8 @@
 </main>
 
 <div class="end"><div class="wrap">
-  <h2>Lift the load</h2>
-  <p>Opening to a few teams first.</p>
+  <h2>Tell us what you'd build first</h2>
+  <p>We're opening to a few teams first. Answer a few questions to get early access.</p>
   <a class="big" href="https://docs.google.com/forms/d/e/1FAIpQLSeXhepqTlClRulPfzfcVWBVjMBx3YRTRbz-kNk48ORORa-Zxw/viewform" target="_blank" rel="noopener">Get early access</a>
 </div></div>
 
