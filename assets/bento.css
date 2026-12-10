@@ -1,4 +1,4 @@
-/* feature tiles: a real screen, tilted and soft at the edges, that comes into focus when you point at it or press "See it" */
+/* feature tiles: a real screen, tilted and soft at the edges, that comes into focus when you point at it; "See it" opens it large */
 .bento { border: 1px solid var(--line2); border-radius: 18px; background: #0C0D0E; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: hidden; }
 .bento.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .tile { padding: 20px 20px 26px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; }
@@ -13,8 +13,6 @@
 .art::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; backdrop-filter: blur(3.5px); -webkit-backdrop-filter: blur(3.5px);
   -webkit-mask-image: radial-gradient(ellipse 60% 55% at 45% 55%, transparent 30%, #000 85%); mask-image: radial-gradient(ellipse 60% 55% at 45% 55%, transparent 30%, #000 85%); transition: opacity .5s; }
 .art::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(ellipse 80% 75% at 45% 55%, transparent 45%, rgba(7,8,8,.85) 100%); transition: opacity .5s; }
-.tile.on .art img { transform: none; left: var(--ol, 3%); top: var(--ot, 6%); width: var(--ow, 94%); }
-.tile.on .art::after { opacity: 0; } .tile.on .art::before { opacity: .25; }
 @media (hover: hover) {
   .bento:not(.three) .tile:hover .art img { transform: none; left: var(--ol, 3%); top: var(--ot, 6%); width: var(--ow, 94%); }
   .bento:not(.three) .tile:hover .art::after { opacity: 0; } .bento:not(.three) .tile:hover .art::before { opacity: .25; }
@@ -23,8 +21,8 @@
 .tile p { color: var(--mute); margin: 0 4px; font-size: 16px; }
 .tile > a.cover { color: inherit; }
 .acts { margin-top: auto; padding-top: 18px; display: flex; gap: 6px; align-items: center; }
-.pill { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px; background: #1A1B1E; border: 1px solid var(--line2); color: var(--fg); font: 500 15px/1 inherit; font-family: inherit; cursor: pointer; transition: background-color .15s, color .15s; }
-.tile.on .pill { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.pill { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px; background: #1A1B1E; border: 1px solid var(--line2); color: var(--fg); font-family: inherit; font-size: 15px; font-weight: 500; line-height: 1; cursor: pointer; transition: background-color .15s, color .15s; }
+.pill:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .more { display: inline-flex; align-items: center; height: 36px; padding: 0 12px; color: var(--mute); font-size: 15px; }
 .more:hover { color: var(--fg); }
 @media (prefers-reduced-motion: reduce) { .art img, .art::after, .art::before { transition: none; } }
@@ -35,3 +33,14 @@
   .bento .tile:last-child { border-bottom: 0 !important; }
   .art { height: 240px; }
 }
+.peek { width: min(1200px, 94vw); max-height: 92vh; padding: 0; border: 1px solid var(--line2); border-radius: 16px; background: #0A0B0C; color: var(--fg); box-shadow: 0 40px 120px rgba(0,0,0,.7); overflow: auto; }
+.peek::backdrop { background: rgba(4,5,6,.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.peek img { display: block; width: 100%; height: auto; max-height: calc(92vh - 92px); object-fit: contain; background: #070808; }
+.peek .cap { display: flex; align-items: center; gap: 10px; padding: 18px 22px; margin: 0; border-top: 1px solid var(--line); }
+.peek .cap b { display: block; font-weight: 500; font-size: 18px; } .peek .cap span { color: var(--mute); font-size: 15px; }
+.peek .cap > div { margin-right: auto; } .peek .cap .pill { flex: none; }
+.peek .x { flex: none; width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--line2); background: #1A1B1E; color: var(--fg); font-family: inherit; font-size: 22px; line-height: 1; cursor: pointer; }
+.peek .x:hover { background: var(--fg); color: var(--bg); }
+.peek[open] { animation: peek .22s cubic-bezier(.2,.7,.2,1); }
+@keyframes peek { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .peek[open] { animation: none; } }
