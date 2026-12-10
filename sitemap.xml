@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://hadji.ai/</loc></url>
+  <url><loc>https://hadji.ai/features/sessions/</loc></url>
+  <url><loc>https://hadji.ai/features/asks/</loc></url>
+  <url><loc>https://hadji.ai/features/checks/</loc></url>
+  <url><loc>https://hadji.ai/features/github/</loc></url>
+  <url><loc>https://hadji.ai/features/for-you/</loc></url>
+  <url><loc>https://hadji.ai/features/keys/</loc></url>
   <url><loc>https://hadji.ai/privacy/</loc></url>
   <url><loc>https://hadji.ai/terms/</loc></url>
 </urlset>

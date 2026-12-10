@@ -1,0 +1,37 @@
+/* feature tiles: a real screen, tilted and soft at the edges, that comes into focus when you point at it or press "See it" */
+.bento { border: 1px solid var(--line2); border-radius: 18px; background: #0C0D0E; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: hidden; }
+.bento.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tile { padding: 20px 20px 26px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; }
+.tile.w { grid-column: span 2; }
+.bento:not(.three) .tile:nth-child(3), .bento:not(.three) .tile:nth-child(6), .bento.three .tile:nth-child(3n) { border-right: 0; }
+.bento:not(.three) .tile:nth-child(n+4), .bento.three .tile { border-bottom: 0; }
+.art { position: relative; height: 300px; border-radius: 12px; overflow: hidden; background: #070808; perspective: 1400px; isolation: isolate; }
+.bento.three .art { height: 220px; }
+.art img { position: absolute; left: var(--l, 8%); top: var(--t, 6%); width: var(--iw, 110%); max-width: none; height: auto; border-radius: 10px; border: 1px solid #26282C; box-shadow: 0 40px 80px rgba(0,0,0,.7);
+  transform: rotateX(var(--rx, 40deg)) rotateZ(var(--rz, -26deg)) scale(var(--s, 1.15));
+  transition: transform .6s cubic-bezier(.2,.7,.2,1), left .6s cubic-bezier(.2,.7,.2,1), top .6s cubic-bezier(.2,.7,.2,1), width .6s cubic-bezier(.2,.7,.2,1); }
+.art::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; backdrop-filter: blur(3.5px); -webkit-backdrop-filter: blur(3.5px);
+  -webkit-mask-image: radial-gradient(ellipse 60% 55% at 45% 55%, transparent 30%, #000 85%); mask-image: radial-gradient(ellipse 60% 55% at 45% 55%, transparent 30%, #000 85%); transition: opacity .5s; }
+.art::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(ellipse 80% 75% at 45% 55%, transparent 45%, rgba(7,8,8,.85) 100%); transition: opacity .5s; }
+.tile.on .art img { transform: none; left: var(--ol, 3%); top: var(--ot, 6%); width: var(--ow, 94%); }
+.tile.on .art::after { opacity: 0; } .tile.on .art::before { opacity: .25; }
+@media (hover: hover) {
+  .bento:not(.three) .tile:hover .art img { transform: none; left: var(--ol, 3%); top: var(--ot, 6%); width: var(--ow, 94%); }
+  .bento:not(.three) .tile:hover .art::after { opacity: 0; } .bento:not(.three) .tile:hover .art::before { opacity: .25; }
+}
+.tile h3 { font-size: 21px; line-height: 1.2; font-weight: 500; letter-spacing: -.015em; margin: 22px 4px 4px; }
+.tile p { color: var(--mute); margin: 0 4px; font-size: 16px; }
+.tile > a.cover { color: inherit; }
+.acts { margin-top: auto; padding-top: 18px; display: flex; gap: 6px; align-items: center; }
+.pill { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px; background: #1A1B1E; border: 1px solid var(--line2); color: var(--fg); font: 500 15px/1 inherit; font-family: inherit; cursor: pointer; transition: background-color .15s, color .15s; }
+.tile.on .pill { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.more { display: inline-flex; align-items: center; height: 36px; padding: 0 12px; color: var(--mute); font-size: 15px; }
+.more:hover { color: var(--fg); }
+@media (prefers-reduced-motion: reduce) { .art img, .art::after, .art::before { transition: none; } }
+@media (max-width: 900px) {
+  .bento, .bento.three { grid-template-columns: minmax(0, 1fr); }
+  .tile.w { grid-column: auto; }
+  .bento .tile { border-right: 0 !important; border-bottom: 1px solid var(--line) !important; }
+  .bento .tile:last-child { border-bottom: 0 !important; }
+  .art { height: 240px; }
+}
