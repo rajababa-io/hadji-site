@@ -13,6 +13,7 @@
 .art::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; backdrop-filter: blur(3.5px); -webkit-backdrop-filter: blur(3.5px);
   -webkit-mask-image: radial-gradient(ellipse 60% 55% at 45% 55%, transparent 30%, #000 85%); mask-image: radial-gradient(ellipse 60% 55% at 45% 55%, transparent 30%, #000 85%); transition: opacity .5s; }
 .art::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(ellipse 80% 75% at 45% 55%, transparent 45%, rgba(7,8,8,.85) 100%); transition: opacity .5s; }
+.tile:has(.pill) .art { cursor: zoom-in; }
 @media (hover: hover) {
   .bento:not(.three) .tile:hover .art img { transform: none; left: var(--ol, 3%); top: var(--ot, 6%); width: var(--ow, 94%); }
   .bento:not(.three) .tile:hover .art::after { opacity: 0; } .bento:not(.three) .tile:hover .art::before { opacity: .25; }
