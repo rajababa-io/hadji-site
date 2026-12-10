@@ -75,18 +75,6 @@
   h2 { font-size: clamp(34px, 4.2vw, 52px); line-height: 1.04; letter-spacing: -.035em; font-weight: 500; margin: 0; overflow-wrap: break-word; }
   .intro { max-width: 40em; color: var(--mute); font-size: 19px; margin: 16px 0 0; }
 
-  /* what you get: one real component per feature, shown big enough to read */
-  .feat { margin-top: 88px; }
-  .feat > div { max-width: 40em; margin-bottom: 28px; }
-  .feat .close { max-width: var(--w, 1000px); }
-  .feat h3, .trio h3 { font-size: 26px; line-height: 1.15; letter-spacing: -.02em; font-weight: 500; margin: 0 0 10px; }
-  .feat p, .trio p { color: var(--mute); margin: 0; }
-  .close { margin: 0; border: 1px solid var(--line2); border-radius: 14px; overflow: hidden; background: #0A0B0C; box-shadow: 0 30px 90px rgba(0,0,0,.55); }
-  .close img { display: block; width: 100%; height: auto; }
-  .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 88px; }
-  .trio .close { margin-top: 24px; }
-  .trio p { min-height: 3.1em; }
-
   /* everything else: a plain list */
   .lists { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 56px; }
   .lists h3 { font-size: 18px; font-weight: 500; margin: 0 0 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line2); }
@@ -127,12 +115,12 @@
     .stations li { display: grid; grid-template-columns: 32px 1fr; padding: 14px 0; }
     .stations i { grid-row: span 2; margin: 4px 0 0; }
     section { padding: 80px 0; } .hero + section { margin-top: 72px; }
-    .feat { margin-top: 64px; }
-    .trio, .lists, .stats, .shots { grid-template-columns: minmax(0, 1fr); }
-    .trio { margin-top: 64px; gap: 48px; }
-    footer .wrap { flex-direction: column; gap: 10px; }
+      .lists, .stats, .shots { grid-template-columns: minmax(0, 1fr); }
+      footer .wrap { flex-direction: column; gap: 10px; }
   }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
+<link rel="stylesheet" href="/assets/bento.css">
 </head>
 <body>
 
@@ -163,40 +151,38 @@
 
 <section id="get"><div class="wrap">
   <h2>What you get</h2>
-  <p class="intro">The real app, up close. These are pieces of the Hadji screen you would use every day.</p>
-
-  <div class="feat">
-    <div>
-      <h3>It asks. You decide.</h3>
-      <p>When a choice is yours, you get one clear question with the evidence and a recommended answer. Tap a letter, or type your own.</p>
+  <p class="intro">The real app, up close. Point at a picture, or press See it, to bring it into focus.</p>
+  <div class="bento" style="margin-top:56px">
+    <div class="tile w" style="--iw:105%;--l:4%;--t:-8%;--rx:44deg;--rz:-22deg;--s:1.35;--ow:94%;--ol:3%;--ot:5%">
+      <div class="art"><img src="/assets/screens/main-desktop.webp" width="1600" height="1000" loading="lazy" alt="The Hadji screen: sessions on the left grouped by Your turn, Working, Waiting on CI and Ready to archive, a session in the middle, and its details on the right"></div>
+      <h3>Many jobs at once</h3><p>Sorted by what each needs: your turn, working, checks, done.</p>
+      <div class="acts"><button class="pill" type="button" aria-pressed="false">See it</button><a class="more" href="/features/sessions/">Learn more<span class="sr"> about Many jobs at once</span></a></div>
     </div>
-    <figure class="close"><img src="/assets/close/question.webp" width="1476" height="752" loading="lazy" alt="A question card: 37 orders got two emails last week. How should the shop skip a webhook it already handled? Option A, remember each event id, is recommended."></figure>
-  </div>
-
-  <div class="trio">
-    <div>
-      <h3>Many jobs, one glance</h3>
-      <p>Every job is sorted by what it needs: your turn, working, waiting on checks, or done.</p>
-      <figure class="close"><img src="/assets/close/sessions.webp" width="638" height="691" loading="lazy" alt="Sessions grouped by state: Your turn, Working, Waiting on CI, Ready to archive"></figure>
+    <div class="tile" style="--iw:190%;--l:-30%;--t:2%;--ow:205%;--ol:-3%;--ot:5%">
+      <div class="art"><img src="/assets/close/question.webp" width="1476" height="752" loading="lazy" alt="A question card: 37 orders got two emails last week. How should the shop skip a webhook it already handled? Option A, remember each event id, is recommended."></div>
+      <h3>It asks. You decide.</h3><p>One clear question, with a pick.</p>
+      <div class="acts"><button class="pill" type="button" aria-pressed="false">See it</button><a class="more" href="/features/asks/">Learn more<span class="sr"> about It asks. You decide.</span></a></div>
     </div>
-    <div>
-      <h3>Nothing ships unchecked</h3>
-      <p>Your project's checks run on every change, and you watch them pass one by one.</p>
-      <figure class="close"><img src="/assets/close/checks.webp" width="593" height="375" loading="lazy" alt="Pull request 433 with 3 of 5 checks passed: lint, type-check and unit tests passed; end-to-end and preview running"></figure>
+    <div class="tile" style="--iw:150%;--l:-12%;--t:4%;--ow:96%;--ol:2%;--ot:14%">
+      <div class="art"><img src="/assets/close/checks.webp" width="593" height="375" loading="lazy" alt="Pull request 433 with 3 of 5 checks passed: lint, type-check and unit tests passed; end-to-end and preview running"></div>
+      <h3>Nothing ships unchecked</h3><p>Your tests, then a second agent.</p>
+      <div class="acts"><button class="pill" type="button" aria-pressed="false">See it</button><a class="more" href="/features/checks/">Learn more<span class="sr"> about Nothing ships unchecked</span></a></div>
     </div>
-    <div>
-      <h3>Lives in your GitHub</h3>
-      <p>Each job is a GitHub issue with its session, pull request and sub-issues beside it.</p>
-      <figure class="close"><img src="/assets/close/issue.webp" width="676" height="655" loading="lazy" alt="Issue 412 in review, with its session working, pull request 429 open, checks running and 1 of 3 sub-issues done"></figure>
+    <div class="tile" style="--iw:150%;--l:-14%;--t:-6%;--ow:96%;--ol:2%;--ot:4%">
+      <div class="art"><img src="/assets/close/issue.webp" width="676" height="655" loading="lazy" alt="Issue 412 in review, with its session working, pull request 429 open, checks running and 1 of 3 sub-issues done"></div>
+      <h3>Lives in your GitHub</h3><p>Every job is an issue you can open.</p>
+      <div class="acts"><button class="pill" type="button" aria-pressed="false">See it</button><a class="more" href="/features/github/">Learn more<span class="sr"> about Lives in your GitHub</span></a></div>
     </div>
-  </div>
-
-  <div class="feat">
-    <div>
-      <h3>Steps only you can take, spelled out</h3>
-      <p>If a job needs you to click something in another service, it lands in <b>For you</b> with numbered steps, the exact text to paste, and what "done" looks like.</p>
+    <div class="tile" style="--iw:160%;--l:-18%;--t:0%;--ow:205%;--ol:-3%;--ot:6%">
+      <div class="art"><img src="/assets/close/for-you.webp" width="1280" height="761" loading="lazy" alt="A For you step: add stripe.com webhooks for the staging shop, with the address to copy, three numbered steps, and what happens when you finish"></div>
+      <h3>Steps only you can take</h3><p>Numbered, with the text to paste.</p>
+      <div class="acts"><button class="pill" type="button" aria-pressed="false">See it</button><a class="more" href="/features/for-you/">Learn more<span class="sr"> about Steps only you can take</span></a></div>
     </div>
-    <figure class="close" style="--w:900px"><img src="/assets/close/for-you.webp" width="1280" height="761" loading="lazy" alt="A For you step: add stripe.com webhooks for the staging shop, with the address to copy, three numbered steps, and what happens when you finish"></figure>
+    <div class="tile w" style="--iw:100%;--l:6%;--t:-12%;--rx:46deg;--rz:-20deg;--s:1.35;--ow:94%;--ol:3%;--ot:5%">
+      <div class="art"><img src="/assets/screens/settings-secrets.webp" width="1500" height="1075" loading="lazy" alt="The Secrets settings page: records by org, project and person, with their env var names and values hidden"></div>
+      <h3>Your keys stay safe</h3><p>The agent never sees a value. Every reveal is logged.</p>
+      <div class="acts"><button class="pill" type="button" aria-pressed="false">See it</button><a class="more" href="/features/keys/">Learn more<span class="sr"> about Your keys stay safe</span></a></div>
+    </div>
   </div>
 </div></section>
 
@@ -257,6 +243,7 @@
 
 <footer><div class="wrap"><span class="brand"><img src="/assets/wordmark.svg" alt="" style="height:20px"></span><span class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>© 2026 Hadji</span></div></footer>
 
+<script src="/assets/bento.js"></script>
 <script src="/assets/hairline/kernel.js"></script>
 <script>
 /* the hero picture: Hairline "gate-flow" (assets/hairline, MIT) */
